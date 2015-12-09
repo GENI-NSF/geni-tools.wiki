@@ -1,0 +1,1 @@
+To get started with GCF, see http://trac.gpolab.bbn.com/gcf/wiki/GcfQuickStart
