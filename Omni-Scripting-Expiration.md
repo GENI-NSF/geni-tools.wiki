@@ -1,0 +1,1 @@
+For the Omni Scripting Expiration example see http://trac.gpolab.bbn.com/gcf/wiki/OmniScriptingExpiration
