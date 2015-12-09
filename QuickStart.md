@@ -1,0 +1,1 @@
+See http://trac.gpolab.bbn.com/gcf/wiki/QuickStart for instructions on installing Omni

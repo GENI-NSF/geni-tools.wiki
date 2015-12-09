@@ -1,0 +1,1 @@
+For details on Omni, downloads, install and configuration information, and READMEs, see http://trac.gpolab.bbn.com/gcf/wiki/Omni

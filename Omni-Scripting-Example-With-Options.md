@@ -1,0 +1,1 @@
+For the sample Omni script with options, see http://trac.gpolab.bbn.com/gcf/wiki/OmniScriptingWithOptions
