@@ -24,35 +24,36 @@
 5. Create a sliver using native RSpecs at some AM
 
 -----
-= Creating a GCF Release =
+
+# Creating a GCF Release
+
 This section explains how to make a release of the GCF software.
 
 Note we assume that "origin" points to Github: git@github.com:GENI-NSF/geni-tools.git.
 
-You may also want to keep trac.gpolab.bbn.com/gcf in sync wherever these instructions mention "origin": trac.gpolab.bbn.com:/usr/local/share/trac/git/gcf.git
+## Pre-checks
 
-== Pre-checks ==
+1. Make sure **BOTH** README-omni.txt and CHANGES are up to date.
 
- 1. Make sure '''BOTH''' README-omni.txt and CHANGES are up to date.
+    To check that CHANGES is up to date, try this git command:
 
-To check that CHANGES is up to date, try this git command:
+    `git log v1.6.2... --no-merges --format="%ce %cd %s %b %N" --reverse --stat`
 
-{{{git log v1.6.2... --no-merges --format="%ce %cd %s %b %N" --reverse --stat}}}
+    Substitute the appropriate last version tag-name.
 
-Substitute the appropriate last version tag-name.
+    Be sure that there are GCF tickets for each (significant) item that changed/was fixed and that these are targeted at the right milestone, that you are noting in CHANGES
 
-Be sure that there are GCF tickets for each (significant) item that changed/was fixed and that these are targeted at the right milestone, that you are noting in CHANGES
+2. Make sure the version is set:
 
- 2. Make sure the version is set:
-{{{
-omni.py --version
-}}}
+    ```
+    omni.py --version
+    ```
 
- 3. Make sure the `windows_install/LICENSE.txt` is up to date.
+3. Make sure the `windows_install/LICENSE.txt` is up to date.
 
-We are required to list all 3rd party packages that we are including, and include the correct license file. Check the license file that all dependent packages are listed with the proper versions and licenses, plus the URL where the binary can be retrieved. Note that all packages must be currently retrievable there - if not, then you must use a different version. If there are any changes to version numbers, licenses, or included packages, then submit this to Mark (who may then submit it to Bill Quantrille in contracts for written approval).
+    We are required to list all 3rd party packages that we are including, and include the correct license file. Check the license file that all dependent packages are listed with the proper versions and licenses, plus the URL where the binary can be retrieved. Note that all packages must be currently retrievable there - if not, then you must use a different version. If there are any changes to version numbers, licenses, or included packages, then submit this to Mark (who may then submit it to Bill Quantrille in contracts for written approval).
 
-Note that any change to the required packages should also be noted in the appropriate INSTALL files.
+    Note that any change to the required packages should also be noted in the appropriate INSTALL files.
 
 == Create the tarball ==
 
