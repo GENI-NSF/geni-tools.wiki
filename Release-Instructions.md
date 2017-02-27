@@ -1,23 +1,27 @@
-[[PageOutline]]
+# Testing a GCF Release
 
-= Testing a GCF Release =
- 1. Run: {{{gcf-test.py}}}
- 2. With no aggregates defined on the command line or in your omni_config ensure the following returns a version for each aggregate: 
-{{{
-./omni.py -f <pg-utah> getversion
-./omni.py -f <plc> getversion
-}}}
- 3. With no aggregates defined on the command line or in your omni_config ensure the following returns a resource for each aggregate for which we got a version in the previous step: 
-{{{
-./omni.py -f <pg-utah> listresources
-./omni.py -f <plc> listresources
-}}}
- 4. Run the following cases (or the equivalent therefore): 
-   a. {{{api-test.py -f <pg-utah> -a <myplc aggregate url>}}}
-   b. {{{api-test.py -f <pg-utah> -a <PG aggregate url>}}}
-   c. {{{api-test.py -f <plc> -a <myplc aggregate url>}}}
-   d. {{{api-test.py -f <plc> -a <PG aggregate url>}}}
- 5. Create a sliver using native RSpecs at some AM
+1. Run: `gcf-test.py`
+2. With no aggregates defined on the command line or in your omni_config ensure the following returns a version for each aggregate: 
+
+    ```
+    ./omni.py -f <pg-utah> getversion
+    ./omni.py -f <plc> getversion
+    ```
+
+3. With no aggregates defined on the command line or in your omni_config ensure the following returns a resource for each aggregate for which we got a version in the previous step: 
+
+
+    ```
+    ./omni.py -f <pg-utah> listresources
+    ./omni.py -f <plc> listresources
+    ```
+
+4. Run the following cases (or the equivalent therefore): 
+  1. `api-test.py -f <pg-utah> -a <myplc aggregate url>`
+  1. `api-test.py -f <pg-utah> -a <PG aggregate url>`
+  1. `api-test.py -f <plc> -a <myplc aggregate url>`
+  1. `api-test.py -f <plc> -a <PG aggregate url>`
+5. Create a sliver using native RSpecs at some AM
 
 -----
 = Creating a GCF Release =
