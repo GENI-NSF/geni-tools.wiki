@@ -55,90 +55,95 @@ Note we assume that "origin" points to Github: git@github.com:GENI-NSF/geni-tool
 
     Note that any change to the required packages should also be noted in the appropriate INSTALL files.
 
-== Create the tarball ==
+## Create the tarball
 
- 1. Make sure you are in the gcf directory (otherwise the tarball won't contain the correct files):
-{{{
-pwd
-}}}
+1. Make sure you are in the gcf directory (otherwise the tarball won't contain the correct files):
 
- 2. Make sure your local repository is up to date:
-{{{
-git checkout master
-git fetch origin
-git merge origin/master
-git checkout develop
-git merge origin/develop
-}}}
+    ```
+    pwd
+    ```
 
- 3. Create a release branch
+2. Make sure your local repository is up to date:
 
-Release branches are created off of develop. Releases are tagged on the release branch. When the release is final, the release branch is merged on to both master and develop.
+    ```
+    git checkout master
+    git fetch origin
+    git merge origin/master
+    git checkout develop
+    git merge origin/develop
+    ```
 
-{{{
-git checkout develop
-git checkout -b release-2.5
-git push origin release-2.5
-}}}
+3. Create a release branch
 
- 4. Create a tag for the release.
+    Release branches are created off of develop. Releases are tagged on the release branch. When the release is final, the release branch is merged on to both master and develop.
 
-An example of a final release:
-{{{
-git tag -a -m "gcf 1.0.1" v1.0.1 release-1.0.1
-}}}
+    ```
+    git checkout develop
+    git checkout -b release-2.5
+    git push origin release-2.5
+    ```
 
-An example of a candidate release:
+4. Create a tag for the release.
 
-{{{
-git tag -a -m "gcf 1.0.1-rc1" v1.0.1-rc1 release-1.0.1
-}}}
+    An example of a final release:
 
-Don't forget to push the tag.
+    ```
+    git tag -a -m "gcf 1.0.1" v1.0.1 release-1.0.1
+    ```
 
-{{{
-git push --tags origin
-}}}
+    An example of a candidate release:
 
-(You can check the tags in your repo with: {{{git tag}}})
+    ```
+    git tag -a -m "gcf 1.0.1-rc1" v1.0.1-rc1 release-1.0.1
+    ```
 
-(Also delete mistakenly added tags in your local repo with: {{{git tag -d badtag}}})
+    Don't forget to push the tag.
 
- 5. Create the tar bundle (note the trailing slash in the prefix arg):
+    ```
+    git push --tags origin
+    ```
 
-(Alternative: simply use the tarball Github automatically creates for tags here: https://github.com/GENI-NSF/geni-tools/tags )
+    (You can check the tags in your repo with: `git tag`)
 
-Here is the basic form:
+    (Also delete mistakenly added tags in your local repo with: `git tag -d badtag`)
 
-{{{
-git archive --prefix=gcf-VERSION/ TAG > gcf-VERSION.tar
-}}}
+5. Create the tar bundle (note the trailing slash in the prefix arg):
 
-A example of a final release:
+    (Alternative: simply use the tarball Github automatically creates for tags here: https://github.com/GENI-NSF/geni-tools/tags )
 
-{{{
-git archive --prefix=gcf-1.0.1/ v1.0.1 > gcf-1.0.1.tar
-}}}
+    Here is the basic form:
 
-An example of a candidate release:
+    ```
+    git archive --prefix=gcf-VERSION/ TAG > gcf-VERSION.tar
+    ```
 
-{{{
-git archive --prefix=gcf-1.0.1-rc1/ v1.0.1-rc1 > gcf-1.0.1-rc1.tar
-}}}
+    A example of a final release:
 
- 6. Check the tar file to make sure it has the right directory prefix AND contains the expected items in the top level gcf directory (like INSTALL and the src directory):
-{{{
-tar tf gcf-1.0.1.tar | less
-}}}
+    ```
+    git archive --prefix=gcf-1.0.1/ v1.0.1 > gcf-1.0.1.tar
+    ```
 
- 7. Compress the tar file:
-{{{
-gzip gcf-1.0.1.tar
-}}}
+    An example of a candidate release:
 
-You now have a file named {{{gcf-1.0.1.tar.gz}}}. 
+    ```
+    git archive --prefix=gcf-1.0.1-rc1/ v1.0.1-rc1 > gcf-1.0.1-rc1.tar
+    ```
 
-== Have the release Tested and Released ==
+6. Check the tar file to make sure it has the right directory prefix AND contains the expected items in the top level gcf directory (like INSTALL and the src directory):
+
+    ```
+    tar tf gcf-1.0.1.tar | less
+    ```
+
+7. Compress the tar file:
+
+    ```
+    gzip gcf-1.0.1.tar
+    ```
+
+    You now have a file named `gcf-1.0.1.tar.gz`. 
+
+## Have the release Tested and Released
 
  1. Post the release candidate and iterate
   a. Open a ticket, e.g.: `Release GCF 1.3`. Be sure to note if there were changes to the license file or not, where the file is, and if there were changes to the file, whether you have gotten approval from Bill Q (via Mark) for the updated file. Note the date of the last license approval and who approved, and any changes since then. Be sure to cc Mark & Marshall on the ticket.
