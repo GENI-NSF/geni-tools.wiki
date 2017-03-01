@@ -56,9 +56,9 @@ Lots of stuff will print out.
 1. Use iDMG: Simpler, but seems to fail often
 2. Use Apple Disk Utility: More manual steps, but seems to work more reliably
 
-=== Option 1: Do the iDMG steps === 
+### Option 1: Do the iDMG steps
 
-See [wiki:SwReleaseGcf/MacOS#PackagetheMacOSAppsasa.dmg instructions]   [[BR]]
+See [instructions](https://github.com/GENI-NSF/geni-tools/wiki/Release-MacOS#package-the-macos-apps-as-a-dmg)
 
 It is important to name the Volume to be the final targeted name.   This allows a simple renaming of the .dmg after
 the bundle has been verified as a valid release.
@@ -90,7 +90,7 @@ the bundle has been verified as a valid release.
   * cd to folder containing the .dmg
   * `hdiutil convert -format UDZO -o omniTools-2.5_ready.dmg omniTools-2.5.dmg`
 
-=== Option 2: Use Disk Utility ===
+### Option 2: Use Disk Utility
  * Applications -> Utilities -> Disk Utility
  * File -> New -> Disk Image from Folder
  * Select the top level omniTools folder
@@ -115,7 +115,7 @@ the bundle has been verified as a valid release.
  * Confirm it comes up with the background, re-organized. Confirm also the image is read-only by trying to change the layout of the icons
  * Close Disk Utility
 
-=== Final Steps ===
+### Final Steps
  * Test dmg
   * Open
   * Test install by dragging !OmniTools to Applications
