@@ -1,55 +1,60 @@
-[[PageOutline]]
-= Building Omni Release for MacOS =
-This page documents building a MacOS release of Omni in an environment that has been set up to do so (per instructions [wiki:SwReleaseGcf/MacOS here]), as on the dedicated GCF release laptop.
+# Building Omni Release for MacOS
 
-== Laptop Login Details ==
-User: `GENI` [[BR]]
+This page documents building a MacOS release of Omni in an environment that has been set up to do so (per instructions [here](https://github.com/GENI-NSF/geni-tools/wiki/Release-MacOS)), as on the dedicated GCF release laptop.
+
+## Laptop Login Details
+User: `GENI`
+
 Password: `geni`
 
-== Ensure PATH and PYTHONPATH Are Set ==
+## Ensure PATH and PYTHONPATH Are Set
 
 (This is already done on the release Mac.)
 
-See [wiki:SwReleaseGcf/MacOS#SetPATHandPYTHONPATHenvironmentvariables instructions]
+See [instructions](https://github.com/GENI-NSF/geni-tools/wiki/Release-MacOS#set-path-and-pythonpath-environment-variables)
 
-== Have the Correct gcf Version == 
+## Have the Correct gcf Version
 
-See [wiki:SwReleaseGcf/MacOS#GetthelatestGCFreleaseandconfigureomni instructions]
+See [instructions](https://github.com/GENI-NSF/geni-tools/wiki/Release-MacOS#get-the-latest-gcf-release-and-configure-omni)
 
 Consider doing something like:
- - In Settings, turn on Sharing of folders
- - Copy a release Tarball over
- - tar xfz <tarball>
- - rm gcf (a link)
- - ln -s gcf-xxx gcf
- - Then copy in ~/mac_install into the appropriate spot in that untarred release tarball
-  - `cd gcf/mac_install`
-  - `cp ~/mac_install/*.png .`
-  - Make sure `addAliases.command` is executable: `chmod a+x ./addAliases.command`
+* In Settings, turn on Sharing of folders
+* Copy a release Tarball over
+* tar xfz <tarball>
+* rm gcf (a link)
+* ln -s gcf-xxx gcf
+* Then copy in ~/mac_install into the appropriate spot in that untarred release tarball
+  * `cd gcf/mac_install`
+  * `cp ~/mac_install/*.png .`
+  * Make sure `addAliases.command` is executable: `chmod a+x ./addAliases.command`
 
 Note: I have also turned on SSHing into that laptop for our convenience.
 
-==  Create the omniTools/omniTools-2.6 Directory == 
+##  Create the omniTools/omniTools-2.6 Directory
 
-See [wiki:SwReleaseGcf/MacOS#Pre-workforpackagingthebinaries instructions]
+See [instructions](https://github.com/GENI-NSF/geni-tools/wiki/Release-MacOS#pre-work-for-packaging-the-binaries)
 
- * `mkdir -p ~/omniTools/omniTools-2.6`
- * Change the icon for the inner `omniTools-2.6` to `OmniGraphic.png` per the instructions on the other page
+* `mkdir -p ~/omniTools/omniTools-2.6`
+* Change the icon for the inner `omniTools-2.6` to `OmniGraphic.png` per the instructions on the other page
 
 Note that the top level directory should not have the name we want for the final release / volume name. Also note that `makeMacdmg.sh` encodes this directory name, and must match. To make it simple, we name the top-level directory simply omniTools
 
-== Run mac_install/makeMacdmg.sh from the gcf/src Directory ==
+## Run mac_install/makeMacdmg.sh from the gcf/src Directory
+
 This builds the Applications.
 
- * `cd gcf\src`
- * Ensure the script is executable:`chmod u+x ..\mac_install\makeMacdmg.sh`
- * `..\mac_install\makeMacdmg.sh`
+* `cd gcf\src`
+* Ensure the script is executable:`chmod u+x ..\mac_install\makeMacdmg.sh`
+* `..\mac_install\makeMacdmg.sh`
+
 Lots of stuff will print out.
 
-== Build the Disk Image ==
+## Build the Disk Image
+
 2 ways to do this:
- 1. Use iDMG: Simpler, but seems to fail often
- 2. Use Apple Disk Utility: More manual steps, but seems to work more reliably
+
+1. Use iDMG: Simpler, but seems to fail often
+2. Use Apple Disk Utility: More manual steps, but seems to work more reliably
 
 === Option 1: Do the iDMG steps === 
 
