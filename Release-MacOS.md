@@ -1,64 +1,76 @@
-= Instructions for Creating an Omni MacOS Application =
+# Instructions for Creating an Omni MacOS Application
 
-[[PageOutline]]
+## Get Omni Working on MacOS with a Ready Environment
 
-== Get Omni Working on MacOS with a Ready Environment ==
-Go here: [wiki:QuickMACOS Cranking Out the MacOS Omni Release] - if you have already done the steps stated below before (as on the separate GCF release laptop).   It is a cheat sheet for remembering the last few steps of the process.
+Go here: **wiki:QuickMACOS Cranking Out the MacOS Omni Release** - if you have already done the steps stated below before (as on the separate GCF release laptop).   It is a cheat sheet for remembering the last few steps of the process.
 
-== Get Omni Working on MacOS ==
+## Get Omni Working on MacOS
 
 Most dependencies mentioned here are cached: http://www.gpolab.bbn.com/internal/projects/gcf/dependencies/
 
-=== Install Python ===
+### Install Python
+
 Install the 2.7.6 Version of Python from http://python.org/download/.
 
-=== Reset the PATH so that python is found in /usr/local/bin ===
+### Reset the PATH so that python is found in /usr/local/bin
+
 The above will install python at `/usr/local/bin` but the python that comes with Mac OS is at `/usr/bin` which takes precedence in the path, so modify your `~/.profile` file and add this line:
-{{{
+
+```
       export PATH=/usr/local/bin:$PATH
-}}}
-      and then run `source ~/.profile`
-  * Type `which python` to ensure that you are using the right one.
-  * DO NOT use brew to install Python.  The brew Python distribution will ''not work''.  
+```
 
-=== Install XCode === 
+and then run:
 
- * To determine whether XCode is installed: type "`xcode-select -p or xcode-select --print-path`" and this should return a path if it is already installed.
- * To install Xcode for Mac OSX 10.8 or later:
+```
+source ~/.profile
+```
+
+* Type `which python` to ensure that you are using the right one.
+* DO NOT use brew to install Python.  The brew Python distribution will _not work_.
+
+### Install XCode
+
+* To determine whether XCode is installed: type "`xcode-select -p or xcode-select --print-path`" and this should return a path if it is already installed.
+* To install Xcode for Mac OSX 10.8 or later:
   * The App Center requires an apple login for downloading free software, including Xcode tools. Xcode tools includes, git, svn, gcc and cvs clients.
-   * Use login:  `bbnbua001@gmail.com`
-   * Password is set to: `001admiN`
   * Make sure to click on the Xcode App and ensure that it is installed.
 
-=== Install Homebrew and pip using [http://brew.sh homebrew] ===
-{{{
-    ruby -e "$(curl -fsSL https://raw.github.com/Homebrew/homebrew/go/install)"
-}}}
-Follow any instructions after installation, such as typing 
-{{{ 
-    brew doctor 
-}}}
-Install pip
-{{{
-    sudo easy_install pip
-}}}
-=== Install GCF dependencies ===
+### Install Homebrew and pip using [homebrew](http://brew.sh)
 
-  * `sudo chmod 777 /Library/Python/2.7/site-packages`
-  * `brew install swig`
-  * `pip install M2Crypto==0.22.3`
-   - Note: there can be quite a few warnings during this step, simply ignore them. 
-  * `brew install libxmlsec1`
-  * `pip install python-dateutil==1.5`
-  * `sudo pip install pyopenssl==0.14`
+```
+    ruby -e "$(curl -fsSL https://raw.github.com/Homebrew/homebrew/go/install)"
+```
+
+Follow any instructions after installation, such as typing 
+
+``` 
+    brew doctor 
+```
+
+Install pip
+
+```
+    sudo easy_install pip
+```
+
+### Install GCF dependencies
+
+* `sudo chmod 777 /Library/Python/2.7/site-packages`
+* `brew install swig`
+* `pip install M2Crypto==0.22.3`
+  * Note: there can be quite a few warnings during this step, simply ignore them. 
+* `brew install libxmlsec1`
+* `pip install python-dateutil==1.5`
+* `sudo pip install pyopenssl==0.14`
 
 If you want to test if your python can access the libraries you want, just start python
 in interactive mode (`python -i`) and try to import the module (e.g. `import M2Crypto`).
 These instructions for installing dependencies are also at http://trac.gpolab.bbn.com/gcf/wiki/QuickStart#Usinghomebrew.
     
-    * The instruction to modify the first line of omni.py, omni-configure.py, etc.  to be {{{#!/usr/local/bin/python }}} is no longer needed as these files start with a {{{#!/usr/bin/env python}}} and so pick up the right python.
+* The instruction to modify the first line of omni.py, omni-configure.py, etc.  to be `#!/usr/local/bin/python` is no longer needed as these files start with a `#!/usr/bin/env python` and so pick up the right python.
 
-=== Set PATH and PYTHONPATH environment variables ===
+### Set PATH and PYTHONPATH environment variables
 
 In order to be able to run omni.py, gcf-am.py and any of the scripts
 (e.g. readyToLogin.py) you will need to modify the `PATH` and the
