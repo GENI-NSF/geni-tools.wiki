@@ -44,7 +44,7 @@ from the [releases page](https://github.com/GENI-NSF/geni-tools/releases).
 
 ## Configure
 
-Follow the [standard instructions for configuring omni](http://trac.gpolab.bbn.com/gcf/wiki/OmniConfigure/Automatic).
+Follow the [standard instructions for configuring omni](https://github.com/GENI-NSF/geni-tools/wiki/Omni-Configuration-Automatically).
 
 ## Uninstall
  1. Drag the `omniTools-2.10` application from your `Applications` folder to `Trash`.
