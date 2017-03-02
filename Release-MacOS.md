@@ -66,7 +66,7 @@ Install pip
 
 If you want to test if your python can access the libraries you want, just start python
 in interactive mode (`python -i`) and try to import the module (e.g. `import M2Crypto`).
-These instructions for installing dependencies are also at http://trac.gpolab.bbn.com/gcf/wiki/QuickStart#Usinghomebrew.
+These instructions for installing dependencies are also at https://github.com/GENI-NSF/geni-tools/wiki/QuickStart#Usinghomebrew.
     
 * The instruction to modify the first line of omni.py, omni-configure.py, etc.  to be `#!/usr/local/bin/python` is no longer needed as these files start with a `#!/usr/bin/env python` and so pick up the right python.
 
@@ -129,19 +129,19 @@ For the changes to take effect in your current terminal run:
    source <configuration_file>
 ```
 
-These instructions are copied from http://trac.gpolab.bbn.com/gcf/wiki/QuickStart#a2.AddGCFtoyourpath
+These instructions are copied from https://github.com/GENI-NSF/geni-tools/wiki/QuickStart#a2.AddGCFtoyourpath
 
 ### Get the latest GCF release and configure omni
 
 1.  Unpack or move gcf-rel# to the `gcf` directory or whatever matches your `PATH` variable setting above.
 
     ```
-    git clone http://username@trac.gpolab.bbn.com/git/gcf.git  and then git checkout the correct release branch
+    git clone https://github.com/GENI-NSF/geni-tools.git  and then git checkout the correct release branch
     ```
 
 2.   Pull down user omni-bundle.zip from the portal to help with configuring for omni.
   * As of 2/11/2014 - do not pull the omni-bundle.zip down using Safari. Use any other browser.
-3.   Run `omni-configure.py`.   If that doesn't work look here: http://trac.gpolab.bbn.com/gcf/wiki/QuickStart
+3.   Run `omni-configure.py`.   If that doesn't work look here: https://github.com/GENI-NSF/geni-tools/wiki/QuickStart
 4.   Do basic tests
   * Run ` omni.py -h ` to see if it is working.
   * Talk to the Clearing House by typing ` omni.py getusercred -o `.
@@ -227,7 +227,7 @@ Notes for clarification:
 3.  Open the `omniTools-2.5.dmg` to mount it, and open the mounted device on Finder. Press `Cmd+J` and it will show a window where you can click the Picture Radio button in the Background pane.  Drag the `background.png` to this window, where it says “Drag image here”.
 4.  Close this window. Go back to Finder. Reorganize your file positions as you wish. Now, we need to hide the toolbar of the window. To do that, go to Finder menu  View → Hide Toolbar. Now, close your Finder and find your mounted device at the desktop. Right click it and choose “Eject”.
 5.  The `omniTools-2.5.dmg` must be converted to be read-only.  In the directory containing `omniTools-2.5.dmg`, type `hdiutil convert -format UDZO -o omniTools-2.5.dmg omniTools-2.5-mac-rc#.dmg`
-6.  `omniTools-2.5-mac-rc#.dmg` is what should be tested for tool setup.   Omni configuration needs to be followed after installation; instructions are here: http://trac.gpolab.bbn.com/gcf/wiki/OmniConfigure/Automatic
+6.  `omniTools-2.5-mac-rc#.dmg` is what should be tested for tool setup.   Omni configuration needs to be followed after installation; instructions are here: https://github.com/GENI-NSF/geni-tools/wiki/Omni-Configuration-Automatically
 
 ### Notes About Getting All This to Work
 
