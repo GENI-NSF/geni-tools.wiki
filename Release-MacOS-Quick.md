@@ -119,7 +119,7 @@ the bundle has been verified as a valid release.
  * Test dmg
   * Open
   * Test install by dragging !OmniTools to Applications
-  * Follow the [http://trac.gpolab.bbn.com/gcf/wiki/MacOS#Install install instructions] and confirm that `stitcher -h` works at the very least
+  * Follow the [install instructions](https://github.com/GENI-NSF/geni-tools/wiki/MacOS) and confirm that `stitcher -h` works at the very least
  * Un-install
   * In finder, drag `omniTools` to the trash
  * Eject omniTools dmg
