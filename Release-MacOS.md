@@ -2,7 +2,7 @@
 
 ## Get Omni Working on MacOS with a Ready Environment
 
-Go here: [https://github.com/GENI-NSF/geni-tools/wiki/Release-MacOS-Quick](Cranking Out the MacOS Omni Release) - if you have already done the steps stated below before (as on the separate GCF release laptop).   It is a cheat sheet for remembering the last few steps of the process.
+Go here: [Cranking Out the MacOS Omni Release](https://github.com/GENI-NSF/geni-tools/wiki/Release-MacOS-Quick) - if you have already done the steps stated below before (as on the separate GCF release laptop).   It is a cheat sheet for remembering the last few steps of the process.
 
 ## Get Omni Working on MacOS
 
