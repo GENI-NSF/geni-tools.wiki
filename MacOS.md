@@ -1,8 +1,7 @@
-[[PageOutline]]
-
-= Omni Tools for Mac OS =
+# Omni Tools for Mac OS
 
 For your convenience, we provide a pre-built binary containing the Omni tools. The Omni Tools package for Mac OS includes:
+
  * `clear-passphrases`
  * `omni`
  * `omni-configure`
@@ -11,42 +10,46 @@ For your convenience, we provide a pre-built binary containing the Omni tools. T
  * `addMemberToSliceandSlivers`
  * `remote-execute`
 
-'''Notes:'''
-    * These binaries have been tested with Mac OS 10.7-10.9.
+**Notes:**
 
-== Download ==
+* These binaries have been tested with Mac OS 10.7-10.9.
 
-Download [http://software.geni.net/local-sw/download&software=omniTools-2.10-mac.dmg omniTools-2.10-mac.dmg].
+## Download
 
-== Install ==
- 1. Double-click on {{{omniTools-2.10-mac.dmg}}} to unpack it.  This will result in a drive called {{{omniTools}}} to be mounted on your computer.  You should see this drive on your Desktop.
- 1. Double-click on the {{{omniTools}}} drive to open it.  
+The latest geni-tools binaries for MacOS can be downloaded
+from the [releases page](https://github.com/GENI-NSF/geni-tools/releases).
+
+## Install
+ 1. Double-click on `omniTools-2.10-mac.dmg` to unpack it.  This will result in a drive called `omniTools` to be mounted on your computer.  You should see this drive on your Desktop.
+ 1. Double-click on the `omniTools` drive to open it.  
  1. Drag the `omniTools-2.10` icon to the Applications icon.
  1. Open a terminal window.
  1. Run the script `/Applications/omniTools-2.10/addAliases.command`.  This script will add aliases for the various
-   omni tools in your {{{~/.bash_profile}}} or {{{~/.bash_login}}} or {{{~/.profile}}}.  (The script looks for these
+   omni tools in your `~/.bash_profile` or `~/.bash_login` or `~/.profile`.  (The script looks for these
    files in this order).
 
-'''Test the installation:'''
+**Test the installation:**
  1. Open a new terminal window.
  1. In this terminal window, run the command:
-{{{
-       omni --version
-}}}
-   If omni prints out its version number as below, you are all set!
-     {{{
-     omni: GENI Omni Command Line Aggregate Manager Tool Version 2.10
-     Copyright (c) 2015 Raytheon BBN Technologies
-     }}}
 
-== Configure ==
+    ```
+    omni --version
+    ```
+    If omni prints out its version number as below, you are all set!
 
-Follow the [wiki:OmniConfigure/Automatic standard instructions for configuring omni].
+    ```
+    omni: GENI Omni Command Line Aggregate Manager Tool Version 2.10
+    Copyright (c) 2015 Raytheon BBN Technologies
+    ```
 
-== Uninstall ==
- 1. Drag the "`omniTools-2.10`" application from your `Applications` folder to `Trash`.
- 1. Optional: Delete the aliases created during the install.  These aliases are added to your {{{~/.bash_profile}}} or {{{~/.bash_login}}} or {{{~/.profile}}}.
+## Configure
 
-== Known Issues ==
+Follow the [standard instructions for configuring omni](http://trac.gpolab.bbn.com/gcf/wiki/OmniConfigure/Automatic).
+
+## Uninstall
+ 1. Drag the `omniTools-2.10` application from your `Applications` folder to `Trash`.
+ 1. Optional: Delete the aliases created during the install.  These aliases are added to your `~/.bash_profile` or `~/.bash_login` or `~/.profile`.
+
+## Known Issues
  * Be sure to invoke the programs as `omni` and `stitcher`, not `omni.py` or `stitcher.py`, particularly if you still have an old version of omniTools installed.
- * Known Mac specific issues should be [https://github.com/GENI-NSF/geni-tools/issues?q=is%3Aopen+is%3Aissue+label%3Amac listed on GitHub].
+ * Known Mac specific issues should be [listed on GitHub](https://github.com/GENI-NSF/geni-tools/issues?q=is%3Aopen+is%3Aissue+label%3Amac).
