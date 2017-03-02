@@ -1,8 +1,4 @@
-[[PageOutline]]
-
-Based on [http://groups.geni.net/syseng/wiki/GENI-in-a-Box/omni-on-windows original instructions]
-
-[https://github.com/GENI-NSF/geni-tools/issues?utf8=%E2%9C%93&q=is%3Aissue+label%3Awindows Windows related tickets]
+[Windows related tickets](https://github.com/GENI-NSF/geni-tools/issues?utf8=%E2%9C%93&q=is%3Aissue+label%3Awindows)
 
 This page describes:
 
@@ -15,65 +11,92 @@ This page describes:
 To recreate the process, everything under used by omni 2.4.2 should work.   There was an attempt to update
 package versions in omni 2.5, and where they differ is noted in the instructions.
 
-== Get Omni Working on Windows 7 Pre-Setup VM ==
-Go here [wiki:QuickWindows Cranking Out the Windows Omni Release] if you have have the Windows 7 VM that is already set up using the steps below.
+## Get Omni Working on Windows 7 Pre-Setup VM
+Go here [Cranking Out the Windows Omni Release](https://github.com/GENI-NSF/geni-tools/wiki/Release-Windows-Quick) if you have have the Windows 7 VM that is already set up using the steps below.
 
-= Instructions for installing and running omni on Windows 7 =
+# Instructions for installing and running omni on Windows 7
 
 These instructions are for running omni as a Python program on Windows 7
 
-1. Install required programs and libraries[[BR]]
+**Install required programs and libraries**
+
 Most of these libraries/programs have several versions available. Make sure you download and install the one that matches your OS and Python version
 
 Most dependencies mentioned here are cached: http://www.gpolab.bbn.com/internal/projects/gcf/dependencies/
 
- A. Python 2.7 [http://python.org/download/ Python]
-  i. omni 2.4.2 used http://python.org/ftp/python/2.7.5/python-2.7.5.msi
-  ii. omni 2.5.2 used http://python.org/ftp/python/2.7.6/python-2.7.6.msi
-  - Also install Pip and Easy_Install: Instructions from:  http://docs.python-guide.org/en/latest/starting/install/win/ Run: python ez_setup.py and python get-pip.py
- B. M2Crypto [http://chandlerproject.org/Projects/MeTooCrypto#Downloads M2Crypto]
-  i. you need to specifically download [http://chandlerproject.org/pub/Projects/MeTooCrypto/M2Crypto-0.20.2.win32-py2.7.exe M2Crypto-0.20.2.win32-py2.7]
-  - For omni 2.5.2, there was an attempt to build M2Crypto from src but it was unreliable.  So since we could not move the version forward, we stay with the M2Crypto 0.20.2 version for Windows. This page http://www.gooli.org/blog/building-m2crypto-on-windows did work once, but the result could not be reproduced.   And if you try to rebuild, this Microsoft package is also necessary -  http://go.microsoft.com/?linkid=7729279, for Microsoft VSC++
- C. pyOpenSSL [https://launchpad.net/pyopenssl pyOpenSSL]
-  i. omni 2.4.2 used https://launchpad.net/pyopenssl/main/0.11/+download/pyOpenSSL-0.11.winxp32-py2.7.msi
-  ii. omni 2.5.2 used pip to install pyOpenSSL v0.14 (pip install pyOpenSSL==0.14)
- D. swigwin (swig for Windows) [http://www.swig.org/download.html swig]
-  i. omni 2.4.2 extracts into `C:\Program Files\swig" the following http://sourceforge.net/projects/swig/files/swigwin/swigwin-2.0.11/swigwin-2.0.11.zip/download?use_mirror=hivelocity
-  ii. omni 2.5.2 extracts into `C:\Program Files\swig" the following http://sourceforge.net/projects/swig/files/swigwin/swigwin-2.0.12/swigwin-2.0.12.zip/download?use_mirror=hivelocity
-  - winzip or 7-zip http://www.7-zip.org/download.htmlis needed to unzip the swig zip file and the package needs to be moved to C:\Program Files\swig" if you cannot successfully unzip there.
- E. OpenSSL http://slproweb.com/products/Win32OpenSSL.html
-  i. omni 2.4.2 used BOTH: http://www.microsoft.com/downloads/details.aspx?familyid=9B2DA534-3E03-4391-8A4D-074B9F2BC1BF and http://slproweb.com/download/Win32OpenSSL-1_0_1e.exe
-  ii. omni 2.5.2 used BOTH: http://www.microsoft.com/downloads/details.aspx?familyid=9B2DA534-3E03-4391-8A4D-074B9F2BC1BF and http://slproweb.com/download/Win32OpenSSL-1_0_1g.exe
- F. dateutil [http://labix.org/python-dateutil#head-2f49784d6b27bae60cde1cff6a535663cf87497b python dateutil]
-  i. omni 2.4.2 used http://labix.org/download/python-dateutil/python-dateutil-1.5.tar.gz
-  - after extracting the file into `C:\Python27\Lib\site-packages`, copy the {{{dateutil}}} folder and paste it into the {{{\Lib\site-packages\}}} folder in your Python folder (usually {{{C:\Python27\}}})
- G. `mkdir C:\tmp`
-  i. on Windows XP there was an `IOError: [Errno 2] No such file or directory: 'C:\\tmp\\sfa.log'` when trying to run `omni.py` (no arguments). The solution was to create `C:\tmp`
- J. Download git http://git-scm.com/download/win
-    - Choose: Run from the command prompt
- K. Create a .gcf in your local directory.   Check http://groups.geni.net/syseng/wiki/SwGit as  you need to at lease configure your user.name and user.email when pulling from git.
- L. Download a read-only copy of gcf [http://trac.gpolab.bbn.com/gcf/wiki/GettingGcf#Latestcodeusinggit].  Make sure you know which branch you should be building.  
+A. Python 2.7 [http://python.org/download/ Python]
 
-  * After the initial checkout, it may be necessary to checkout the correct branch i.e. git checkout rel-2.5.  Note:  I had a lot of trouble with using git from the command line.   I ended up resorting to the GUI to get my initial clone checkout to work.  And then I could use git from the command line.
-{{{
+1. omni 2.4.2 used http://python.org/ftp/python/2.7.5/python-2.7.5.msi
+1. omni 2.5.2 used http://python.org/ftp/python/2.7.6/python-2.7.6.msi
+
+* Also install Pip and Easy_Install: Instructions from:  http://docs.python-guide.org/en/latest/starting/install/win/ Run: python ez_setup.py and python get-pip.py
+
+B. M2Crypto [http://chandlerproject.org/Projects/MeTooCrypto#Downloads M2Crypto]
+
+1. you need to specifically download [http://chandlerproject.org/pub/Projects/MeTooCrypto/M2Crypto-0.20.2.win32-py2.7.exe M2Crypto-0.20.2.win32-py2.7]
+
+* For omni 2.5.2, there was an attempt to build M2Crypto from src but it was unreliable.  So since we could not move the version forward, we stay with the M2Crypto 0.20.2 version for Windows. This page http://www.gooli.org/blog/building-m2crypto-on-windows did work once, but the result could not be reproduced.   And if you try to rebuild, this Microsoft package is also necessary -  http://go.microsoft.com/?linkid=7729279, for Microsoft VSC++
+
+C. pyOpenSSL [https://launchpad.net/pyopenssl pyOpenSSL]
+
+1. omni 2.4.2 used https://launchpad.net/pyopenssl/main/0.11/+download/pyOpenSSL-0.11.winxp32-py2.7.msi
+1. omni 2.5.2 used pip to install pyOpenSSL v0.14 (pip install pyOpenSSL==0.14)
+
+D. swigwin (swig for Windows) [http://www.swig.org/download.html swig]
+
+1. omni 2.4.2 extracts into `C:\Program Files\swig" the following http://sourceforge.net/projects/swig/files/swigwin/swigwin-2.0.11/swigwin-2.0.11.zip/download?use_mirror=hivelocity
+1. omni 2.5.2 extracts into `C:\Program Files\swig" the following http://sourceforge.net/projects/swig/files/swigwin/swigwin-2.0.12/swigwin-2.0.12.zip/download?use_mirror=hivelocity
+
+* winzip or 7-zip http://www.7-zip.org/download.htmlis needed to unzip the swig zip file and the package needs to be moved to C:\Program Files\swig" if you cannot successfully unzip there.
+
+E. OpenSSL http://slproweb.com/products/Win32OpenSSL.html
+
+1. omni 2.4.2 used BOTH: http://www.microsoft.com/downloads/details.aspx?familyid=9B2DA534-3E03-4391-8A4D-074B9F2BC1BF and http://slproweb.com/download/Win32OpenSSL-1_0_1e.exe
+1. omni 2.5.2 used BOTH: http://www.microsoft.com/downloads/details.aspx?familyid=9B2DA534-3E03-4391-8A4D-074B9F2BC1BF and http://slproweb.com/download/Win32OpenSSL-1_0_1g.exe
+
+F. dateutil [http://labix.org/python-dateutil#head-2f49784d6b27bae60cde1cff6a535663cf87497b python dateutil]
+
+1. omni 2.4.2 used http://labix.org/download/python-dateutil/python-dateutil-1.5.tar.gz
+
+* after extracting the file into `C:\Python27\Lib\site-packages`, copy the {{{dateutil}}} folder and paste it into the {{{\Lib\site-packages\}}} folder in your Python folder (usually {{{C:\Python27\}}})
+
+G. `mkdir C:\tmp`
+
+1. on Windows XP there was an `IOError: [Errno 2] No such file or directory: 'C:\\tmp\\sfa.log'` when trying to run `omni.py` (no arguments). The solution was to create `C:\tmp`
+
+H. Download git http://git-scm.com/download/win
+
+* Choose: Run from the command prompt
+
+I. Create a .gcf in your local directory.   Check http://groups.geni.net/syseng/wiki/SwGit as  you need to at lease configure your user.name and user.email when pulling from git.
+
+J. Download a read-only copy of gcf [http://trac.gpolab.bbn.com/gcf/wiki/GettingGcf#Latestcodeusinggit].  Make sure you know which branch you should be building.  
+
+* After the initial checkout, it may be necessary to checkout the correct branch i.e. git checkout rel-2.5.  Note:  I had a lot of trouble with using git from the command line.   I ended up resorting to the GUI to get my initial clone checkout to work.  And then I could use git from the command line.
+
+    ```
     git clone http://username@trac.gpolab.bbn.com/git/gcf.git
-}}}
+    ```
 
-== Set Windows Environment Variables ==
- L. Set PYTHONPATH to `C:\gcf\src;C:\gcf\examples` ~~`C:\Python27\Lib;C:\Python27\DLLs;C:\Python27\Lib\lib-tk;C:\gcf\src;C:\gcf\src\omnilib\frameworks\;C:\gcf\src\sfa`~~
- M. Add to PATH: `;C:\Python27;C:\gcf\src;C:\gcf\examples`
+## Set Windows Environment Variables
 
-== Omni Quick Start Instructions == 
+1. Set PYTHONPATH to `C:\gcf\src;C:\gcf\examples` ~~`C:\Python27\Lib;C:\Python27\DLLs;C:\Python27\Lib\lib-tk;C:\gcf\src;C:\gcf\src\omnilib\frameworks\;C:\gcf\src\sfa`~~
+2. Add to PATH: `;C:\Python27;C:\gcf\src;C:\gcf\examples`
+
+## Omni Quick Start Instructions
+
 Use [http://trac.gpolab.bbn.com/gcf/wiki/OmniQuickStart Omni Quick Start] instructions
- A. Download the omni bundle and leave it in the Downloads folder
- B. In the Windows CMD shell, run:
-{{{
-omni-configure.py
-}}}
 
- i. If there are warnings about your key permissions ignore them and enter your passphrase for your cert when prompted. This generates {{{geni_cert_portal.PEM}}} in the {{{.ssl}}} folder and {{{geni_key_portal}}} and {{{geni_key_portal.pub}}} in {{{.ssh}}}. It should also generate {{{omni-config}}} in {{{.gcf}}}. 
+1. Download the omni bundle and leave it in the Downloads folder
+2. In the Windows CMD shell, run:
 
-== Testing omni ==
+    ```
+    omni-configure.py
+    ```
+
+  i. If there are warnings about your key permissions ignore them and enter your passphrase for your cert when prompted. This generates {{{geni_cert_portal.PEM}}} in the {{{.ssl}}} folder and {{{geni_key_portal}}} and {{{geni_key_portal.pub}}} in {{{.ssh}}}. It should also generate {{{omni-config}}} in {{{.gcf}}}. 
+
+## Testing omni
 Run omni, from the {{{src}}} folder in the gcf install, run
 {{{
 omni.py -h 
@@ -93,7 +116,7 @@ This ensures that omni can talk to the clearinghouse and at least 1 aggregate ma
 
 Even better, do a real run of stitcher and then readyToLogin.
 
-= Converting omni.py to omni.exe =
+# Converting omni.py to omni.exe
 
 These instructions are for generating omni.exe using py2exe
 
@@ -134,7 +157,7 @@ addMemberToSliceAndSlivers.exe -h
 
 4. More fully test, particularly if new files have been added to the installer (like config files). For example, use stitcher to reserve a stitched toplogy, then readyToLogin to confirm the resources are ready.
 
-= Creating a Windows Installer for Omni Packages =
+# Creating a Windows Installer for Omni Packages
 
 These instructions are for creating a Windows installer for omni.exe - leveraging the work done from below.[[BR]]
  
@@ -143,7 +166,7 @@ The only thing necessary is to install the Inno Setup Tool.  A file in `gcf/wind
 
 The other big difference is that Windows 7 has a new notion of running things as sudo, [administrator].   To get the instructions below to work - the ISTool needs to be run as administrator.  Running as a regular user does not allow the ISTool to get associated with .iss files.  And installation of things is done in the /Users/local_user space instead of in generic system directories.   So, the omniTools package will be found in /Users/local_user/gcf/executables as specified by the package_builder.iss file.  And setting up the ISTool was not verified when omni 2.5 was built.
 
-= Creating a Windows Installer for omni 2.4 =
+# Creating a Windows Installer for omni 2.4
 
 These instructions are for creating a Windows installer for omni.exe
 
@@ -205,8 +228,6 @@ To sum up the steps to create the script (Note that the latest version of the sc
 
 After running omnisetup.exe to install omni, the user should be able to navigate to that folder in the Windows CMD Shell and run {{{omni.exe}}} as they would the python version. By default it is installed in {{{Program Files (x86)\omniTools}}}.
 
-= To Do =
+# To Do
 
 There is a To Do list for future work with omni on Windows [http://groups.geni.net/syseng/wiki/GENI-in-a-Box/omni-on-windows/todo on this wiki page]
-
-
