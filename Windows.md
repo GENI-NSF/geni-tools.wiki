@@ -23,7 +23,7 @@ If at runtime you get errors, it may be that you need certain Microsoft librarie
 Download [Microsoft Visual C++ 2008 Redistributable Package](http://www.microsoft.com/downloads/details.aspx?familyid=9B2DA534-3E03-4391-8A4D-074B9F2BC1BF)
 
 ## Upgrade
- 1. Uninstall.   Follow the instructions below for uninstalling [Uninstall](#Uninstall).
+ 1. Uninstall.   Follow the [instructions below](#uninstall) for uninstalling.
  2. Proceed with the Install Instructions.
 
 ## Install
@@ -58,7 +58,7 @@ In _Windows 7_, the uninstaller application is found by navigating `Start menu -
 
 In _Windows 8_, right click on Start icon and select "Programs and Features" and on resulting windows double-click "omniTools-2.10". This will uninstall omniTools-2.10. 
 
-After un-installing the binary, you may edit your PATH environment variable to delete the entry for omniTools, reversing the instructions listed [above](#Install).
+After un-installing the binary, you may edit your PATH environment variable to delete the entry for omniTools, reversing the instructions listed [above](#install).
 
 ## Known Issues
 
