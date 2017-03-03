@@ -13,26 +13,34 @@ In order to install and run gcf/omni you will need to follow these steps.
 
 ## 1. Create the gcf directory
 
-      * If you have downloaded the software from the git repository, you can skip this step.
-      {{{
-      tar xvfz gcf-2.10.tar.gz
-      }}}
-      * Move the gcf directory to the directory where you want to permanently keep gcf. This might be your home directory. [[BR]]If you have `sudo` privileges in your host, you might want to consider moving the gcf package under `/usr/local/bin/` for a cleaner setup. 
-      {{{
-      [sudo] mv gcf-2.10 <install-dir>
-      }}}
-      * Create a symbolic link  called `gcf` to your installation directory. This will make the process of upgrading omni easier.
-         - If this is your first time installing gcf, do:
-      {{{
-      cd <install-dir>
-      ln -s gcf-2.10 gcf
-      }}}
-         - If you are upgrading your gcf, do:
-      {{{
-      cd <install-dir>
-      rm gcf; ln -s gcf-2.10 gcf
-      }}}
+* If you have downloaded the software from the git repository, you can skip this step.
 
+    ```
+    tar xvfz gcf-2.10.tar.gz
+    ```
+
+* Move the gcf directory to the directory where you want to permanently keep gcf. This might be your home directory.
+If you have `sudo` privileges in your host, you might want to consider moving the gcf package under
+`/usr/local/bin/` for a cleaner setup. 
+
+    ```
+    [sudo] mv gcf-2.10 <install-dir>
+    ```
+
+* Create a symbolic link  called `gcf` to your installation directory. This will make the process of upgrading omni easier.
+   * If this is your first time installing gcf, do:
+
+        ```
+        cd <install-dir>
+        ln -s gcf-2.10 gcf
+        ```
+
+   * If you are upgrading your gcf, do:
+
+        ```
+        cd <install-dir>
+        rm gcf; ln -s gcf-2.10 gcf
+        ```
 
 ## 2. Add GCF to your path and define aliases
 
