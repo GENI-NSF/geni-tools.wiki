@@ -56,9 +56,10 @@ time you login to your host.  The name of the configuration file is
 dependent on the shell you are running. 
 
 In order to figure out which shell you are using run:
-{{{
- ps -p $$
-}}}
+
+```
+ps -p $$
+```
 
 If you are using a bash shell, copy and paste these lines to the end
 of your `.bashrc` file. This file is located in your home
@@ -69,7 +70,7 @@ them to the configuration file of your shell. Make sure to replace
 example if you have installed gcf under `/usr/local/bin/` then
 `<PATH-TO-GCF-DIR>` is `/usr/local/bin/gcf`.
 
-{{{
+```
 # set PATH so it includes geni software if it exists
 if [ -d "<PATH-TO-GCF-DIR>/src" ] ; then
     PATH="<PATH-TO-GCF-DIR>/src:<PATH-TO-GCF-DIR>/examples:$PATH"
@@ -83,21 +84,25 @@ alias clear-passphrases='clear-passphrases.py'
 alias stitcher='stitcher.py'
 alias remote-execute='remote-execute.py'
 alias addMemberToSliceAndSlivers='addMemberToSliceAndSlivers.py'
-}}}
+```
 
 For the changes to take effect in your current terminal run:
-{{{
-   source <configuration_file>
-}}}
+
+```
+source <configuration_file>
+```
 
 ## 3. Install software dependencies
 
 The GCF package is intended to be run on a recent Unix distribution. Python 2.6 or better is required. This software is not Python 3 compatible. This software requires a number of readily available software packages. Most modern Linux distributions should have these packages available via their native package management suite (eg. yum or apt). [[BR]][[BR]]Follow the instructions below for installing all the software dependencies for your platform. If you want to see exactly what is installed you can review the [#SoftwareDependencies Software Dependencies] list below.
-      * [#DebianUbuntu Debian/Ubuntu]
-      * [#RedHatFedora RedHat/Fedora]
-      * [#CentOS CentOS]
-      * [#MacOSX Mac OSX]
-      * '''Other''': If your platform is not listed above, install the [#SoftwareDependencies Software Dependencies] manually. Email [mailto:gcf-developers@googlegroups.com] for help. [[BR]]NOTE: '''Windows users''', you might want to consider using Cygwin. 
+
+* [Debian/Ubuntu](#debian--ubuntu)
+* [RedHat/Fedora](#redhat--fedora)
+* [CentOS](#centos)
+* [Mac OSX](#mac-os-x)
+* **Other**: If your platform is not listed above, install the [Software Dependencies](#software-dependencies) manually. Post to [GENI Users](https://groups.google.com/forum/#!forum/geni-users) for help.
+
+NOTE: **Windows users**, you might want to consider using Cygwin. 
 
 ## 4. Configure and test the installation
 
