@@ -177,64 +177,84 @@ The other big difference is that Windows 7 has a new notion of running things as
 
 These instructions are for creating a Windows installer for omni.exe
 
-
 I created an installer using Inno Setup, ISTool, and a Windows VB Script that installs Omni and then downloads and installs OpenSSH and OpenSSL for Windows. This uses hardcoded direct links to download OpenSSH and OpenSSL from their respective host sites and may break if those pages are ever taken down.
 
 1. Download and install Inno Setup and ISTool
- A. [http://www.jrsoftware.org/isdl.php Inno Setup]
-    i. omni 2.4.2 used http://www.jrsoftware.org/download.php/is.exe?site=1
- B. [http://sourceforge.net/projects/istool/ ISTool]
 
-Inno Setup is the program to create a Windows installer, ISTool is a GUI to generate Inno Setup scripts.
+   1. [Inno Setup](http://www.jrsoftware.org/isdl.php)
 
-2. Open ISTool to create the Inno Setup script[[BR]]
+      * omni 2.4.2 used http://www.jrsoftware.org/download.php/is.exe?site=1
+
+   1. [ISTool](http://sourceforge.net/projects/istool/)
+
+    Inno Setup is the program to create a Windows installer, ISTool is a GUI to generate Inno Setup scripts.
+
+2. Open ISTool to create the Inno Setup script
 
 In Windows 7 and above, ISTool needs to be explicitly run as Administrator.  When choosing the app, you have to right-click to ask the program to be run as administrator.
 
-Emily adapted [http://joinpgn.com/contents/tutorials/06052009169-inno-setup-tutorial this ISTool tutorial] to create the Inno Setup script, which is in git under `gcf/windows_install/package_builder.iss`. Opening this file in ISTool will allow you to see all the options that were used to make the file.
+Emily adapted [this ISTool tutorial](http://joinpgn.com/contents/tutorials/06052009169-inno-setup-tutorial) to create the Inno Setup script, which is in git under `gcf/windows_install/package_builder.iss`. Opening this file in ISTool will allow you to see all the options that were used to make the file.
 
 To sum up the steps to create the script (Note that the latest version of the script is in `gcf/windows_install/package_builder.iss`):
- 0. In ISTools under Preferences select the button "Associated IS Tool with Inno Setup scripts"
- A. Save the blank project as a new Inno Setup Script
- B. Under Project -> Setup Options
-  i. Under the Compiler tab, edit the Output Directory to be where the final setup executable will be saved, and the Output Based Filename to be the name of the setup executable
-    - Output directory: `C:\Program Files\gcf\executables`
-    - Output base filename: `omni-tools-X.X.X-setup` (where X.X.X is the version number eg `omni-2.4.2-setup`)
-  ii. The name, version and privileges required are set in the Application tab. Also under this tab, BBN may want to add files to the Info Before, Info After, or License area so they are displayed during setup. 
-    - Application name: `Omni`
-    - Application version: `Omni Tools vX.X.X` (this should include the "Application Name followed by the version number (e.g. omni v2.4.2))
-    - Application copyright: `2010-2013` (where the final year is the present year)
-    - Info after file: `InfoAfterFile.rtf` (found in the `gcf/windows_install` directory)
-    - License file: `license.rtf` (found in the `gcf/windows_install` directory)
-  iii. App Directory tab is where you set the directory the program will be installed into. 
-    - Create application directory: `{pf}\omniTools` (where `{pf}` will generate the Program Files directory)
-  iv. Under Program Group put Omni Tools as the group name. 
-    - Default group name: `Omni Tools`
-  v. Pages has options for what steps appear during the installation
- C. Go to the {{{Files and Dirs}}} section in the main ISTool window. Select everything in the {{{dist}}} folder and drag and drop it into this area
- D. Drag and drop the following files to this page as well:
-  i. {{{install.vbs}}}
-  i. `swdev.ico` 
- E. Configure Icons (add an icon by right clicking and selecting `New item...`)
-  i. Documentation
-     - Name: `{group}\Documentation`
-     - Filename: `http://trac.gpolab.bbn.com/gcf/wiki`
-     - Comment: `omni wiki`
-  ii. Configuration
-     - Name: `{group}\How To Configure Omni`
-     - Filename: `http://trac.gpolab.bbn.com/gcf/wiki/OmniConfig/Automatic`
-     - Comment: `Instructions for configuring omni`
-  iii. Uninstall
-     - Project menu -> "Create Uninstall Icon"
- F. Go to the Install Run section
-  i. click the New Item icon that looks like a little file with a pen
-  ii. From the Filename dropdown find {{{install.vbs}}}
-  iii. Select "Shell execute". This is necessary because the script is not an .exe or .com file
- G. hit {{{ctl+F9}}} to generate omnisetup.exe
+
+1. In ISTools under Preferences select the button "Associated IS Tool with Inno Setup scripts"
+2. Save the blank project as a new Inno Setup Script
+3. Under Project -> Setup Options
+
+   1. Under the Compiler tab, edit the Output Directory to be where the final setup executable will be saved, and the Output Based Filename to be the name of the setup executable
+
+      * Output directory: `C:\Program Files\gcf\executables`
+      * Output base filename: `omni-tools-X.X.X-setup` (where X.X.X is the version number eg `omni-2.4.2-setup`)
+
+   2. The name, version and privileges required are set in the Application tab. Also under this tab, BBN may want to add files to the Info Before, Info After, or License area so they are displayed during setup.
+
+      * Application name: `Omni`
+      * Application version: `Omni Tools vX.X.X` (this should include the "Application Name followed by the version number (e.g. omni v2.4.2))
+      * Application copyright: `2010-2013` (where the final year is the present year)
+      * Info after file: `InfoAfterFile.rtf` (found in the `gcf/windows_install` directory)
+      * License file: `license.rtf` (found in the `gcf/windows_install` directory)
+
+   3. App Directory tab is where you set the directory the program will be installed into. 
+
+      * Create application directory: `{pf}\omniTools` (where `{pf}` will generate the Program Files directory)
+
+   4. Under Program Group put Omni Tools as the group name. 
+
+      * Default group name: `Omni Tools`
+
+   5. Pages has options for what steps appear during the installation
+
+4. Go to the `Files and Dirs` section in the main ISTool window. Select everything in the `dist` folder and drag and drop it into this area
+5. Drag and drop the following files to this page as well:
+
+   1. `install.vbs`
+   2. `swdev.ico` 
+
+6. Configure Icons (add an icon by right clicking and selecting `New item...`)
+
+   1. Documentation
+
+      * Name: `{group}\Documentation`
+      * Filename: `http://trac.gpolab.bbn.com/gcf/wiki`
+      * Comment: `omni wiki`
+
+   2. Configuration
+
+      * Name: `{group}\How To Configure Omni`
+      * Filename: `http://trac.gpolab.bbn.com/gcf/wiki/OmniConfig/Automatic`
+      * Comment: `Instructions for configuring omni`
+
+   3. Uninstall
+
+      * Project menu -> "Create Uninstall Icon"
+
+7. Go to the Install Run section
+
+   1. click the New Item icon that looks like a little file with a pen
+   2. From the Filename dropdown find `install.vbs`
+   3. Select "Shell execute". This is necessary because the script is not an .exe or .com file
+
+8. hit `ctl+F9` to generate omnisetup.exe
 
 
-After running omnisetup.exe to install omni, the user should be able to navigate to that folder in the Windows CMD Shell and run {{{omni.exe}}} as they would the python version. By default it is installed in {{{Program Files (x86)\omniTools}}}.
-
-# To Do
-
-There is a To Do list for future work with omni on Windows [http://groups.geni.net/syseng/wiki/GENI-in-a-Box/omni-on-windows/todo on this wiki page]
+After running omnisetup.exe to install omni, the user should be able to navigate to that folder in the Windows CMD Shell and run `omni.exe` as they would the python version. By default it is installed in `Program Files (x86)\omniTools`.
