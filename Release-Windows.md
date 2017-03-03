@@ -24,25 +24,25 @@ Most of these libraries/programs have several versions available. Make sure you 
 
 Most dependencies mentioned here are cached: http://www.gpolab.bbn.com/internal/projects/gcf/dependencies/
 
-A. Python 2.7 [http://python.org/download/ Python]
+A. Python 2.7 [Python](http://python.org/download/)
 
 1. omni 2.4.2 used http://python.org/ftp/python/2.7.5/python-2.7.5.msi
 1. omni 2.5.2 used http://python.org/ftp/python/2.7.6/python-2.7.6.msi
 
 * Also install Pip and Easy_Install: Instructions from:  http://docs.python-guide.org/en/latest/starting/install/win/ Run: python ez_setup.py and python get-pip.py
 
-B. M2Crypto [http://chandlerproject.org/Projects/MeTooCrypto#Downloads M2Crypto]
+B. M2Crypto [M2Crypto](http://chandlerproject.org/Projects/MeTooCrypto#Downloads)
 
-1. you need to specifically download [http://chandlerproject.org/pub/Projects/MeTooCrypto/M2Crypto-0.20.2.win32-py2.7.exe M2Crypto-0.20.2.win32-py2.7]
+1. you need to specifically download [M2Crypto-0.20.2.win32-py2.7](http://chandlerproject.org/pub/Projects/MeTooCrypto/M2Crypto-0.20.2.win32-py2.7.exe)
 
 * For omni 2.5.2, there was an attempt to build M2Crypto from src but it was unreliable.  So since we could not move the version forward, we stay with the M2Crypto 0.20.2 version for Windows. This page http://www.gooli.org/blog/building-m2crypto-on-windows did work once, but the result could not be reproduced.   And if you try to rebuild, this Microsoft package is also necessary -  http://go.microsoft.com/?linkid=7729279, for Microsoft VSC++
 
-C. pyOpenSSL [https://launchpad.net/pyopenssl pyOpenSSL]
+C. pyOpenSSL [pyOpenSSL](https://launchpad.net/pyopenssl)
 
 1. omni 2.4.2 used https://launchpad.net/pyopenssl/main/0.11/+download/pyOpenSSL-0.11.winxp32-py2.7.msi
 1. omni 2.5.2 used pip to install pyOpenSSL v0.14 (pip install pyOpenSSL==0.14)
 
-D. swigwin (swig for Windows) [http://www.swig.org/download.html swig]
+D. swigwin (swig for Windows) [swig](http://www.swig.org/download.html)
 
 1. omni 2.4.2 extracts into `C:\Program Files\swig" the following http://sourceforge.net/projects/swig/files/swigwin/swigwin-2.0.11/swigwin-2.0.11.zip/download?use_mirror=hivelocity
 1. omni 2.5.2 extracts into `C:\Program Files\swig" the following http://sourceforge.net/projects/swig/files/swigwin/swigwin-2.0.12/swigwin-2.0.12.zip/download?use_mirror=hivelocity
@@ -54,7 +54,7 @@ E. OpenSSL http://slproweb.com/products/Win32OpenSSL.html
 1. omni 2.4.2 used BOTH: http://www.microsoft.com/downloads/details.aspx?familyid=9B2DA534-3E03-4391-8A4D-074B9F2BC1BF and http://slproweb.com/download/Win32OpenSSL-1_0_1e.exe
 1. omni 2.5.2 used BOTH: http://www.microsoft.com/downloads/details.aspx?familyid=9B2DA534-3E03-4391-8A4D-074B9F2BC1BF and http://slproweb.com/download/Win32OpenSSL-1_0_1g.exe
 
-F. dateutil [http://labix.org/python-dateutil#head-2f49784d6b27bae60cde1cff6a535663cf87497b python dateutil]
+F. dateutil [python dateutil](http://labix.org/python-dateutil#head-2f49784d6b27bae60cde1cff6a535663cf87497b)
 
 1. omni 2.4.2 used http://labix.org/download/python-dateutil/python-dateutil-1.5.tar.gz
 
@@ -68,14 +68,14 @@ H. Download git http://git-scm.com/download/win
 
 * Choose: Run from the command prompt
 
-I. Create a .gcf in your local directory.   Check http://groups.geni.net/syseng/wiki/SwGit as  you need to at lease configure your user.name and user.email when pulling from git.
+I. Create a .gcf in your local directory.   You need to at least configure your user.name and user.email when pulling from git.
 
-J. Download a read-only copy of gcf [http://trac.gpolab.bbn.com/gcf/wiki/GettingGcf#Latestcodeusinggit].  Make sure you know which branch you should be building.  
+J. Clone the [geni-tools repository](https://github.com/GENI-NSF/geni-tools). Make sure you know which branch you should be building.  
 
 * After the initial checkout, it may be necessary to checkout the correct branch i.e. git checkout rel-2.5.  Note:  I had a lot of trouble with using git from the command line.   I ended up resorting to the GUI to get my initial clone checkout to work.  And then I could use git from the command line.
 
     ```
-    git clone http://username@trac.gpolab.bbn.com/git/gcf.git
+    git clone https://github.com/GENI-NSF/geni-tools.git
     ```
 
 ## Set Windows Environment Variables
