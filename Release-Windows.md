@@ -58,7 +58,7 @@ F. dateutil [http://labix.org/python-dateutil#head-2f49784d6b27bae60cde1cff6a535
 
 1. omni 2.4.2 used http://labix.org/download/python-dateutil/python-dateutil-1.5.tar.gz
 
-* after extracting the file into `C:\Python27\Lib\site-packages`, copy the {{{dateutil}}} folder and paste it into the {{{\Lib\site-packages\}}} folder in your Python folder (usually {{{C:\Python27\}}})
+* after extracting the file into `C:\Python27\Lib\site-packages`, copy the `dateutil` folder and paste it into the `\Lib\site-packages\` folder in your Python folder (usually `C:\Python27\`)
 
 G. `mkdir C:\tmp`
 
@@ -85,7 +85,7 @@ J. Download a read-only copy of gcf [http://trac.gpolab.bbn.com/gcf/wiki/Getting
 
 ## Omni Quick Start Instructions
 
-Use [http://trac.gpolab.bbn.com/gcf/wiki/OmniQuickStart Omni Quick Start] instructions
+Use [Omni Quick Start](https://github.com/GENI-NSF/geni-tools/wiki/GCF-Quick-Start) instructions
 
 1. Download the omni bundle and leave it in the Downloads folder
 2. In the Windows CMD shell, run:
@@ -94,24 +94,28 @@ Use [http://trac.gpolab.bbn.com/gcf/wiki/OmniQuickStart Omni Quick Start] instru
     omni-configure.py
     ```
 
-  i. If there are warnings about your key permissions ignore them and enter your passphrase for your cert when prompted. This generates {{{geni_cert_portal.PEM}}} in the {{{.ssl}}} folder and {{{geni_key_portal}}} and {{{geni_key_portal.pub}}} in {{{.ssh}}}. It should also generate {{{omni-config}}} in {{{.gcf}}}. 
+  i. If there are warnings about your key permissions ignore them and enter your passphrase for your cert when prompted. This generates `geni_cert_portal.PEM` in the `.ssl` folder and `geni_key_portal` and `geni_key_portal.pub` in `.ssh`. It should also generate `omni-config` in `.gcf`. 
 
 ## Testing omni
-Run omni, from the {{{src}}} folder in the gcf install, run
-{{{
+Run omni, from the `src` folder in the gcf install, run
+
+```
 omni.py -h 
-}}}
+```
 
 The arguments are the same as omni on Unix, e.g.
-{{{
-omni.py createslice myslice
-}}}
 
-Try running at least 
-{{{
+```
+omni.py createslice myslice
+```
+
+Try running at least
+
+```
 omni.py getusercred
 omni.py -a gpo-ig getversion
-}}}
+```
+
 This ensures that omni can talk to the clearinghouse and at least 1 aggregate manager.
 
 Even better, do a real run of stitcher and then readyToLogin.
@@ -120,10 +124,11 @@ Even better, do a real run of stitcher and then readyToLogin.
 
 These instructions are for generating omni.exe using py2exe
 
-This should create a Windows executable that does not require Python to run. However, for the py2exe compilation to work, omni must first be running as a Python program. Once py2exe is run successfully, the {{{dist}}} folder should contain everything needed to run the executable.
+This should create a Windows executable that does not require Python to run. However, for the py2exe compilation to work, omni must first be running as a Python program. Once py2exe is run successfully, the `dist` folder should contain everything needed to run the executable.
 
-'''Also note:''' py2exe needs all imports explicit and not on the fly. This should be already changed in the main version of omni.py and you shouldn't have to deal with it. In particular, the following includes need to be explicit (a .* does not work)
-{{{
+**Also note:** py2exe needs all imports explicit and not on the fly. This should be already changed in the main version of omni.py and you shouldn't have to deal with it. In particular, the following includes need to be explicit (a .* does not work)
+
+```
 import gcf.omnilib.frameworks.framework_apg
 import gcf.omnilib.frameworks.framework_base
 import gcf.omnilib.frameworks.framework_gcf
@@ -133,33 +138,35 @@ import gcf.omnilib.frameworks.framework_of
 import gcf.omnilib.frameworks.framework_pg
 import gcf.omnilib.frameworks.framework_pgch
 import gcf.omnilib.frameworks.framework_sfa
-}}}
+```
 
-1. install py2exe [http://sourceforge.net/projects/py2exe/ py2exe]
-   i. omni 2.4.2 used: http://sourceforge.net/projects/py2exe/files/py2exe/0.6.9/py2exe-0.6.9.win32-py2.7.exe/download
+1. install py2exe [py2exe](http://sourceforge.net/projects/py2exe/ )
+  i. omni 2.4.2 used: http://sourceforge.net/projects/py2exe/files/py2exe/0.6.9/py2exe-0.6.9.win32-py2.7.exe/download
 
-2. In the Windows CMD shell, go to your gcf installation's {{{src}}} folder. From that folder run 
-{{{
-cd gcf/src
-python ..\windows_install\setup.py py2exe
-}}}
+2. In the Windows CMD shell, go to your gcf installation's `src` folder. From that folder run
 
-3. This should create two folders in {{{src}}}, {{{dist}}} which is the files to be distributed and that are necessary to run your {{{.exe}}} and {{{build}}}.  Test that the executables were created:
-{{{
-cd dist
-omni.exe -h # should work
-omni-configure.exe -h # should work
-readyToLogin.exe -h # should work
-clear-passphrases.exe -h # should work
-stitcher.exe -h
-addMemberToSliceAndSlivers.exe -h
-}}}
+    ```
+    cd gcf/src
+    python ..\windows_install\setup.py py2exe
+    ```
+
+3. This should create two folders in `src`, `dist` which is the files to be distributed and that are necessary to run your `.exe` and `build`.  Test that the executables were created:
+
+    ```
+    cd dist
+    omni.exe -h # should work
+    omni-configure.exe -h # should work
+    readyToLogin.exe -h # should work
+    clear-passphrases.exe -h # should work
+    stitcher.exe -h
+    addMemberToSliceAndSlivers.exe -h
+    ```
 
 4. More fully test, particularly if new files have been added to the installer (like config files). For example, use stitcher to reserve a stitched toplogy, then readyToLogin to confirm the resources are ready.
 
 # Creating a Windows Installer for Omni Packages
 
-These instructions are for creating a Windows installer for omni.exe - leveraging the work done from below.[[BR]]
+These instructions are for creating a Windows installer for omni.exe - leveraging the work done from below.
  
 Since there is already a package_builder.iss file, the only thing really necessary to do is to run the Inno Setup Tool using the package_builder.iss.
 The only thing necessary is to install the Inno Setup Tool.  A file in `gcf/windows_install` called, package_builder.iss, is all that is necessary to open in the Inno Tool and then run.  This will create on omniTools-rel#-win-rc#-setup.exe, ex omniTools-2.5.3-win-rc4-setup.exe.   Updating the field, OutputBaseFilename, in the file is usually all that is necessary unless new files need to be added to the omniTools package. 
