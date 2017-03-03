@@ -235,13 +235,13 @@ To sum up the steps to create the script (Note that the latest version of the sc
    1. Documentation
 
       * Name: `{group}\Documentation`
-      * Filename: `http://trac.gpolab.bbn.com/gcf/wiki`
+      * Filename: `https://github.com/GENI-NSF/geni-tools`
       * Comment: `omni wiki`
 
    2. Configuration
 
       * Name: `{group}\How To Configure Omni`
-      * Filename: `http://trac.gpolab.bbn.com/gcf/wiki/OmniConfig/Automatic`
+      * Filename: `https://github.com/GENI-NSF/geni-tools/wiki/Omni-Configuration-Automatically`
       * Comment: `Instructions for configuring omni`
 
    3. Uninstall
