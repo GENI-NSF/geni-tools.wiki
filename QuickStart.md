@@ -1,30 +1,17 @@
-[[PageOutline]]
+# GCF/Omni Installation
 
-= GCF/Omni Installation =
-
-{{{
-#!html
-
-
-<table id="Table_01"  border="0" cellpadding="5" cellspacing="0">
-	<tr height="90">
-		<td align="center">
-			<img src="http://trac.gpolab.bbn.com/gcf/attachment/wiki/Graphics/install_gcf_orange_caption.png?format=raw" width="60"  alt="Install GCF">
-                        
-                        
-               </td>
-		<td>
-These instructions assume <a href="http://software.geni.net/local-sw/download&software=gcf-2.10.tar.gz" target="_blank">gcf version 2.10</a> and a Unix based machine. If you have a different gcf version you will need to modify the corresponding filenames. For a Windows or Mac Omni only install, <a href="http://trac.gpolab.bbn.com/gcf">download the appropriate installer</a>. Then see the <a href="http://trac.gpolab.bbn.com/gcf/wiki/Windows">Windows</a> or <a href="http://trac.gpolab.bbn.com/gcf/wiki/MacOS">Mac</a> installation instructions. If you are upgrading from an older gcf version, follow the <a href="http://trac.gpolab.bbn.com/gcf/wiki/QuickStart#Upgrade">Upgrade GCF instructions</a>.
+These instructions assume [geni-tools version 2.10](https://github.com/GENI-NSF/geni-tools/releases/tag/v2.10)
+and a Unix based machine. If you have a different geni-tools version you will need to modify the corresponding
+filenames. For a Windows or Mac Omni only install, download the appropriate installer from the
+[release page](https://github.com/GENI-NSF/geni-tools/releases/tag/v2.10). Then see the
+[Windows](https://github.com/GENI-NSF/geni-tools/wiki/Windows)
+or [Mac](https://github.com/GENI-NSF/geni-tools/wiki/MacOS) installation instructions.
+If you are upgrading from an older geni-tools version,
+follow the [Upgrade GCF instructions](#upgrade).
 In order to install and run gcf/omni you will need to follow these steps. 
-                </td>
-	</tr>
-
-</table>
-
-}}}
 
 
-== 1. Create the gcf directory ==
+## 1. Create the gcf directory
 
       * If you have downloaded the software from the git repository, you can skip this step.
       {{{
@@ -47,7 +34,7 @@ In order to install and run gcf/omni you will need to follow these steps.
       }}}
 
 
-==  2. Add GCF to your path and define aliases == 
+## 2. Add GCF to your path and define aliases
 
 In order to be able to run omni.py, gcf-am.py and any of the scripts
 (e.g. readyToLogin.py) you will need to modify the `PATH` and the
@@ -95,7 +82,8 @@ For the changes to take effect in your current terminal run:
    source <configuration_file>
 }}}
 
-== 3. Install software dependencies ==
+## 3. Install software dependencies
+
 The GCF package is intended to be run on a recent Unix distribution. Python 2.6 or better is required. This software is not Python 3 compatible. This software requires a number of readily available software packages. Most modern Linux distributions should have these packages available via their native package management suite (eg. yum or apt). [[BR]][[BR]]Follow the instructions below for installing all the software dependencies for your platform. If you want to see exactly what is installed you can review the [#SoftwareDependencies Software Dependencies] list below.
       * [#DebianUbuntu Debian/Ubuntu]
       * [#RedHatFedora RedHat/Fedora]
@@ -103,33 +91,40 @@ The GCF package is intended to be run on a recent Unix distribution. Python 2.6 
       * [#MacOSX Mac OSX]
       * '''Other''': If your platform is not listed above, install the [#SoftwareDependencies Software Dependencies] manually. Email [mailto:gcf-developers@googlegroups.com] for help. [[BR]]NOTE: '''Windows users''', you might want to consider using Cygwin. 
 
-== 4. Configure and test the installation ==
+## 4. Configure and test the installation
+
       * [OmniConfigure/Automatic Instructions for Omni users]. For experimenters that want to use the command line tool to reserve resources in GENI. 
       * [GcfQuickStart Instructions for Aggregate developers]
  
 ----
-= Upgrade =
+
+# Upgrade
+
 In order to upgrade gcf, simply follow  [#a1.Createthegcfdirectory the instructions about creating a gcf dir]. 
 
 '''NOTE''': If you have any configuration files (e.g. `omni_config` or `gcf_config`) under the directory of your previous gcf installation, make sure you move them under the new directory so that you still have easy access to them. 
+
 ----
-= Platform Installation =
+
+# Platform Installation
 To install Omni and gcf software dependencies, follow the instructions for your platform.
 
-== Debian / Ubuntu ==
-{{{
+## Debian / Ubuntu
+
+```
 sudo apt-get install python-m2crypto python-dateutil \
                      python-openssl libxmlsec1 xmlsec1 \
                      libxmlsec1-openssl libxmlsec1-dev
-}}}
+```
 
-== !RedHat / Fedora ==
-{{{
+## RedHat / Fedora
+
+```
 sudo yum install m2crypto python-dateutil pyOpenSSL xmlsec1 \
                  xmlsec1-devel xmlsec1-openssl xmlsec1-openssl-devel
-}}}
+```
 
-== CentOS ==
+## CentOS
 
 GCF requires Python 2.6.  It is possible that overriding Python 2.4 with 2.6 could cause
 problems on CentOS 5.5, so we provide these directions for a parallel install of Python.
@@ -167,13 +162,13 @@ $ sudo easy_install m2crypto
 }}}
 
 
-== Mac OS X ==
+## Mac OS X
 
 Pre-built binaries for Mac OS X Omni tools (not including the gcf tools for developers) are
 available for download from https://trac.gpolab.bbn.com/gcf. If
 that is not appropriate for you, follow the instructions below.
 
-=== Using Homebrew ===
+### Using Homebrew
 
 These instructions use [http://brew.sh/ homebrew].
 
@@ -206,7 +201,7 @@ To install:
 If you want to test if your python can access the libraries you want, just start python
 in interactive mode and try to import the module (e.g. `import M2Crypto`).
 
-=== Using !MacPorts  ===
+### Using MacPorts
 You must have [http://www.macports.org/ MacPorts] and [https://developer.apple.com/xcode/ Xcode] installed on your computer.
 
   * Install the Python modules needed by Omni
@@ -231,11 +226,12 @@ export DYLD_LIBRARY_PATH=/opt/local/lib
   * It is recommended you move readyToLogin.py from ''gcf/examples/'' to ''gcf/src/''  
 
 ----
-== Software Dependencies ==
+
+## Software Dependencies
 
 GCF depends on the following packages:
 
-=== Python M2Crypto ===
+### Python M2Crypto
 
 The M2Crypto package provides utilities for handling X.509
 certificates and SSL connections. M2Crypto is required by the
@@ -244,14 +240,14 @@ on most Linux distributions.
 
 More information is available at: http://chandlerproject.org/bin/view/Projects/MeTooCrypto
 
-=== Python dateutil ===
+### Python dateutil
 
 The dateutil package provides date parsing routines to Python. It
 should be readily available on most Linux distributions.
 
 More information is available at: http://labix.org/python-dateutil
 
-=== Python OpenSSL ===
+### Python OpenSSL
 
 The OpenSSL package provides a python API to the OpenSSL
 package. There is an implicit dependency on OpenSSL, but that
@@ -259,7 +255,7 @@ should be handled by the Linux package manager (yum, apt, etc.)
 
 More information is available at: https://launchpad.net/pyopenssl
 
-=== xmlsec1 ===
+### xmlsec1
 
 The XML Security Library provides implementations of XML Digital
 Signatures (RFC 3275) and W3C XML Encryption. The program xmlsec1
