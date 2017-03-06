@@ -106,16 +106,16 @@ NOTE: **Windows users**, you might want to consider using Cygwin.
 
 ## 4. Configure and test the installation
 
-      * [OmniConfigure/Automatic Instructions for Omni users]. For experimenters that want to use the command line tool to reserve resources in GENI. 
-      * [GcfQuickStart Instructions for Aggregate developers]
+* [Instructions for Omni users](https://github.com/GENI-NSF/geni-tools/wiki/Omni-Configuration-Automatically). For experimenters that want to use the command line tool to reserve resources in GENI. 
+* [Instructions for Aggregate developers](https://github.com/GENI-NSF/geni-tools/wiki/GCF-Quick-Start)
  
 ----
 
 # Upgrade
 
-In order to upgrade gcf, simply follow  [#a1.Createthegcfdirectory the instructions about creating a gcf dir]. 
+In order to upgrade gcf, simply follow [the instructions about creating a gcf dir](https://github.com/GENI-NSF/geni-tools/wiki/QuickStart/_edit#1-create-the-gcf-directory). 
 
-'''NOTE''': If you have any configuration files (e.g. `omni_config` or `gcf_config`) under the directory of your previous gcf installation, make sure you move them under the new directory so that you still have easy access to them. 
+**NOTE**: If you have any configuration files (e.g. `omni_config` or `gcf_config`) under the directory of your previous gcf installation, make sure you move them under the new directory so that you still have easy access to them. 
 
 ----
 
@@ -142,38 +142,48 @@ sudo yum install m2crypto python-dateutil pyOpenSSL xmlsec1 \
 GCF requires Python 2.6.  It is possible that overriding Python 2.4 with 2.6 could cause
 problems on CentOS 5.5, so we provide these directions for a parallel install of Python.
 
+1. Install python 2.6 as python26:
 
- 1. Install python 2.6 as python26:
-{{{
-$ wget http://mirrors.geekymedia.com/centos/geekymedia.repo 
-$ sudo mv geekymedia.repo /etc/yum.repos.d/ 
-$ sudo yum install python26*
-}}}
- 1. Install the 2.6 version of setuptools which has easy_install
-{{{
-$ wget http://pypi.python.org/packages/2.6/s/setuptools/setuptools-0.6c11-py2.6.egg 
-$ wget http://peak.telecommunity.com/dist/ez_setup.py 
-$ sudo python26 ez_setup.py setuptools-0.6c11-py2.6.egg
-}}}
- 1. Use easy_install (make sure it operates on /usr/lib/python2.6)
-{{{
-$ sudo easy_install python-dateutil==1.4.1 
-$ sudo easy_install pyOpenSSL 
-$ sudo yum install swig
-}}}
- Edit {{{/usr/include/openssl/opensslconf.h}}}, line 13: (a tweak necessary in CentOS, otherwise error given in m2crypto installation)
-{{{
-#include "/usr/include/openssl/opensslconf-i386.h"
-}}}
-{{{
-$ sudo easy_install m2crypto
-}}}
- 1. Make sure scripts use python26:
- Edit src/gen-certs.py, src/gcf-ch.py and src/gcf-am.py line 1:
-{{{
-#!/usr/bin/env python26
-}}}
+    ```
+    $ wget http://mirrors.geekymedia.com/centos/geekymedia.repo 
+    $ sudo mv geekymedia.repo /etc/yum.repos.d/ 
+    $ sudo yum install python26*
+    ```
 
+1. Install the 2.6 version of setuptools which has easy_install
+
+    ```
+    $ wget http://pypi.python.org/packages/2.6/s/setuptools/setuptools-0.6c11-py2.6.egg 
+    $ wget http://peak.telecommunity.com/dist/ez_setup.py 
+    $ sudo python26 ez_setup.py setuptools-0.6c11-py2.6.egg
+    ```
+
+1. Use easy_install (make sure it operates on /usr/lib/python2.6)
+
+    ```
+    $ sudo easy_install python-dateutil==1.4.1 
+    $ sudo easy_install pyOpenSSL 
+    $ sudo yum install swig
+    ```
+
+    Edit `/usr/include/openssl/opensslconf.h`, line 13: (a tweak necessary in CentOS,
+    otherwise error given in m2crypto installation)
+
+    ```
+    #include "/usr/include/openssl/opensslconf-i386.h"
+    ```
+
+    ```
+    $ sudo easy_install m2crypto
+    ```
+
+1. Make sure scripts use python26:
+
+    Edit src/gen-certs.py, src/gcf-ch.py and src/gcf-am.py line 1:
+
+    ```
+    #!/usr/bin/env python26
+    ```
 
 ## Mac OS X
 
