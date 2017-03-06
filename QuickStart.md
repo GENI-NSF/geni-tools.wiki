@@ -217,35 +217,43 @@ To install:
 * `pip install python-dateutil`
 * `brew install xmlsec1`
 * `pip install pyopenssl`
-* It is recommended you move readyToLogin.py from ''gcf/examples/'' to ''gcf/src/''  
+* It is recommended you move readyToLogin.py from _gcf/examples/_ to _gcf/src/_
 
 If you want to test if your python can access the libraries you want, just start python
 in interactive mode and try to import the module (e.g. `import M2Crypto`).
 
 ### Using MacPorts
 
-You must have [http://www.macports.org/ MacPorts] and [https://developer.apple.com/xcode/ Xcode] installed on your computer.
+You must have [MacPorts](http://www.macports.org/) and [Xcode](https://developer.apple.com/xcode/) installed on your computer.
 
-  * Install the Python modules needed by Omni
-{{{
-sudo port install py27-m2crypto py27-dateutil py27-openssl xmlsec
-cd /opt/local/lib
-sudo ln -s libxmlsec1-openssl.dylib libxmlsec1-openssl.so
-}}}
-  * Make sure your PYTHONPATH includes the directory where these modules were installed.  This is typically {{{/opt/local/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/site-packages}}}.
-  * Install {{{pip}}}, if you don't already have it on your computer
-{{{
-sudo easy-install pip
-}}}
-  * Install the Python {{{six}}} package
-{{{
-sudo pip install six
-}}}
-  * Add the following command to your .profile or .bashrc
-{{{
-export DYLD_LIBRARY_PATH=/opt/local/lib
-}}}
-  * It is recommended you move readyToLogin.py from ''gcf/examples/'' to ''gcf/src/''  
+* Install the Python modules needed by Omni
+
+    ```
+    sudo port install py27-m2crypto py27-dateutil py27-openssl xmlsec
+    cd /opt/local/lib
+    sudo ln -s libxmlsec1-openssl.dylib libxmlsec1-openssl.so
+    ````
+
+* Make sure your PYTHONPATH includes the directory where these modules were installed.  This is typically `/opt/local/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/site-packages`.
+* Install `pip`, if you don't already have it on your computer
+
+    ```
+    sudo easy-install pip
+    ```
+
+* Install the Python {{{six}}} package
+
+    ```
+    sudo pip install six
+    ```
+
+* Add the following command to your .profile or .bashrc
+
+    ```
+    export DYLD_LIBRARY_PATH=/opt/local/lib
+    ```
+
+* It is recommended you move readyToLogin.py from _gcf/examples/_ to _gcf/src/_
 
 ----
 
