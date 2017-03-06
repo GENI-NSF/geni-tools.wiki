@@ -3,7 +3,7 @@
 These instructions assume [geni-tools version 2.10](https://github.com/GENI-NSF/geni-tools/releases/tag/v2.10)
 and a Unix based machine. If you have a different geni-tools version you will need to modify the corresponding
 filenames. For a Windows or Mac Omni only install, download the appropriate installer from the
-[release page](https://github.com/GENI-NSF/geni-tools/releases/tag/v2.10). Then see the
+[release page](https://github.com/GENI-NSF/geni-tools/releases). Then see the
 [Windows](https://github.com/GENI-NSF/geni-tools/wiki/Windows)
 or [Mac](https://github.com/GENI-NSF/geni-tools/wiki/MacOS) installation instructions.
 If you are upgrading from an older geni-tools version,
@@ -188,43 +188,42 @@ problems on CentOS 5.5, so we provide these directions for a parallel install of
 ## Mac OS X
 
 Pre-built binaries for Mac OS X Omni tools (not including the gcf tools for developers) are
-available for download from https://trac.gpolab.bbn.com/gcf. If
+available for download from [the release page](https://github.com/GENI-NSF/geni-tools/releases). If
 that is not appropriate for you, follow the instructions below.
 
 ### Using Homebrew
 
-These instructions use [http://brew.sh/ homebrew].
+These instructions use [homebrew](http://brew.sh/).
 
 Please make sure that Xcode is installed before you start the following. 
 
 To install:
-  * `brew install python`
-  * This will install python at `/usr/local/bin` but the python that comes with Mac OS is at `/usr/bin` which takes precedence in the path, so modify your `~/.profile` file and add this line:
-{{{
-      export PATH=/usr/local/bin:$PATH
-}}}
-      and then run `source ~/.profile`
-  * Type `which python` to ensure that you are using the right one.
-  * `brew install swig`
-  * `pip install M2Crypto`
-   - Note: there can be quite a few warnings during this step, simply ignore them. 
-  * `brew install libxmlsec1`
-  * `pip install python-dateutil`
-  * `brew install xmlsec1`
-  * `pip install pyopenssl`
-  * It is recommended you move readyToLogin.py from ''gcf/examples/'' to ''gcf/src/''  
-{{{
-#!comment
-  * `omni-configure.py` and `omni.py` assume that your python is at `/usr/bin/python` so you have two options:
-    - modify the first line in each of the files to be `#!/usr/local/bin/python` ('''Strongly recommended''')
-    - always invoke them using python, e.g. `python src/omni-configure.py` and `python src/omni.py`(Not suggested)
-}}}
-     
+
+* `brew install python`
+* This will install python at `/usr/local/bin` but the python that comes with Mac OS is 
+  at `/usr/bin` which takes precedence in the path, so modify your `~/.profile` file and add this line:
+
+    ```
+    export PATH=/usr/local/bin:$PATH
+    ```
+
+    and then run `source ~/.profile`
+
+* Type `which python` to ensure that you are using the right one.
+* `brew install swig`
+* `pip install M2Crypto`
+   * Note: there can be quite a few warnings during this step, simply ignore them. 
+* `brew install libxmlsec1`
+* `pip install python-dateutil`
+* `brew install xmlsec1`
+* `pip install pyopenssl`
+* It is recommended you move readyToLogin.py from ''gcf/examples/'' to ''gcf/src/''  
 
 If you want to test if your python can access the libraries you want, just start python
 in interactive mode and try to import the module (e.g. `import M2Crypto`).
 
 ### Using MacPorts
+
 You must have [http://www.macports.org/ MacPorts] and [https://developer.apple.com/xcode/ Xcode] installed on your computer.
 
   * Install the Python modules needed by Omni
