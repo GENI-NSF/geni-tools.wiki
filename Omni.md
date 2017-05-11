@@ -54,18 +54,18 @@ To use Omni:
 
     ![Omni Workflow](images/Omni-Workflow.jpg)
 
-
-                                [[Image(Omni-Workflow.jpg, 35%)]] 
-
 ## Help using Omni
 
 If you find yourself in need of help, here are some resources for you:
 
- * OmniTroubleShoot  - solutions to common Omni problems 
- * [https://groups.google.com/forum/#!forum/geni-users Subscribe] to the geni-users mailing list to share tips and get help. Archives of the list are available here: https://groups.google.com/forum/#!forum/geni-users
-
+* [Troubleshooting Omni](https://github.com/GENI-NSF/geni-tools/wiki/Omni-Troubleshooting) - solutions
+  to common Omni problems 
+* Join the [geni-users google group](https://groups.google.com/forum/#!forum/geni-users)
+  to share tips and get help.
 
 ### Scripting Examples
+
 Omni can be used as a library in custom Python scripts. Here are some simple examples that you can use as references to learn more about scripting with Omni:
- * OmniScriptingWithOptions - An example script that uses Omni as a library and combines both Omni and its own command line arguments
- * OmniScriptingExpiration - A minimal script using Omni as a library that gets slice expiration times for all of an experimenter's slices
+
+* [Omni Scripting With Options](https://github.com/GENI-NSF/geni-tools/wiki/Omni-Scripting-Example-With-Options) - An example script that uses Omni as a library and combines both Omni and its own command line arguments
+* [Omni Scripting With Expiration](https://github.com/GENI-NSF/geni-tools/wiki/Omni-Scripting-Example-Showing-Expiration) - A minimal script using Omni as a library that gets slice expiration times for all of an experimenter's slices
