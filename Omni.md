@@ -14,30 +14,24 @@ which Omni uses when reserving resources from the available aggregates.
 
 ## Getting Omni
 
-The Omni client is distributed either as part of the [http://trac.gpolab.bbn.com/gcf/wiki GENI Control Framework] (GCF) software package or alone as a Mac or Windows binaries. [[br]]
+The Omni client is distributed either as part of the [GENI Tools](https://github.com/GENI-NSF/geni-tools)
+software package or alone as Mac or Windows binaries.
 
-The current version of Omni is '''2.10'''. Look [#OlderVersions here] for older versions. 
+The current version of Omni is **2.10**. Older versions are available on the
+[releases](https://github.com/GENI-NSF/geni-tools/releases) page or via git.
 
 To use Omni:
 
-<ol>
- <li> Download the software in the appropriate form:
-    <ul>
-         <li><a href="http://software.geni.net/local-sw/download&software=gcf-2.10.tar.gz" target="_blank">Download the source</a> (for use on Linux/Unix system) </li>
-         <li> <a href="http://software.geni.net/local-sw/download&software=omniTools-2.10-win-setup.exe" target="_blank">Download binaries for Windows</a></li>
-         <li><a href="http://software.geni.net/local-sw/download&software=omniTools-2.10-mac.dmg" target="_blank">Download binaries for Mac OS</a></li>
-         <li>Or get <a href="http://trac.gpolab.bbn.com/gcf/wiki/GettingGcf">older versions</a>.</li>
-     </ul>
-   </li>
- <li> Install the software 
-     <ul>
-         <li><a href="http://trac.gpolab.bbn.com/gcf/wiki/QuickStart">Install from source</a></li>
-         <li><a href="http://trac.gpolab.bbn.com/gcf/wiki/MacOS">Install the Mac binaries</a></li> 
-         <li><a href="http://trac.gpolab.bbn.com/gcf/wiki/Windows">Install the Windows binaries</a></li>
-     </ul>
- </li>
- <li> <a href="http://trac.gpolab.bbn.com/gcf/wiki/OmniConfigure/Automatic">Configure omni</a> </li>
-</ol>
+1. Download the software in the appropriate form:
+   * [Download the source](https://github.com/GENI-NSF/geni-tools/archive/v2.10.tar.gz)
+     (for use on Linux/Unix systems)
+   * [Download binaries for Windows](https://github.com/GENI-NSF/geni-tools/releases/download/v2.10/omniTools-2.10-win-setup.exe)
+   * [Download binaries for MacOS](https://github.com/GENI-NSF/geni-tools/releases/download/v2.10/omniTools-2.10-mac.dmg)
+2. Install the software
+   * [Install from source](https://github.com/GENI-NSF/geni-tools/wiki/QuickStart)
+   * [Install the Windows binaries](https://github.com/GENI-NSF/geni-tools/wiki/Windows)
+   * [Install the Mac binaries](https://github.com/GENI-NSF/geni-tools/wiki/MacOS)
+3. [Configure omni](https://github.com/GENI-NSF/geni-tools/wiki/Omni-Configuration-Automatically)
 
 ## Omni Documentation
  * [OmniOverview OmniOverview] provides a complete list of instructions, commands, and options for using Omni.
