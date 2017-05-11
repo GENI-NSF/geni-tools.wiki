@@ -29,17 +29,27 @@ The geni-tools project provides a reference implementation of the
 
 ## Upgrading
 
-* To upgrade Windows binaries, [wiki:Windows#Uninstall uninstall] the existing version and then [wiki:Windows install] the new version.
-* To upgrade Mac binaries, [wiki:MacOS#Uninstall uninstall] the existing version and then [wiki:MacOS install] the new version.
-* For UNIX, follow the [wiki:QuickStart#Upgrade upgrade] instructions.
+* To upgrade Windows binaries,
+  [uninstall](https://github.com/GENI-NSF/geni-tools/wiki/Windows#uninstall)
+  the existing version and then
+  [install](https://github.com/GENI-NSF/geni-tools/wiki/Windows) the new version.
+* To upgrade Mac binaries,
+  [uninstall](https://github.com/GENI-NSF/geni-tools/wiki/MacOS#uninstall)
+  the existing version and then
+  [install](https://github.com/GENI-NSF/geni-tools/wiki/MacOS) the new version.
+* For UNIX, follow the [upgrade instructions](https://github.com/GENI-NSF/geni-tools/wiki/QuickStart#upgrade).
 
 ## Reference Documentation
 
-* [wiki:Omni Overview of Omni]. This includes installation instructions, tutorials and [wiki:OmniOverview detailed documentation for Omni].
-* [wiki:OmniTroubleShoot Common errors using Omni]
-* Using Omni to run [wiki:AmApiAcceptanceTests acceptance tests that verify AM API compliance]
+* [Overview of Omni](https://github.com/GENI-NSF/geni-tools/wiki/Omni).
+  This includes installation instructions, tutorials and 
+  [detailed documentation for Omni](https://github.com/GENI-NSF/geni-tools/blob/master/README-omni.txt).
+* [Common errors using Omni](https://github.com/GENI-NSF/geni-tools/wiki/Omni-Troubleshooting)
+* Using Omni to run [acceptance tests that verify AM API compliance](https://github.com/GENI-NSF/geni-tools/wiki/AM-API-Acceptance-Tests)
 
 ## Getting Help
 
-* Omni users should [https://groups.google.com/forum/#!forum/geni-users subscribe] to geni-users@googlegroups.com to be notified of updates to omni and to get help with omni problems. 
-* For help with gcf send email to gcf-developers@googlegroups.com or [https://groups.google.com/forum/#!forum/gcf-developers subscribe].  
+* Omni users should join the [geni-users google group](https://groups.google.com/forum/#!forum/geni-users)
+  to be notified of updates to omni and to get help with omni problems. 
+* For help with other geni-tools programs, developers should join the
+  [gcf-developers google group](https://groups.google.com/forum/#!forum/gcf-developers)
