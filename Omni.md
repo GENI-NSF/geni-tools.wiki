@@ -1,5 +1,7 @@
 # Omni
 
+<img align="left" src="images/omni-pic.png">
+
 Omni is a GENI command line tool for reserving resources at GENI
 [aggregate managers](http://groups.geni.net/geni/wiki/GENIGlossary#Aggregate)
 via the
