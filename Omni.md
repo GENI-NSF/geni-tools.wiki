@@ -33,17 +33,28 @@ To use Omni:
    * [Install the Mac binaries](https://github.com/GENI-NSF/geni-tools/wiki/MacOS)
 3. [Configure omni](https://github.com/GENI-NSF/geni-tools/wiki/Omni-Configuration-Automatically)
 
-## Omni Documentation
- * [OmniOverview OmniOverview] provides a complete list of instructions, commands, and options for using Omni.
- * [wiki:HowTo/SpecifyAggregatesInOmni How to Specify Aggregates In Omni]
- * [wiki:HowTo/SpecifyRSpecsInOmni How to Specify RSpecs In Omni]
- * [wiki:HowTo/UseCHAPIInOmni How to Leverage the CH API and Portal accounts in Omni]
+## Omni Documentation]
+
+* [Omni Overview](https://github.com/GENI-NSF/geni-tools/blob/master/README-omni.txt) provides a
+  complete list of instructions, commands, and options for using Omni.
+* [How to Specify Aggregates In Omni](https://github.com/GENI-NSF/geni-tools/wiki/How-To-Specify-Aggregates)
+* [How to Specify RSpecs In Omni](https://github.com/GENI-NSF/geni-tools/wiki/How-To-Specify-RSpecs)
+* [How to Leverage the CH API and Portal accounts in Omni](https://github.com/GENI-NSF/geni-tools/wiki/Use-Clearinghouse-APIs)
 
 ## Tutorials
 
- * [http://groups.geni.net/geni/wiki/GENIExperimenter/Tutorials/HelloOmni Hello Omni] is  a simple introductory tutorial about using Omni. It will help you setup your environment and run a simple GENI experiment that will walk you through most of the Omni commands. This example does not include any !OpenFlow aggregates, so if you want to also do a more advanced !OpenFlow tutorial refer to the next set of tutorials. 
+* [Hello Omni](http://groups.geni.net/geni/wiki/GENIExperimenter/Tutorials/HelloOmni) is
+  a simple introductory tutorial about using Omni. It will help you setup your environment
+  and run a simple GENI experiment that will walk you through most of the Omni commands.
+  This example does not include any OpenFlow aggregates, so if you want to also do a more
+  advanced OpenFlow tutorial refer to the next set of tutorials. 
 
- * [http://groups.geni.net/geni/wiki/HowToUseOmni Omni workflow]  is a complete example and workflow for using Omni.
+* [Omni workflow](http://groups.geni.net/geni/wiki/HowToUseOmni) is a complete example
+  and workflow for using Omni.
+
+    ![Omni Workflow](images/Omni-Workflow.jpg)
+
+
                                 [[Image(Omni-Workflow.jpg, 35%)]] 
 
 ## Help using Omni
