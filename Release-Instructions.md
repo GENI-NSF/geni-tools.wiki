@@ -233,7 +233,6 @@ Note we assume that "origin" points to Github: git@github.com:GENI-NSF/geni-tool
   * If necessary, create a new page on how to update to this new version from previous versions
   * gcfw:Omni page should be updated to make the prior release be in the Older versions section, and update the current version #, and update 1 download link
   * gcfw:OmniOverview is the latest `README-Omni.txt`, but put in some wikifying please for readability.
-  * gcfw:AmApiAcceptanceTests wiki page needs contents from gcf/acceptance_tests/AM_API/README-accept-AMAPI.txt file
   * gcfw:Stitcher - README-stitching
   * gcfw:GcfQuickStart includes `README-gcf.txt`
   * gcfw:Windows for new version #s and download links
