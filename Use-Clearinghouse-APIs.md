@@ -23,17 +23,17 @@ information from the clearinghouse in a number of ways:
   * [`listprojects`](#listprojects) - list all my projects
   * [`listprojectmembers`](#listprojectmembers) - list members of my project
 * Query and manipulate slice memberships:
-   * [`listslices`](#listslicesa.k.alistmyslices) - list all of my slices
+   * [`listslices`](#listslices-aka-listmyslices) - list all of my slices
    * [`listslicemembers`](#listslicemembers) - list members of my slice (and the member's public keys)
-   * [`addslicemember`](#addslicememberwithandwithoutrole) - add member to my slice
-   * When calling [`createsliver`](#createsliverwithslicemembers) at a compute aggregate, create accounts loaded with the public key(s) for users in ''one or both'' of the following sets:
+   * [`addslicemember`](#addslicemember-with-and-without-role) - add member to my slice
+   * When calling [`createsliver`](#createsliver-with-slice-members) at a compute aggregate, create accounts loaded with the public key(s) for users in ''one or both'' of the following sets:
      - Members of the slice 
      - Users listed in your `omni_config`
    * [`removeslicemember`](#removeslicemember) - remove a member from my slice
 * Query and report reservations to the clearinghouse
-   * [`createsliver`/`deletesliver` / `renewsliver`](#createsliverdeletesliverrenewsliver) now report reservations and deletions to the clearinghouse 
-   * [`listslivers`](#listslivers) / [`--useSliceAggregates`](#a--useSliceAggregates) - list/query aggregates and slivers known to contain resources in my slice (advisory information only - query the aggregates to know for sure)
-   * [`--useSliceAggregates`](#a--useSliceAggregates) allows users to not (or not only) specify aggregates using `-a` and instead query for aggregates known to have resources in this slice when using the following calls:
+   * [`createsliver`/`deletesliver` / `renewsliver`](#createsliver--deletesliver--renewsliver) now report reservations and deletions to the clearinghouse 
+   * [`listslivers`](#listslivers) / [`--useSliceAggregates`](#--usesliceaggregates) - list/query aggregates and slivers known to contain resources in my slice (advisory information only - query the aggregates to know for sure)
+   * [`--useSliceAggregates`](#--usesliceaggregates) allows users to not (or not only) specify aggregates using `-a` and instead query for aggregates known to have resources in this slice when using the following calls:
      - `listresources`
      - `sliverstatus` / `status`
      - `deletesliver` / `delete`
@@ -41,17 +41,18 @@ information from the clearinghouse in a number of ways:
      - `performoperationalaction` (aka `poa`)
      - `readyToLogin` script
      - `remote-execute` script
-* [Add users to existing slivers](#AddaUsertoaSliceandexistingSlivers)
+* [Add users to existing slivers](#add-a-user-to-a-slice-and-existing-slivers)
 
 <img src="images/warning-icon-hi.png" width="50" height="50" alt="Warning" align="left">
-The clearinghouse only returns information in `listslivers` and via `--useSliceAggregates`
-which was reported to it via the CH API.  As of February 2014, only `omni` and the GENI Portal
-report this information to the GENI clearinghouse.
+The clearinghouse only returns information in <code>listslivers</code> and via
+<code>--useSliceAggregates</code> which was reported to it via the CH API.
+As of February 2014, only <code>omni</code> and the GENI Portal report this information
+to the GENI clearinghouse.
 
 ## Upgrading an existing `omni_config` to use the CH API
 
-1. [wiki:GettingGcf Update omni] to version 2.5 or newer
-1. Download your [https://portal.geni.net/secure/profile.php#omni omni-bundle.zip] from the portal
+1. [Update omni](https://github.com/GENI-NSF/geni-tools/wiki/Omni#getting-omni) to version 2.5 or newer
+1. Download your [omni-bundle.zip](https://portal.geni.net/secure/profile.php#omni) from the portal
 1. (Re-)run `omni-configure`
    * To configure omni to not use the CH API, instead run:
 
