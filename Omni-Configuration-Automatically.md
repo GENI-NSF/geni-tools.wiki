@@ -1,35 +1,29 @@
-# Configure Omni Automatically
-See http://trac.gpolab.bbn.com/gcf/wiki/OmniConfigure/Automatic
+# How to Automatically configure Omni
 
-[[PageOutline]]
+## Should I follow these instructions?
 
-= How to Automatically configure Omni =
-
-== Should I follow these instructions? ==
-'''Yes'''. This is the easiest/quickest way to configure Omni. 
+**Yes**. This is the easiest/quickest way to configure Omni. 
 
 However if ...
-  * you want to use a !PlanetLab account
-  * you want to use multiple GENI accounts (e.g. your account with emulab.net as well as with portal.geni.net).
+
+* you want to use a !PlanetLab account
+* you want to use multiple GENI accounts (e.g. your account with emulab.net as well as with portal.geni.net).
 
 ... you should [wiki:OmniConfigure/Manual manually configure Omni]. 
 
-== Omni configure script ==
+## Omni configure script
 
 `omni-configure` is a script that will automatically create the configuration file that Omni requires to run. 
 The script is intended for new users that want a standard configuration for using Omni. If you are curious, look here for a [wiki:OmniConfigure/FileStructure detailed explanation of the configuration file structure].
 
-If you run into any problems following these steps please send an email to [mailto:gcf-dev@geni.net] with the OS version you are trying this on. 
-
 In these instructions the default options are used. Use `omni-configure -h` to see how to customize the parameters if you need to. 
 
-=== Users with a ProtoGENI Account ===
+### Users with a ProtoGENI Account
 
 If you have a ProtoGENI Account (e.g. through www.emulab.net or www.uky.emulab.net) please follow [wiki:OmniConfigure/AutomaticProtoGENI these instructions]
 
-== 1. Download necessary information ==
-{{{
-#!html
+## 1. Download necessary information
+
 <table  border="0" cellpadding="3" cellspacing="0">
 <td>
         <ul>
@@ -54,52 +48,43 @@ If you have a ProtoGENI Account (e.g. through www.emulab.net or www.uky.emulab.n
               <img src="http://trac.gpolab.bbn.com/gcf/raw-attachment/wiki/Graphics/warning-icon-hi.png" width="30"/> You should never unzip the bundle. If your browser automatically unzips the file please delete the unzipped folder and start over with a new browser. 
 -->
            </li>
-
-         <ul>
+         </ul>
       </td>
       </tr>
    </table>
-}}}
-== 2. Run the `omni-configure` script ==
+
+## 2. Run the `omni-configure` script
+
 Open a terminal window and type : 
-{{{
+
+```
 omni-configure
-}}}
+```
 
 or if this is not your first time configuring omni run:
 
-{{{
+```
 omni-configure --replace-all
-}}}
+```
 
 This step will produce the configuration file that omni needs. 
 
-{{{
-#!html
-<table id="Table_03" border="0" cellpadding="5" cellspacing="0">
-	<tr>
-		<td>
-			<img src="http://groups.geni.net/geni/attachment/wiki/GENIExperimenter/Tutorials/Graphics/Symbols-Tips-icon.png?format=raw" width="50" height="50" alt="Tip">
-               </td>
-               <td>
-Upgrade to at least <a href="http://trac.gpolab.bbn.com/gcf/wiki/Omni"><code>omni 2.5.3</code></a> before reconfiguring <code>omni</code>.  In addition, to being better behaved, running
+<img src="images/Symbols-Tips-icon.png" width="50" height="50" alt="Tip" align="left">
+Upgrade to at least <a href="https://github.com/GENI-NSF/geni-tools/wiki/Omni"><code>omni 2.5.3</code></a> before reconfiguring <code>omni</code>.  In addition, to being better behaved, running
 <code>    omni-configure --replace-all</code> will act as if you answered "yes" to all questions about replacing files.
-               </td>
-        </tr>
-</table>
-}}}
 
+## 3. Test your configuration
 
-
-== 3. Test your configuration ==
 In a terminal window run:
-{{{
+
+```
 omni getversion -a gpo-ig
-}}}
+```
 
 Your output should look similar to [attachment:getversion.out this]. 
 
-== Adding multiple users ==
+## Adding multiple users
+
 Omni will automatically add all the members of your slice to reserved resources (i.e. all the members of your slice will have an account on reserved computers and will be able to login).
 
 If you want more users to have access to the resources you reserve with Omni, please follow [wiki:OmniConfigure/Manual#B.Configuringmultipleusers these instructions].
