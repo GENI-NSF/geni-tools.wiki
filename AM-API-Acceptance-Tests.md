@@ -339,88 +339,93 @@ These instructions assume you have already done the following items:
 
 ## Variations
 
- * To run the tests with AM API v1 plus Change Set A use `-V 1`.  To run
-   with AM API v3 use `-V 3`.  But be sure to update the `am-undertest`
-   definition to the url of the new AM in `omni_config`.
+* To run the tests with AM API v1 plus Change Set A use `-V 1`.  To run
+  with AM API v3 use `-V 3`.  But be sure to update the `am-undertest`
+  definition to the url of the new AM in `omni_config`.
+* Use `--vv` to have the underlying unittest be more verbose (including
+  printing names of tests and descriptions of tests).
+* To validate your RSpecs with rspeclint add the `--rspeclint`
+  option:
 
- * Use `--vv` to have the underlying unittest be more verbose (including
-   printing names of tests and descriptions of tests).
+    ```
+    $ am_api_accept.py -a am-undertest --rspeclint
+    ```
 
- * To validate your RSpecs with rspeclint add the `--rspeclint`
-   option:
-{{{
-        $ am_api_accept.py -a am-undertest --rspeclint
-}}}
+* To run with ProtoGENI v2 RSpecs instead of GENI v3 use:
+  `--ProtoGENIv2` and `--rspec-file`.(Also replace `request.xml`,
+  `request1.xml`, `request2.xml`, and `request3.xml` with appropriate
+  files.)
 
- * To run with ProtoGENI v2 RSpecs instead of GENI v3 use:
-   `--ProtoGENIv2` and `--rspec-file`.(Also replace `request.xml`,
-   `request1.xml`, `request2.xml`, and `request3.xml` with appropriate
-   files.)
+    For example, with the default AM configuration, run:
 
-   For example, with the default AM configuration, run:
-{{{
-     $ am_api_accept.py -a am-undertest --ProtoGENIv2 --rspec-file request_pgv2.xml
-}}}
-   This provides an appropriate ProtoGENI v2 request RSpec for the test.
+    ```
+    $ am_api_accept.py -a am-undertest --ProtoGENIv2 --rspec-file request_pgv2.xml
+    ```
 
- * To run the test with unbound RSpecs add the `--un-bound` flag.
+    This provides an appropriate ProtoGENI v2 request RSpec for the test.
 
- * It is possible to edit the omni_config to support use of other
-   frameworks. 
+* To run the test with unbound RSpecs add the `--un-bound` flag.
+* It is possible to edit the omni_config to support use of other
+  frameworks. 
 
-   - Use `--rspec-file` to override the default RSpec.
-   (Also replace `request.xml`, `request1.xml`, `request2.xml`, and
-   `request3.xml` with appropriate files.)
+  * Use `--rspec-file` to override the default RSpec.
+    (Also replace `request.xml`, `request1.xml`, `request2.xml`, and
+    `request3.xml` with appropriate files.)
 
-   - If you use !PlanetLab, make sure to run the following which will
-   cause your !PlanetLab credential to be downloaded:
-{{{
-        $ omni.py -f plc listresources
-}}}
-   - If you use gcf, make sure to use the `--more-strict` option.
+  * If you use PlanetLab, make sure to run the following which will
+    cause your PlanetLab credential to be downloaded:
 
- * `--untrusted-usercred` allows you to pass in a user credential that
-     is not trusted by the framework defined in the `omni_config` for
-     use in `Test.test_ListResources_untrustedCredential`
+      ```
+      $ omni.py -f plc listresources
+      ```
+  * If you use gcf, make sure to use the `--more-strict` option.
+* `--untrusted-usercred` allows you to pass in a user credential that
+  is not trusted by the framework defined in the `omni_config` for
+  use in `Test.test_ListResources_untrustedCredential`
+* Future versions of this test will provide options
+  `--rspec-file-list` and `--reuse-slice-list` which take lists of
+  RSpec file and lists of existing slicenames for use in
+  `Test.test_CreateSliverWorkflow_multiSlice`
+* Some of the tests may be run to monitor AM operations, e.g. via
+  nagios. See `am_api_accept_nagios.py`.
 
- * Future versions of this test will provide options
-   `--rspec-file-list` and `--reuse-slice-list` which take lists of
-   RSpec file and lists of existing slicenames for use in
-   `Test.test_CreateSliverWorkflow_multiSlice`
+## Common Errors and What to Do About It
 
- * Some of the tests may be run to monitor AM operations, e.g. via
-   nagios. See `am_api_accept_nagios.py`.
+* When running with ProtoGENI as the AM, you may occasionally get
+  intermittent errors caused by making the AM API calls to quickly.
+  If you see these errors, either rerun the test or use the
+  `--sleep-time` option to increase the time between calls.
 
-== Common Errors and What to Do About It ==
+* If you see:
 
- * When running with ProtoGENI as the AM, you may occasionally get
-   intermittent errors caused by making the AM API calls to quickly.
-   If you see these errors, either rerun the test or use the
-   `--sleep-time` option to increase the time between calls.
+    ```
+    NotNoneAssertionError: Return from 'CreateSliver'expected to be XML file but instead returned None.
+    ```
 
- * If you see:
-{{{
-   NotNoneAssertionError: Return from 'CreateSliver'expected to be XML file but instead returned None.
-}}}
+    Then:
 
-Then:
-   It's possible that a previous run of the test failed to delete the sliver.
-   Manually delete the sliver and try again:
-{{{
-        $ $GCF/src/omni.py -a am-undertest deleteSliver acc<username>
-}}}
-where <username> is your Unix account username.
+    It's possible that a previous run of the test failed to delete the sliver.
+    Manually delete the sliver and try again:
 
- * If a test fails, look at
-   the contents of the `acceptance.log` file for an indication of the
-   source of the problem. Consider running the single test alone, using syntax like the following:
-{{{
-        $ am_api_accept.py -a am-undertest Test.test_GetVersion
-}}}
-== Sample Output ==
+    ```
+    $ $GCF/src/omni.py -a am-undertest deleteSliver acc<username>
+    ```
+
+    where <username> is your Unix account username.
+
+* If a test fails, look at
+  the contents of the `acceptance.log` file for an indication of the
+  source of the problem. Consider running the single test alone, using syntax like the following:
+
+    ```
+    $ am_api_accept.py -a am-undertest Test.test_GetVersion
+    ```
+
+## Sample Output
 
 A successful run looks something like this:
-{{{
+
+```
 $ ./am_api_accept.py --NoGetVersionCache --sleep-time 0 -a https://localhost:8001 \
                      -V 2 --rspec-file ../../src/gcf/geni/am/amapi2-request.xml
 .............
@@ -428,10 +433,11 @@ $ ./am_api_accept.py --NoGetVersionCache --sleep-time 0 -a https://localhost:800
 Ran 13 tests in 18.542s
 
 OK
-}}}
+```
 
 Acceptance Tests output of help message:
-{{{
+
+```
 $ ./am_api_accept.py -h
 Usage: 
       ./am_api_accept.py -a am-undertest 
@@ -705,15 +711,17 @@ Options:
   --slice-name=SLICE_NAME
                         Use slice name as base of slice name [default: scale]
 <snip>
-}}}
+```
 
-= Manual Tests =
+# Manual Tests
+
 Not all AM API features and requirements can be readily tested with
 automated tests. For example, a test that says 'now wait 3 days' is
 impractical. Here we outline tests that aggregate developers should
 manually run to confirm AM API compliance.
 
-== Log in to Nodes ==
+## Log in to Nodes
+
 This set of tests verifies that reserved compute resources are
 accessible as expected.
 
