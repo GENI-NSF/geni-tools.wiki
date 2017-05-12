@@ -60,22 +60,28 @@ Step by step instructions about how to modify your `omni_config` file:
 
 If you have an account with a ProtoGENI authority (e.g. at www.emulab.net, or www.pgeni.gpolab.bbn.com), then before modifying your Omni configuration file you get your ProtoGENI user certificate and decide which public SSH key you want to use for accessing the resources. In the following example user `alice` has an account at www.pgeni.gpolab.bbn.com. 
 
-  1. '''Download your certificate'''
-      a. Login to the Web UI where you got the account (`alice` should login at https://www.pgeni.gpolab.bbn.com).
-      b. On the left pane select the link that says `Generate SSL Cert`.
-      c. Follow the instructions and make sure that you remember the passphrase you used to generate the certificate. You will be prompted multiple times from Omni about the passphrase. You can follow these instructions about [wiki:OmniTroubleShoot#Q.Iwanttoremovethepassphrasefrommyprivatekeycertificate how to remove the passphrase] from your certificate. 
-      d. On the left pane select the link that says `Download your SSL Cert`.
-      e. Save the file on the host where you have also installed Omni.
-  2. '''Configure SSH Access to Compute Resources'''. In order to login to compute resources that you allocate you will need a pair of SSH keys. 
-      * If you already have a key pair that you want to use, make sure you have a copy of the SSH public key on the host where you installed Omni.
-      * If you want to use a new SSH key pair, run this command on the host where you installed Omni:
+1. **Download your certificate**
+   a. Login to the Web UI where you got the account (`alice` should login at https://www.pgeni.gpolab.bbn.com).
+   b. On the left pane select the link that says `Generate SSL Cert`.
+   c. Follow the instructions and make sure that you remember the passphrase you used to generate
+      the certificate. You will be prompted multiple times from Omni about the passphrase. You can
+      follow these instructions about
+      [how to remove the passphrase](https://github.com/GENI-NSF/geni-tools/wiki/Omni-Troubleshooting#q-i-want-to-remove-the-passphrase-from-my-private-keycertificate)
+      from your certificate. 
+   d. On the left pane select the link that says `Download your SSL Cert`.
+   e. Save the file on the host where you have also installed Omni.
+2. **Configure SSH Access to Compute Resources**. In order to login to compute resources that you
+   allocate you will need a pair of SSH keys. 
+   * If you already have a key pair that you want to use, make sure you have a copy of the SSH public
+     key on the host where you installed Omni.
+   * If you want to use a new SSH key pair, run this command on the host where you installed Omni:
 
-```
-ssh-keygen -f <LOCATION TO SAVE THE PAIR>
-```
+       ```
+       ssh-keygen -f <LOCATION TO SAVE THE PAIR>
+       ```
 
-Alice downloaded her cert at `/home/alice/.ssl/pgeni/alice-encrypted-cleartext.pem` and generated a new pair of SSH keys placed under `/home/alice/.ssh/`.
-Alice's omni_config file looks like : 
+Alice downloaded her cert at `/home/alice/.ssl/pgeni/alice-encrypted-cleartext.pem` and generated
+a new pair of SSH keys placed under `/home/alice/.ssh/`. Alice's omni_config file looks like : 
 
 ```
 [omni]
@@ -100,7 +106,8 @@ If you have an account with a different ProtoGENI authority then the only line y
 sa=https://www.emulab.net:12369/protogeni/xmlrpc/sa
 ```
 
-After modifying your `omni_config` file, continue with the [#a3.SpecifytheAggregateManagersyouwanttouse how to specify which AMs I want resources with] section. 
+After modifying your `omni_config` file, continue with the
+[how to specify which AMs I want resources with](#3-specify-the-aggregate-managers-you-want-to-use) section. 
 
 ### 2b. Omni Configuration for PlanetLab CF
 
