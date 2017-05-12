@@ -45,7 +45,7 @@ If you have a ProtoGENI Account (e.g. through www.emulab.net or www.uky.emulab.n
            <li> The bundle will be saved at <code>~/Downloads/omni.bundle</code> 
 <!--
               <br> 
-              <img src="http://trac.gpolab.bbn.com/gcf/raw-attachment/wiki/Graphics/warning-icon-hi.png" width="30"/> You should never unzip the bundle. If your browser automatically unzips the file please delete the unzipped folder and start over with a new browser. 
+              <img src="images/warning-icon-hi.png" width="30"/> You should never unzip the bundle. If your browser automatically unzips the file please delete the unzipped folder and start over with a new browser. 
 -->
            </li>
          </ul>
