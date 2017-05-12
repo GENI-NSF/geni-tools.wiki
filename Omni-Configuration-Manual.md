@@ -1,6 +1,4 @@
-[[PageOutline]]
-
-= How to manually configure Omni in 4 simple steps = 
+# How to manually configure Omni in 4 simple steps
 
 This page will guide you through manually configuring your Omni installation, 
 in four simple steps : 
@@ -9,40 +7,57 @@ in four simple steps :
   3. Specify the Aggregate Managers you want to use. 
   4. Test your configuration.
 
-If you are interested, look here for a [wiki:OmniConfigure/FileStructure detailed explanation of the configuration file structure].
+If you are interested, look here for a [detailed explanation of the configuration file structure](https://github.com/GENI-NSF/geni-tools/wiki/Omni-Configuration-File-Structure).
 
-== 1. Decide where to place the configuration file ==
+## 1. Decide where to place the configuration file
 
 There are several locations where you can place your configuration file, depending on your specific needs. Omni has a list of default locations where it will look for the file, and you can also specify a custom location with a command line argument. More specifically, based on the exact needs of your experiment you can place the configuration file at: 
-   1. '''~/.gcf/omni_config'''. Place your configuration in a file named `omni_config` under a directory named `.gcf/` in your home directory. This is the most common use case. This enables you to run Omni from any path in your system. This assumes that you have a common configuration file for all your experiments. Omni will look in this location by default. 
-  2. '''./omni_config'''. Place your configuration in the directory from where you are invoking Omni. This is mostly useful when you want to run different experiments that need different configuration files, or when you want all the configuration files of your experiment to be placed in the same directory. Omni will look in this location by default. 
 
-  3. '''Place it anywhere in the host and use the `-c` option.''' If for some reason you need to place your configuration file in a custom place, you can specify the location of the file using the `-c` command line option of Omni. The location can be given either as a relative, or as an absolute path. If a relative path is given (e.g. `omni.py -c my_omni_config`)
-          * The current directory is checked first (`./my_omni_config)`, 
-          * If there is no matching file, the `~/.gcf` directory is checked (`~/.gcf/my_omni_config`) .
+1. **~/.gcf/omni_config**. Place your configuration in a file named `omni_config` under a directory
+   named `.gcf/` in your home directory. This is the most common use case. This enables you to run
+   Omni from any path in your system. This assumes that you have a common configuration file for all
+   your experiments. Omni will look in this location by default. 
+2. **./omni_config**. Place your configuration in the directory from where you are invoking Omni.
+   This is mostly useful when you want to run different experiments that need different configuration
+   files, or when you want all the configuration files of your experiment to be placed in the same
+   directory. Omni will look in this location by default.
+3. **Place it anywhere in the host and use the `-c` option.** If for some reason you need to
+   place your configuration file in a custom place, you can specify the location of the file using
+   the `-c` command line option of Omni. The location can be given either as a relative, or as an
+   absolute path. If a relative path is given (e.g. `omni.py -c my_omni_config`)
 
-=== Priority of configuration file locations ===
+   * The current directory is checked first (`./my_omni_config)`, 
+   * If there is no matching file, the `~/.gcf` directory is checked (`~/.gcf/my_omni_config`) .
+
+### Priority of configuration file locations
+
 Omni will look for the configuration file in the various locations in specific order. To ensure 
 that Omni is using the file you want for its configuration, check Omni's output; Omni prints the location of the configuration file it uses. The order that Omni checks the different locations
 for the configuration file is:
-   1. If the `-c` command line option is present, Omni will only look in this location and exit if it fails to find the file. If a relative path is given through the `-c` option, Omni will look
-      a. at the current directory first
-      b. if the file does not exist in the current directory, it will look at the `~/.gcf` directory
-  2. If the location of the file is not specified through the `-c` command line argument, Omni will look :
-      a. at the current directory for a file named `omni_config`
-      b. at the `~./gcf` directory for a file named `omni_config`
 
-== 2. Specify the Control Frameworks you want to use ==
+1. If the `-c` command line option is present, Omni will only look in this location and exit
+   if it fails to find the file. If a relative path is given through the `-c` option, Omni will look
+   1. at the current directory first
+   2. if the file does not exist in the current directory, it will look at the `~/.gcf` directory
+2. If the location of the file is not specified through the `-c` command line argument, Omni will look :
+   1. at the current directory for a file named `omni_config`
+   2. at the `~./gcf` directory for a file named `omni_config`
+
+## 2. Specify the Control Frameworks you want to use
+
 In order to get access to resources in GENI you will need an account with at least 
 one of the CFs. Depending on which CF you have an account with, you need to modify 
 your configuration file appropriately. 
 
 Step by step instructions about how to modify your `omni_config` file:
-   * [#a2a.OmniConfigurationforProtoGENICF using ProtoGENI CF]
-   * [#a2b.OmniConfigurationforPlanetLabCF using PlanetLab CF]
-   * If you have accounts with multiple CFs and you want to be able to use any of them, you can see the [#a2c.Multi-CFExampleOmniConfig example for a user with multiple accounts].
 
-=== 2a. Omni Configuration for ProtoGENI CF ===
+* [using ProtoGENI CF](#2a-omni-configuration-for-protogeni-cf)
+* [using PlanetLab CF](#2b-omni-configuration-for-planetlab-cf)
+* If you have accounts with multiple CFs and you want to be able to use any of them, you can
+  see the [example for a user with multiple accounts](#2c-multi-cf-example-omni-config).
+
+### 2a. Omni Configuration for ProtoGENI CF
+
 If you have an account with a ProtoGENI authority (e.g. at www.emulab.net, or www.pgeni.gpolab.bbn.com), then before modifying your Omni configuration file you get your ProtoGENI user certificate and decide which public SSH key you want to use for accessing the resources. In the following example user `alice` has an account at www.pgeni.gpolab.bbn.com. 
 
   1. '''Download your certificate'''
@@ -54,14 +69,15 @@ If you have an account with a ProtoGENI authority (e.g. at www.emulab.net, or ww
   2. '''Configure SSH Access to Compute Resources'''. In order to login to compute resources that you allocate you will need a pair of SSH keys. 
       * If you already have a key pair that you want to use, make sure you have a copy of the SSH public key on the host where you installed Omni.
       * If you want to use a new SSH key pair, run this command on the host where you installed Omni:
-{{{
+
+```
 ssh-keygen -f <LOCATION TO SAVE THE PAIR>
-}}}
+```
 
 Alice downloaded her cert at `/home/alice/.ssl/pgeni/alice-encrypted-cleartext.pem` and generated a new pair of SSH keys placed under `/home/alice/.ssh/`.
 Alice's omni_config file looks like : 
 
-{{{
+```
 [omni]
 default_cf = pgeni
 users = alice
@@ -76,26 +92,30 @@ key = /home/alice/.ssl/pgeni/alice-encrypted-cleartext.pem
 [alice]
 urn = urn:publicid:IDN+pgeni.gpolab.bbn.com+user+alice
 keys = /home/alice/.ssh/id_rsa.pub
-}}}
+```
 
 If you have an account with a different ProtoGENI authority then the only line you need to modify in the above example is the `sa` attribute under the `[pgeni]` section. For accounts at www.emulab.net use :
-{{{
+
+```
 sa=https://www.emulab.net:12369/protogeni/xmlrpc/sa
-}}}
+```
 
 After modifying your `omni_config` file, continue with the [#a3.SpecifytheAggregateManagersyouwanttouse how to specify which AMs I want resources with] section. 
 
-=== 2b. Omni Configuration for !PlanetLab CF ===
-If you have an account with the !PlanetLab CF, then you need to modify your Omni configuration file to be able to get your !PlanetLab certificate. You also need to  decide which public SSH key you want to use for accessing the resources. In the following example user `alice` has an account at www.planet-lab.org. 
+### 2b. Omni Configuration for PlanetLab CF
+
+If you have an account with the PlanetLab CF, then you need to modify your Omni configuration file to be able to get your PlanetLab certificate. You also need to  decide which public SSH key you want to use for accessing the resources. In the following example user `alice` has an account at www.planet-lab.org. 
    1. '''Gather Information about your !PlanetLab account'''
       a. Figure out the authority that issued your credential. You can ask for this information from the administrator that created your account. !PlanetLab calls this a 'site', and it may correspond to your home university.
       b. Have a copy of the private SSH key that corresponds to the public SSH key that you provided when creating your !PlanetLab account on the same host where you have installed Omni. 
    2.  '''Configure SSH Access to Compute Resources'''. In order to login to compute resources that you allocate you will need a pair of SSH keys. 
       * If you already have a key pair that you want to use, make sure you have a copy of the public key on the host where you installed Omni.
       * If you want to use a new SSH key pair, run this command on the host where you installed Omni:
-{{{
+
+```
 ssh-keygen -f <LOCATION TO SAVE THE PAIR>
-}}}
+```
+
    3. '''Write your Omni Config file'''. After you gather the above information you are ready to write your `omni_config` file. In the following example user `alice`:
      * Got her account from an administrator at bbn and thus the authority she should use is `plc.bbn`;
      * Has saved a copy of her private SSH key that corresponds to the public SSH key that she provided when creating her !PlanetLab account at `/home/alice/.ssh/alice_id_rsa`;
@@ -103,7 +123,8 @@ ssh-keygen -f <LOCATION TO SAVE THE PAIR>
      * Decided to save her !PlanetLab certificate at `/home/alice/.ssl/plc.bbn.alice.gid`.
 
    Alice's `omni_config` file looks like:
-   {{{
+
+   ```
 [omni]
 default_cf = plc
 users = alice
@@ -121,32 +142,38 @@ slicemgr=http://www.planet-lab.org:12347
 [alice]
 urn = urn:publicid:IDN+plc:bbn+user+alice
 keys = /home/alice/.ssh/id_rsa.pub 
-}}}
+```
 
    4. '''Run `getversion`'''. The first time you invoke Omni, it will download your user certificate from !PlanetLab and save it at the location that you specified in your configuration file in the attribute `cert`.
 
    Using the above configuration file under `/home/alice/.gcf/`, Alice ran:
-   {{{
+
+   ```
 omni.py  getversion
-}}}
+```
 
 After modifying your `omni_config` file per these instructions, continue with the [#a3.SpecifytheAggregateManagersyouwanttouse how to specify which AMs I want resources with] section. 
 
-=== 2c. Multi-CF Example Omni Config ===
+### 2c. Multi-CF Example Omni Config
+
 If you have accounts with different CFs, then you could specify all of them in the same configuration file and use the `-f` option to switch between your accounts. Look at the above sections about how to construct the ProtoGENI, or the !PlanetLab specific CF section. 
 
 In the example below, Alice decided to use `pg-gpo` as her default CF. 
 In order to use Utah's ProtoGENI CF, she has to invoke Omni as: 
-{{{  
+
+```
 omni.py -f pg-utah
-}}}
- and to use !PlanetLab CF 
-{{{ 
+```
+
+and to use PlanetLab CF 
+
+```
 omni.py -f plc
-}}}
+```
 
 Here is Alice's `omni_config` file:
-{{{
+
+```
 [omni]
 default_cf = gpo-pg
 #Multiple users only work for ProtoGENI Aggregates
@@ -187,21 +214,23 @@ cert=/home/alice/.ssl/plc.bbn.alice.gid
 key=/home/alice/.ssh/alice.pkey
 registry=http://www.planet-lab.org:12345
 slicemgr=http://www.planet-lab.org:12347
-}}}
+```
 
-== 3. Specify the Aggregate Managers you want to use ==
+## 3. Specify the Aggregate Managers you want to use
 
 Depending on which CF you decided you want to use, there are a set of AMs that you can access and 
 get resources from using the GENI AM API. 
 Omni needs to know the URL of the AM that you would like to interact with. 
 Omni uses various methods to get the AM URL :
    1. You can use the '''`-a`''' option of Omni to specify the URL of the AM you would like to interact with. For example if you would like to `listresources` at Utah's ProtoGENI AM you can do:
-{{{
+
+```
 omni.py listresources -a https://www.emulab.net:12369/protogeni/xmlrpc/am
-}}}
+```
+
        Although this is the most common way to specify AMs, it is hard to memorize all the URLs. For your convenience, you can specify [wiki:OmniConfigure/FileStructure#aggregate_nicknamessection nicknames] for the AMs in your `omni_config`. This is a snipet of a configuration file that contains a list of nicknames for the most commonly used AMs in GENI,  that you can simply add to the end of your configuration file. 
 
-{{{
+```
 [aggregate_nicknames]
 #ProtoGENI AMs
 pg-gpo1=,https://pgeni.gpolab.bbn.com:12369/protogeni/xmlrpc/am
@@ -246,13 +275,13 @@ eg-of-renci=,https://rci-hn.exogeni.net:3626/foam/gapi/1
 ig-utah1=,http://utah.geniracks.net:12369/protogeni/xmlrpc/am
 ig-utah=,http://utah.geniracks.net:12369/protogeni/xmlrpc/am/2.0
 ig-of-utah=,https://foam.utah.geniracks.net:3626/foam/gapi/1
-
-}}}
+```
 
 If you are using the nicknames specified in this example then you can issue the above command as:
-{{{
+
+```
 omni.py listresources -a pg-utah
-}}}
+```
 
    2. If there is no `-a` command when Omni is invoked then Omni will try to get a list of AMs and will run the command in '''all''' of them. Omni looks for a list of AMs in the following places:
        a. If an [wiki:OmniConfigure/FileStructure#omnisection aggregates attribute] is defined  in the `[omni]` section, Omni will use the list defined there.
@@ -261,21 +290,24 @@ omni.py listresources -a pg-utah
 Invoking an Omni command without specifying an AM url, can be useful if you want to perform a batch operation at many aggregates in the same slice (e.g. renewsliver, listresources). 
 However keep in mind that this will take some time since Omni needs to contact each AM individually. 
 
-== 4. Test your configuration ==
+## 4. Test your configuration
+
 On the terminal window run:
-{{{
+
+```
 omni.py getversion -a pg-gpo
-}}}
+```
 
 Your output should look like similar to [attachment:getversion.out this]. 
 
-= Appendix - Extra configurations =
+# Appendix - Extra configurations
 
-== A. Using multiple keys to access resources ==
+## A. Using multiple keys to access resources
+
 If you have multiple SSH keys that you would like to use to access your compute resources, you can do so by providing a comma-separated list of keys for the specific user. In the example below, 
 Alice wants two public SSH keys to be loaded on her compute resources:
 
-{{{
+```
 [omni]
 default_cf = pg-gpo
 users = alice
@@ -292,22 +324,25 @@ ch = https://www.emulab.net:12369/protogeni/xmlrpc/ch
 sa = https://www.pgeni.gpolab.bbn.com:12369/protogeni/xmlrpc/sa
 cert = /home/alice/.ssl/pgeni/encrypted-cleartext.pem
 key = /home/alice/.ssl/pgeni/encrypted-cleartext.pem
-}}}
+```
 
-== B. Configuring multiple users ==
+## B. Configuring multiple users
+
 As we mentioned earlier, Omni will use the information in the configuration file to determine 
 which users should have access to compute resources, via the `users` attribute in the `[omni]` 
 section. If you want multiple users to have access to the reserved compute resources, then based
 on the AM you use, you can modify your configuration file to achieve that. 
 
-==== B1. Multiple users in ProtoGENI AMs ====
+### B1. Multiple users in ProtoGENI AMs
+
 If you are reserving resources in a ProtoGENI AM, then you can specify a comma separated list of 
 users in the `users` attribute of the `[omni]` section, and specify the information for each 
 user in a corresponding section. In the example below, Alice is reserving compute resources and 
 wants Bob to also have access to the reserved ProtoGENI resources. Bob needs to send Alice a copy of his SSH public key, which Alice needs to save on the host where she invokes Omni from. 
 It does not matter which CF Alice uses to get ProtoGENI resources, she can use a ProtoGENI or a
-!PlanetLab authority. 
-{{{
+PlanetLab authority. 
+
+```
 [omni]
 default_cf = pg-gpo
 users = alice, bob 
@@ -328,18 +363,19 @@ ch = https://www.emulab.net:12369/protogeni/xmlrpc/ch
 sa = https://www.pgeni.gpolab.bbn.com:12369/protogeni/xmlrpc/sa
 cert = /home/alice/.ssl/pgeni/encrypted-cleartext.pem
 key = /home/alice/.ssl/pgeni/encrypted-cleartext.pem
-}}}
+```
 
-==== B2. Multiple users in !PlanetLab AMs ====
-Currently !PlanetLab AMs do not support access to the same slice for multiple accounts. 
+### B2. Multiple users in !PlanetLab AMs
+
+Currently PlanetLab AMs do not support access to the same slice for multiple accounts. 
 However multiple users can share the same account to access !PlanetLab compute resources, 
 by [#A.Usingmultiplekeystoaccessresources installing multiple SSH keys] for the account. 
 In the example below, Alice is reserving compute resources and 
 wants Bob to also have access to the reserved !PlanetLab resources. Bob needs to send Alice a copy of his public SSH key, which Alice needs to save on the host where she invokes Omni from. 
 It does not matter which CF Alice uses to get ProtoGENI resources, she can use a ProtoGENI or a
-!PlanetLab authority. 
+PlanetLab authority. 
 
-{{{
+```
 [omni]
 default_cf = pg-gpo
 users = alice
@@ -356,11 +392,13 @@ ch = https://www.emulab.net:12369/protogeni/xmlrpc/ch
 sa = https://www.pgeni.gpolab.bbn.com:12369/protogeni/xmlrpc/sa
 cert = /home/alice/.ssl/pgeni/encrypted-cleartext.pem
 key = /home/alice/.ssl/pgeni/encrypted-cleartext.pem
-}}}
+```
 
-== C. Configuration file example ==
+## C. Configuration file example
+
 This is a full configuration file example, that uses multiple CFs, multiple users and multiple keys per user. 
-{{{
+
+```
 [omni]
 default_cf = gpo-pg
 #Multiple users only work for ProtoGENI Aggregates
@@ -450,5 +488,4 @@ eg-of-renci=,https://rci-hn.exogeni.net:3626/foam/gapi/1
 ig-utah1=,http://utah.geniracks.net:12369/protogeni/xmlrpc/am
 ig-utah=,http://utah.geniracks.net:12369/protogeni/xmlrpc/am/2.0
 ig-of-utah=,https://foam.utah.geniracks.net:3626/foam/gapi/1
-
-}}}
+```
