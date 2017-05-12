@@ -1,78 +1,72 @@
-= How to Specify Aggregates in Omni =
+# How to Specify Aggregates in Omni
 
 Aggregates are typically specified using the `-a` option to a variety of commands in `omni`.  
 
 For example, to get the version of a single aggregate, you would run the following command:
-{{{
+
+```
 omni.py -a <aggregate> getversion
-}}}
+```
 
 There are two ways to specify an aggregate using the `-a` option. `<aggregate>` can either be:
- * the [#AggregateURL full url of the aggregate] or
- * it can be an [#AggregateNicknames aggregate nickname].
+
+* the [full url of the aggregate](#AggregateURL) or
+* it can be an [aggregate nickname](#AggregateNicknames).
 
 Omni determines which aggregates to run a command against using the following algorithm:
- 1. all aggregates specified using the `-a` option on the command line (more than one `-a` is allowed)
- 2. if no `-a` is specified, omni falls back to using all aggregates specified using `aggregates` in the `[omni]` section of the `omni_config`
- 3. if neither of the above is specified, omni falls back to using all aggregates known to the clearinghouse as determined by a call to `omni.py listaggregates`
 
-{{{
-#!html
+1. all aggregates specified using the `-a` option on the command line (more than one `-a` is allowed)
+2. if no `-a` is specified, omni falls back to using all aggregates specified using `aggregates` in the `[omni]` section of the `omni_config`
+3. if neither of the above is specified, omni falls back to using all aggregates known to the clearinghouse as determined by a call to `omni.py listaggregates`
 
-<table id="Table_01" border="0" cellpadding="5" cellspacing="0">
-	<tr>
-		<td>
-			<img src="http://trac.gpolab.bbn.com/gcf/raw-attachment/wiki/Graphics/4NotesIcon_512x512.png" width="50" height="50" alt="Note">
-               </td>
-<td><code>createsliver</code> can only be run against a single aggregate at a time.
-</td>
-        </tr>
-</table>
+<img src="images/4NotesIcon_512x512.png" width="50" height="50" alt="Note" align="left">
+`createsliver` can only be run against a single aggregate at a time.  
 
 
-<table id="Table_03" border="0" cellpadding="5" cellspacing="0">
-	<tr>
-		<td>
-			<img src="http://groups.geni.net/geni/attachment/wiki/GENIExperimenter/Tutorials/Graphics/Symbols-Tips-icon.png?format=raw" width="50" height="50" alt="Tip">
-               </td>
-               <td>
-                    Starting in <code>omni 2.5</code>, instead of or in addition to specifying <code>-a</code>, try using <a href="http://trac.gpolab.bbn.com/gcf/wiki/HowTo/UseCHAPIInOmni#a--useSliceAggregates"><code>--useSliceAggregates</code></a> to act at all aggregates known to the clearinghouse to contain resources in the given slice.
-        </tr>
-</table>
-}}}
-== Aggregate URL ==
+<img src="images/Symbols-Tips-icon.png?format=raw" width="50" height="50" alt="Tip" align="left">
+Starting in `omni 2.5`, instead of or in addition to specifying `-a`, try using
+[--useSliceAggregates](https://github.com/GENI-NSF/geni-tools/wiki/Use-Clearinghouse-APIs#a--useSliceAggregates)
+to act at all aggregates known to the clearinghouse to contain resources in the given slice.
+
+
+## Aggregate URL
 
 Aggregate URLs can be determined by using the output of:
-{{{
+
+```
 omni.py listaggregates
-}}}
+```
 
 For example, to call `getversion` at the GPO InstaGENI rack, do:
-{{{
+
+```
 omni.py -a https://www.instageni.gpolab.bbn.com:12369/protogeni/xmlrpc/am/2.0 getversion
-}}}
+```
 
-== Aggregate Nicknames ==
+## Aggregate Nicknames
 
-''Aggregate nicknames'' are a short string specified in the `omni_config` (or the `agg_nick_cache`) that substitute for the full url of the aggregate.  Aggregate nicknames are similar to [wiki:HowTo/SpecifyRSpecsInOmni RSpec nicknames].
+_Aggregate nicknames_ are a short string specified in the `omni_config` (or the `agg_nick_cache`)
+that substitute for the full url of the aggregate.  Aggregate nicknames are similar to [wiki:HowTo/SpecifyRSpecsInOmni RSpec nicknames].
 
 Aggregate Nicknames can be determined by using the output of:
-{{{
+
+```
 omni.py nicknames
-}}}
+```
 
 For example, to call `getversion` at the GPO InstaGENI rack, do:
-{{{
+
+```
 omni.py -a ig-gpo getversion
-}}}
+```
 
-
-=== User-specified aggregate nicknames ===
+### User-specified aggregate nicknames
 
 Users can specify aggregate nicknames in the `[aggregate_nicknames]` section of their `omni_config` (which is usually located in `~/.gcf/omni_config`).
 
 The default `[aggregate_nicknames]` section looks like the following (although in the original the `boston` line is commented out):
-{{{
+
+```
 #------AM nicknames
 # Put your custom aggregate nicknames here.
 # To see all available nicknames try: omni.py nicknames
@@ -81,12 +75,13 @@ The default `[aggregate_nicknames]` section looks like the following (although i
 # URN is optional
 [aggregate_nicknames]
 boston=urn:publicid:IDN+instageni.gpolab.bbn.com+authority+cm,https://boss.instageni.gpolab.bbn.com:12369/protogeni/xmlrpc/am/2.0
-}}}
+```
 
 Using the `boston` nickname in the above, would allow you to do:
-{{{
+
+```
 omni.py -a boston getversion
-}}} 
+``` 
 
 
 {{{
@@ -103,7 +98,7 @@ omni.py -a boston getversion
 </table>
 }}}
 
-=== In Detail: Default aggregate nicknames and the `agg_nick_cache` ===
+### In Detail: Default aggregate nicknames and the `agg_nick_cache`
 
 Starting in omni 2.4, default aggregate nicknames have been split out of the `omni_config` into a separate file called `agg_nick_cache` that Omni downloads when used (but at most daily) from the [http://trac.gpolab.bbn.com/gcf/attachment/wiki/Omni/agg_nick_cache Omni wiki page]. 
 
