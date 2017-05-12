@@ -29,19 +29,19 @@ If you have a ProtoGENI Account (e.g. through www.emulab.net or www.uky.emulab.n
         <ul>
           <li>Login to the <a href="http://portal.geni.net"> GENI Portal </a> </li>
            <li> Click on `Profile` from the drop-down list that appears when you hover above your username on the top right of the page. </li>
-           <img src="http://trac.gpolab.bbn.com/gcf/raw-attachment/wiki/OmniConfigure/Automatic/Profile-cropped.png" width="400" /> 
+           <img src="images/Profile-cropped.png" width="400" /> 
            <li> Click on the `Configure omni` tab.</li>
-           <img src="http://trac.gpolab.bbn.com/gcf/raw-attachment/wiki/OmniConfigure/Automatic/ConfigureOmniTab.png" width="400" /> 
+           <img src="images/ConfigureOmniTab.png" width="400" /> 
            <li> Click on the `Download your omni data` button under step 2. </li>
-           <img src="http://trac.gpolab.bbn.com/gcf/raw-attachment/wiki/OmniConfigure/Automatic/DownloadOmniDataButton.jpg" width="400" />
+           <img src="images/DownloadOmniDataButton.jpg" width="400" />
            <li> If this is the first time you try to access your GENI certificate you will have to generate one. Click on the `generate a certificate` link.</li>
-           <img src="http://trac.gpolab.bbn.com/gcf/raw-attachment/wiki/OmniConfigure/Automatic/GenerateCertLink.jpg" width="400" />
+           <img src="images/GenerateCertLink.jpg" width="400" />
            <li> Unless you really understand how SSL certificates work, choose the simple option. Click on the `Generate Combined Certificate and Key File` button and then click on `Close`.  You do not have to download your certificate and key. </li>
-           <img src="http://trac.gpolab.bbn.com/gcf/raw-attachment/wiki/OmniConfigure/Automatic/DownloadCertAndKey.jpg" width="350"/> 
+           <img src="images/DownloadCertAndKey.jpg" width="350"/> 
            <li> You will be taken back to the download page with the warning.  Reload the page to enable the download button.  If you are a member of more than one project, select which project you would like to be the default one for running experiments in GENI. You can always change the project that is used by the `-r` command line option of Omni. </li>
-           <img src="http://trac.gpolab.bbn.com/gcf/raw-attachment/wiki/OmniConfigure/Automatic/SimpleOption.jpg" width="350"/> 
+           <img src="images/SimpleOption.jpg" width="350"/> 
            <li>   Then click on `Download your omni data`.</li> 
-        <img src="http://trac.gpolab.bbn.com/gcf/raw-attachment/wiki/OmniConfigure/Automatic/DownloadOmniData.jpg" width="400"/>  
+        <img src="images/DownloadOmniData.jpg" width="400"/>  
            <li> The bundle will be saved at <code>~/Downloads/omni.bundle</code> 
 <!--
               <br> 
