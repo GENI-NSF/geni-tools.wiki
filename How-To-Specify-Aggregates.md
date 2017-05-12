@@ -26,8 +26,9 @@ Omni determines which aggregates to run a command against using the following al
 -----
 <img src="images/Symbols-Tips-icon.png" width="50" height="50" alt="Tip" align="left">
 Starting in `omni 2.5`, instead of or in addition to specifying `-a`, try using
-[--useSliceAggregates](https://github.com/GENI-NSF/geni-tools/wiki/Use-Clearinghouse-APIs#a--useSliceAggregates)
-to act at all aggregates known to the clearinghouse to contain resources in the given slice.
+<a href="https://github.com/GENI-NSF/geni-tools/wiki/Use-Clearinghouse-APIs#--usesliceaggregates">
+--useSliceAggregates</a> to act at all aggregates known to the clearinghouse to contain
+resources in the given slice.
 
 
 ## Aggregate URL
