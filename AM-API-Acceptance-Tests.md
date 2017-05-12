@@ -1,116 +1,127 @@
 # AM API Acceptance Tests
 
-== Description ==
+## Description
 
 Acceptance tests verify compliance to 
-[http://groups.geni.net/geni/wiki/GAPI_AM_API_V2 GENI AM API v2].
+[GENI AM API v2](http://groups.geni.net/geni/wiki/GAPI_AM_API_V2).
 
 Alternatively the tests can be run against:
- - [http://groups.geni.net/geni/wiki/GAPI_AM_API_V1 GENI Aggregate Manager (AM) API v1 specification], plus
- - [http://groups.geni.net/geni/wiki/GAPI_AM_API_V2_DELTAS#ChangeSetA Change set A of the AM API v2 specification], or
- - [http://groups.geni.net/geni/wiki/GAPI_AM_API_V3 GENI AM API v3].
+
+* [GENI Aggregate Manager (AM) API v1 specification](http://groups.geni.net/geni/wiki/GAPI_AM_API_V1), plus
+* [Change set A of the AM API v2 specification](http://groups.geni.net/geni/wiki/GAPI_AM_API_V2_DELTAS#ChangeSetA)
+  , or
+* [GENI AM API v3](http://groups.geni.net/geni/wiki/GAPI_AM_API_V3).
 
 Acceptance tests are intended to be run with credentials from the GENI
 Clearinghouse, but they work with any credentials that are trusted at the AM under test.
 
-Test verifies: 
-     - Sliver creation workflow
-        * !CreateSliver : checks that request and manifest match
-	* !SliverStatus
-	* !ListResources <slice name> : checks that request and manifest match
-	* !DeleteSliver
-     - Sliver creation workflow works with multiple simultaneous slices
-        * checks that you can't use a slice credential from one slice to do
-          !ListResources <slicename> on another slice
-     - Sliver creation workflow fails when:
-        * request RSpec is malformed (ie a tag is not closed)
-        * request RSpec is an empty file
-     - Sliver creation workflow fails or returns a manifest when:
-        * sliver already exists
-     - !SliverStatus, !ListResources <slice name>, and !DeleteSliver fail when:
-        * slice has been deleted
-	* slice never existed
-     - !GetVersion return contains either:
-        * GENI AM API version 1 
-        * 'geni_ad_rspec_versions' (or 'ad_rspec_versions') which in turn
-          contains a 'type' and 'version'
-        * 'geni_request_rspec_versions' (or 'request_rspec_versions')
-          which in turn contains a 'type' and 'version'
-	* or alternatively contains expected return from AM API v2 or AM API v3
-     - !ListResources returns an advertisement RSpec (that is
-       optionally validated with rspeclint)
-     - !ListResources works properly with a delegated credential
-     - !ListResources FAILS when using a bad user credential
-     - !ListResources FAILS when using a valid but untrusted user
-       credential 
-     - !ListResources supports 'geni_compressed' and 'geni_available' options
-     - !RenewSliver for 2 days and 5 days succeeds
-     - Shutdown: WARNING, running this test (which is in a separate
-       file) likely requires administrator assistance to recover from)
-     - Optional AM API v2 support
-     - Optional AM API v3 support
-        * Testing with AM API v3, runs the same tests as v1/v2, but
+Test verifies:
+
+* Sliver creation workflow
+  * CreateSliver : checks that request and manifest match
+  * SliverStatus
+  * ListResources <slice name> : checks that request and manifest match
+  * DeleteSliver
+* Sliver creation workflow works with multiple simultaneous slices
+  * checks that you can't use a slice credential from one slice to do
+    ListResources <slicename> on another slice
+* Sliver creation workflow fails when:
+  * request RSpec is malformed (ie a tag is not closed)
+  * request RSpec is an empty file
+* Sliver creation workflow fails or returns a manifest when:
+  * sliver already exists
+* SliverStatus, ListResources <slice name>, and DeleteSliver fail when:
+  * slice has been deleted
+  * slice never existed
+* GetVersion return contains either:
+  * GENI AM API version 1 
+  * 'geni_ad_rspec_versions' (or 'ad_rspec_versions') which in turn
+    contains a 'type' and 'version'
+  * 'geni_request_rspec_versions' (or 'request_rspec_versions')
+    which in turn contains a 'type' and 'version'
+  * or alternatively contains expected return from AM API v2 or AM API v3
+* ListResources returns an advertisement RSpec (that is
+  optionally validated with rspeclint)
+* ListResources works properly with a delegated credential
+* ListResources FAILS when using a bad user credential
+* ListResources FAILS when using a valid but untrusted user
+  credential 
+* ListResources supports 'geni_compressed' and 'geni_available' options
+* RenewSliver for 2 days and 5 days succeeds
+* Shutdown: WARNING, running this test (which is in a separate
+  file) likely requires administrator assistance to recover from)
+* Optional AM API v2 support
+* Optional AM API v3 support
+  * Testing with AM API v3, runs the same tests as v1/v2, but
 	replaces the v1/v2 AM API command with the equivalent v3
 	command: 
-	  - `Describe()` for `ListResources(slicename)`
-	  - `Status()` for `SliverStatus()`
-	  - `Allocate()`, `Provision()`, and `PerformOperationalAction()` instead of `CreateSliver()`
-	  - `Delete()` instead of `DeleteSliver()`
+    * `Describe()` for `ListResources(slicename)`
+    * `Status()` for `SliverStatus()`
+    * `Allocate()`, `Provision()`, and `PerformOperationalAction()` instead of `CreateSliver()`
+    * `Delete()` instead of `DeleteSliver()`
 
-= Installation & Getting Started =
+# Installation & Getting Started
 
-== Software Dependencies ==
+## Software Dependencies
 
 Requires:
- * Omni and the acceptance tests which are distributed as part of the
-   [http://trac.gpolab.bbn.com/gcf/wiki gcf] package
- * (optional)
-   [http://www.protogeni.net/trac/protogeni/wiki/RSpecDebugging rspeclint]
 
-   (1) Install LibXML (which rspeclint relies on) from CPAN.
-    -- On Ubuntu Linux this is the libxml-libxml-perl package
-{{{
-     	$ sudo apt-get install libxml-libxml-perl
-}}}
-    -- On Fedora Linux this is the perl-XML-LibXML package
-{{{
-     	$ sudo yum install perl-XML-LibXML
-}}}
-   (2) Download rspeclint from ProtoGENI and save the file as `rspeclint` from:
-        http://www.protogeni.net/trac/protogeni/wiki/RSpecDebugging
+* Omni and the acceptance tests which are distributed as part of the
+   [geni-tools](https://github.com/GENI-NSF/geni-tools) package
+* (optional) [rspeclint](http://www.protogeni.net/trac/protogeni/wiki/RSpecDebugging)
+  1. Install LibXML (which rspeclint relies on) from CPAN.
+     * On Ubuntu Linux this is the libxml-libxml-perl package
 
-   (3) Add rspeclint to your path.
+       ```
+       $ sudo apt-get install libxml-libxml-perl
+       ```
 
-== Credentials ==
+     * On Fedora Linux this is the perl-XML-LibXML package
+
+       ```
+       $ sudo yum install perl-XML-LibXML
+       ```
+
+  2. Download rspeclint from ProtoGENI and save the file as `rspeclint` from:
+     http://www.protogeni.net/trac/protogeni/wiki/RSpecDebugging
+  3. Add rspeclint to your path.
+
+## Credentials
 
 By policy, requires:
- * GENI credentials from the GENI Portal/Clearinghouse Slice Authority (SA) which
-   is located at
 
-   {{{https://ch.geni.net/SA}}}
+* GENI credentials from the GENI Portal/Clearinghouse Slice Authority (SA) which
+  is located at
 
- * A colleague with GENI credentials willing to delegate you a slice.
+    ```
+    https://ch.geni.net/SA
+    ```
 
-== Software ==
+* A colleague with GENI credentials willing to delegate you a slice.
+
+## Software
 
 The GENI AM API Acceptance Tests:
- * $GCF/acceptance_tests/AM_API/am_api_accept.py
- * $GCF/acceptance_tests/AM_API/am_api_accept_shutdown.py
- * $GCF/acceptance_tests/AM_API/am_api_accept_delegate.py
- * $GCF/acceptance_tests/AM_API/am_api_accept_scaling.py
- * $GCF/acceptance_tests/AM_API/am_api_accept_nagios.py
+
+* $GCF/acceptance_tests/AM_API/am_api_accept.py
+* $GCF/acceptance_tests/AM_API/am_api_accept_shutdown.py
+* $GCF/acceptance_tests/AM_API/am_api_accept_delegate.py
+* $GCF/acceptance_tests/AM_API/am_api_accept_scaling.py
+* $GCF/acceptance_tests/AM_API/am_api_accept_nagios.py
 
 Default omni_config file:
- * `$GCF/acceptance_tests/AM_API/omni_config.sample`
+
+* `$GCF/acceptance_tests/AM_API/omni_config.sample`
 
 Logging configuration file:
- * `$GCF/acceptance_tests/AM_API/logging.conf`
+
+* `$GCF/acceptance_tests/AM_API/logging.conf`
 
 Script to facilitate using Omni and unittest together:
- * $GCF/src/omni_unittest.py
 
+* $GCF/src/omni_unittest.py
 
-== Pre-work ==
+## Pre-work
 
 These instructions assume you have already done the following items:
 
@@ -134,9 +145,10 @@ help@geni.net or see http://groups.geni.net/geni/wiki/SignMeUp
 
   (b) Change into the directory where you will run the acceptance
   test:
-{{{
-      $ cd $GCF/acceptance_tests/AM_API
-}}}
+
+    ```
+    $ cd $GCF/acceptance_tests/AM_API
+    ```
 
   (c) Configure `omni_config`.
 
