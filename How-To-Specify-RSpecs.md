@@ -23,7 +23,7 @@ For example, running the following command will reserve resources for the
 [Hello GENI example](http://groups.geni.net/geni/wiki/GENIExperimenter/Tutorials/RunHelloGENI).
 
 ```
-omni.py -a ig-gpo createsliver myslice http://www.gpolab.bbn.com/experiment-support/HelloGENI/hellogeni.rspec
+omni.py -a ig-gpo createsliver myslice https://raw.githubusercontent.com/GENI-NSF/geni-tutorials/master/HelloGENI/hellogeni.rspec
 ```
 
 ## RSpec Nicknames
@@ -58,9 +58,9 @@ Starting in omni 2.4, users who generate their `omni_config` using `omni-configu
 # Format :
 # Nickname= [location of RSpec file]
 # myawesometopology = ~/.gcf/rspecs/myrspecfile.rspec
-hellogeni = http://www.gpolab.bbn.com/experiment-support/HelloGENI/hellogeni.rspec
+hellogeni = https://raw.githubusercontent.com/GENI-NSF/geni-tutorials/master/HelloGENI/hellogeni.rspec
 
-default_rspec_location = http://www.gpolab.bbn.com/experiment-support
+default_rspec_location = https://raw.githubusercontent.com/GENI-NSF/geni-tutorials/master
 default_rspec_extension = rspec
 ```
 
@@ -77,7 +77,8 @@ the user could run the Hello GENI example using the following command:
 omni.py -a ig-gpo createsliver hellogeni
 ```
 
-Omni will first look for a file named `hellogeni`. When omni does not find that file, it will lookup `hellogeni` in the `omni_config` and expand it to `http://www.gpolab.bbn.com/experiment-support/HelloGENI/hellogeni.rspec`.
+Omni will first look for a file named `hellogeni`. When omni does not find that file, it will lookup `hellogeni` in the `omni_config` and expand it to
+`https://raw.githubusercontent.com/GENI-NSF/geni-tutorials/master/HelloGENI/hellogeni.rspec`.
 
 
 ### Relative RSpec Nicknames
@@ -95,12 +96,12 @@ Omni will first look for a file named `HelloGENI/hellogeni`. When omni does not 
 Finally, omni will look in the default location.  Here the nickname `HelloGENI/hellogeni` will cause omni to look for a file:
 
 ```
-http://www.gpolab.bbn.com/experiment-support/HelloGENI/hellogeni.rspec
+https://raw.githubusercontent.com/GENI-NSF/geni-tutorials/master/HelloGENI/hellogeni.rspec
 ```
  
 This filename is determined using the following formula:
 
 ```
 `<default_rspec_location>/HelloGENI/hellogeni.<default_rspec_extension>`  
-   = `http://www.gpolab.bbn.com/experiment-support/` + `HelloGENI/hellogeni` + `.rspec`
+   = `https://raw.githubusercontent.com/GENI-NSF/geni-tutorials/master` + `/HelloGENI/hellogeni.` + `rspec`
 ```
