@@ -125,187 +125,219 @@ Script to facilitate using Omni and unittest together:
 
 These instructions assume you have already done the following items:
 
-(1) Allow your Aggregate Manager (AM) to use credentials from the GENI
-Clearinghouse.
+1. Allow your Aggregate Manager (AM) to use credentials from the GENI
+   Clearinghouse.
 
-This step varies by AM type. For example, instructions for doing this with a MyPLC
-are here:
+   This step varies by AM type. For example, instructions for doing this with a MyPLC
+   are here:
 
    http://groups.geni.net/geni/wiki/GpoLab/MyplcReferenceImplementation#TrustaRemoteSliceAuthority
 
-(2) Request GENI Clearinghouse credentials.  If you don't have any, e-mail:
-help@geni.net or see http://groups.geni.net/geni/wiki/SignMeUp
+2. Request GENI Clearinghouse credentials.  If you don't have any, see http://groups.geni.net/geni/wiki/SignMeUp
 
-== Usage Instructions ==
+## Usage Instructions
 
-(1) Install gcf (which includes Omni and the acceptance tests)
+1. Install gcf (which includes Omni and the acceptance tests)
+   1. Install and test gcf per the instructions in INSTALL.txt.
+      All of the tests should return "passed".
+   2. Change into the directory where you will run the acceptance
+      test:
 
-  (a) Install and test gcf per the instructions in INSTALL.txt.
-   All of the tests should return "passed".
+       ```
+       $ cd $GCF/acceptance_tests/AM_API
+       ```
 
-  (b) Change into the directory where you will run the acceptance
-  test:
+   3. Configure `omni_config`.
 
-    ```
-    $ cd $GCF/acceptance_tests/AM_API
-    ```
+      1. Omni configuration is described in README-omni.txt.
+      2. Verify the Portal .pem files are found in the location
+         specified in the omni_config
 
-  (c) Configure `omni_config`.
+          ```
+          $ cp omni_config.sample omni_config
+          ```
 
-     (i) Omni configuration is described in README-omni.txt.
+      3. Set the `default_project` to the Portal project where you
+         will create your testing slices.
 
-     (ii) Verify the Portal .pem files are found in the location
-     specified in the omni_config
-{{{
-      $ cp omni_config.sample omni_config
-}}}
+   4. Set PYTHONPATH so the acceptance tests can locate `omni.py`:
 
-     (iii) Set the `default_project` to the Portal project where you
-     will create your testing slices.
+       ```
+       $ export PYTHONPATH=$PYTHONPATH:$GCF/src
+       ```
 
-  (d) Set PYTHONPATH so the acceptance tests can locate `omni.py`:
-{{{
-      $ export PYTHONPATH=$PYTHONPATH:$GCF/src
-}}}
+       Or add the following to your `~/.bashrc`:
 
-      Or add the following to your `~/.bashrc`:
-{{{
-      export PYTHONPATH=${PYTHONPATH}:$GCF/src
-}}}
-  (e) Verify rspeclint is in your path so that am_api_accept.py can find it.
-{{{
-      $ rspeclint
+       ```
+       export PYTHONPATH=${PYTHONPATH}:$GCF/src
+       ```
 
-      Usage: rspeclint [<namespace> <schema>]+ <document>
-}}}
-      Schema and document locations are either paths or URLs.
+   5. Verify rspeclint is in your path so that am_api_accept.py can find it.
 
-(2) (optional) Run acceptance test with default AM to ensure everything works.
-  (a) Move sample RSpecs into place:
- {{{
+       ```
+       $ rspeclint
+
+       Usage: rspeclint [<namespace> <schema>]+ <document>
+       ```
+
+       Schema and document locations are either paths or URLs.
+
+2. (optional) Run acceptance test with default AM to ensure everything works.
+   1. Move sample RSpecs into place:
+
+       ```
        $ cp request.xml.sample request.xml
        $ cp request1.xml.sample request1.xml
        $ cp request2.xml.sample request2.xml
        $ cp request3.xml.sample request3.xml
- }}}
-  (b) Clear any old acceptance log file:
-{{{
-      $ \rm acceptance.log
-}}}
-  (c) Run all of the acceptance tests:
-{{{
-      $ am_api_accept.py -a am-undertest
-}}}
-      Optional: To run individual tests:
-{{{
-      $ am_api_accept.py -a am-undertest Test.test_GetVersion
-}}}
+       ```
 
-(3) Configure to point to AM under test.
+   2. Clear any old acceptance log file:
 
-  (a) Configure omni_config
-    (i) Edit `aggregates` to point to the url of the AM under test.
+       ```
+       $ \rm acceptance.log
+       ```
 
-    (ii) Edit `am-undertest` to point to the url of the AM under test.
+   3. Run all of the acceptance tests:
 
-  (b) Write three request RSpecs for AM under test.
-    (i) Remove the sample RSpecs if you executed (2).
-{{{
+       ```
+       $ am_api_accept.py -a am-undertest
+       ```
+
+       Optional: To run individual tests:
+
+       ```
+       $ am_api_accept.py -a am-undertest Test.test_GetVersion
+       ```
+
+3. Configure to point to AM under test.
+   1. Configure omni_config
+      1. Edit `aggregates` to point to the url of the AM under test.
+      2. Edit `am-undertest` to point to the url of the AM under test.
+   2. Write three request RSpecs for AM under test.
+      1. Remove the sample RSpecs if you executed (2).
+
+          ```
           $ rm request.xml request1.xml request2.xml request3.xml
-}}}
-    (ii) Write three [#BoundRSpecs bound request RSpecs] for the AM under test and save as:
- {{{
+          ```
+      2. Write three [bound request RSpecs](#boundrspecs) for the AM under test and save as:
+
+          ```
           $GCF/acceptance_tests/AM_API/request.xml
           $GCF/acceptance_tests/AM_API/request1.xml
           $GCF/acceptance_tests/AM_API/request2.xml
           $GCF/acceptance_tests/AM_API/request3.xml
- }}}
-	If you need to run with unbound RSpecs, use the `--un-bound` option.
+          ```
 
-  (c) To test slice delegation, you will need to:
-   send your certificate to a co-worker with a GENI Portal account and have
-   them create a slice, reserve resources on that slice, and
-   delegate their slice credential to you.
+          If you need to run with unbound RSpecs, use the `--un-bound` option.
 
-    (i) Have a colleague create a slice. (Keep the slice name under 12
-    characters. Here we are using "delegSlice".) Your colleague should do:
-{{{
-         $ $GCF/src/omni.py -o createslice delegSlice
-}}}
-    (ii) Have your colleague reserve resources at the AM under
-    test. Your colleague should do:
-{{{
-         $ $GCF/src/omni.py -a am-undertest -o createsliver delegSlice req.xml
-}}}
-    (iii) Have your colleague download their slice credential:
-{{{
-         $ $GCF/src/omni.py getslicecred delegSlice -o
-}}}
-    (iv) Have your colleague delegate their slice to you.
-     See $GCF/src/delegateSliceCred.py -h for more information.
-     Note that this is the command that your colleague runs, to
-    delegate their slice credential to you. In this case, you are the
-    delegee, and the `delegeegid` is your certificate that you sent to them.
-{{{
-         $ $GCF/src/delegateSliceCred.py --cert path/to/their/cert.pem \
+   3. To test slice delegation, you will need to:
+
+       send your certificate to a co-worker with a GENI Portal account and have
+       them create a slice, reserve resources on that slice, and
+       delegate their slice credential to you.
+
+      1. Have a colleague create a slice. (Keep the slice name under 12
+         characters. Here we are using "delegSlice".) Your colleague should do:
+
+          ```
+          $ $GCF/src/omni.py -o createslice delegSlice
+          ```
+
+      2. Have your colleague reserve resources at the AM under
+         test. Your colleague should do:
+
+          ```
+          $ $GCF/src/omni.py -a am-undertest -o createsliver delegSlice req.xml
+          ```
+
+      3. Have your colleague download their slice credential:
+
+          ```
+          $ $GCF/src/omni.py getslicecred delegSlice -o
+          ```
+
+      4. Have your colleague delegate their slice to you.
+
+          See $GCF/src/delegateSliceCred.py -h for more information.
+          Note that this is the command that your colleague runs, to
+          delegate their slice credential to you. In this case, you are the
+          delegee, and the `delegeegid` is your certificate that you sent to them.
+
+          ```
+          $ $GCF/src/delegateSliceCred.py --cert path/to/their/cert.pem \
               --key path/to/their/key.pem --delegeegid path/to/your/gid_file.pem \
               --slicecred delegSlice-cred.xml
-}}}
-     Note: This command generates a delegation file named something like
-     `ch-geni-net-lnevers-delegated-delegSlice-cred.xml`.
+          ```
 
-    (v) Place the output delegation file in your acceptance test path as:
-{{{
-     $GCF/acceptance_tests/AM_API/delegated.xml
-}}}
+          Note: This command generates a delegation file named something like
+          `ch-geni-net-lnevers-delegated-delegSlice-cred.xml`.
 
-(4) Run "GENI AM API" acceptance tests with a GENI credential accepted by the AM
-under test (double check). Make sure you are still in the directory where you will
-run the acceptance tests.
-{{{
+      5. Place the output delegation file in your acceptance test path as:
+
+          ```
+          $GCF/acceptance_tests/AM_API/delegated.xml
+          ```
+
+4. Run "GENI AM API" acceptance tests with a GENI credential accepted by the AM
+   under test (double check). Make sure you are still in the directory where you will
+   run the acceptance tests.
+
+    ```
     $ cd $GCF/acceptance_tests/AM_API
-}}}
-  (a) Clear any old acceptance log file:
-{{{
-      $ \rm acceptance.log
-}}}
-  (b) Run all of the tests:
-{{{
-    $ am_api_accept.py -a am-undertest
-}}}
-    Optional: To run individual tests replace test_GetVersion with the name of
-    the appropriate test:
-{{{
-    $ am_api_accept.py -a am-undertest Test.test_GetVersion
-}}}
-    Optional: To run with AM API v3:
-{{{ 
-    $ am_api_accept.py -a am-undertest -V 3 --NoGetVersionCache
-}}}
-  (c) Correct errors and run steps (4a and b) again, as needed.
+    ```
+   1. Clear any old acceptance log file:
 
-    (i) See "Common Errors and What to Do About It" below.
+       ```
+       $ \rm acceptance.log
+       ```
 
-    (ii) You may find `--more-strict` helpful if your AM returns an empty RSpec
-     from !ListResources when a slice does not exist.
+   2. Run all of the tests:
 
-(5) Run "Credential Delegation" acceptance tests:
-{{{
-        $ am_api_accept_delegate.py -a am-undertest
-}}}
-(6) Run "Shutdown" acceptance tests.  Beware that this test likely requires an
-admin to recover from as it runs the AM API command "Shutdown" on a slice.
-{{{
-        $ am_api_accept_shutdown.py -a am-undertest
-}}}
-(7) Optional: Test the AM handles multiple calls reasonably (scaling):
-{{{
-        $ am_api_accept_scaling.py -a am-undertest
-}}}
+       ```
+       $ am_api_accept.py -a am-undertest
+       ```
 
-(8) Congratulations! You are done.
+       Optional: To run individual tests replace test_GetVersion with the name of
+       the appropriate test:
 
-== Variations ==
+       ```
+       $ am_api_accept.py -a am-undertest Test.test_GetVersion
+       ```
+
+       Optional: To run with AM API v3:
+
+       ```
+       $ am_api_accept.py -a am-undertest -V 3 --NoGetVersionCache
+       ```
+
+   3. Correct errors and run steps (4a and b) again, as needed.
+      1. See "Common Errors and What to Do About It" below.
+      2. You may find `--more-strict` helpful if your AM returns an empty RSpec
+         from ListResources when a slice does not exist.
+
+5. Run "Credential Delegation" acceptance tests:
+
+    ```
+    $ am_api_accept_delegate.py -a am-undertest
+    ```
+
+6. Run "Shutdown" acceptance tests.  Beware that this test likely requires an
+   admin to recover from as it runs the AM API command "Shutdown" on a slice.
+
+    ```
+    $ am_api_accept_shutdown.py -a am-undertest
+    ```
+
+7. Optional: Test the AM handles multiple calls reasonably (scaling):
+
+    ```
+    $ am_api_accept_scaling.py -a am-undertest
+    ```
+
+8. Congratulations! You are done.
+
+## Variations
 
  * To run the tests with AM API v1 plus Change Set A use `-V 1`.  To run
    with AM API v3 use `-V 3`.  But be sure to update the `am-undertest`
