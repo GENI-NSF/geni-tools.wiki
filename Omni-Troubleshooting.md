@@ -6,7 +6,7 @@ a question there if you don't find a solution to your problem.
 
 ## Q. How can I be notified of changes to Omni or other information of interest to Omni users?
 
-[https://groups.google.com/forum/#!forum/geni-users Subscribe] to geni-users@googlegroups.com.
+[Subscribe] to [the geni-users google group](https://groups.google.com/forum/#!forum/geni-users)
 
 ## Q. How can I contribute patches to the Omni code?
 There is a mailing list for Omni developers make sure you [http://lists.geni.net/mailman/listinfo/gcf-dev subscribe]
