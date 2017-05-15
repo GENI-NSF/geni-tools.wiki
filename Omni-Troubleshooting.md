@@ -37,7 +37,7 @@ This is a simple shell wrapper script to keep a user from having to continuously
 
 You will be asked for your password once, and any further matching prompts will be entered by the script for you.
 
-***epasswd.sh script to only enter your passphrase once***
+**epasswd.sh script to only enter your passphrase once**
 
 Save this as ```epasswd.sh```.
 
@@ -229,17 +229,17 @@ If you want to or are required to use AM API version 2, and cannot update to Omn
 
 Additionally:
 
-Starting with AM API version 2, Omni users must explicitly specify the version of RSpecs that they want to use with !ListResources. Omni v2 will default to GENI v3 RSpecs, but earlier versions do not provide a default. In AM API version 1, Aggregates had a a default RSpec format, but that is no longer true in AM API version 2. So you must use the ```-t``` option to specify an RSpec type and version # when using Omni v1.6.2 or earlier. For example: ```-t geni 3```.
+Starting with AM API version 2, Omni users must explicitly specify the version of RSpecs that they want to use with ListResources. Omni v2 will default to GENI v3 RSpecs, but earlier versions do not provide a default. In AM API version 1, Aggregates had a a default RSpec format, but that is no longer true in AM API version 2. So you must use the ```-t``` option to specify an RSpec type and version # when using Omni v1.6.2 or earlier. For example: ```-t geni 3```.
 
 For example:
 
-An AM API version 2 call to !ListResources using Omni v1.6.2 might look like:
+An AM API version 2 call to ListResources using Omni v1.6.2 might look like:
 
 ```
 python src/omni.py listresources --api-version 2 -t geni 3
 ```
 
-An AM API version 2 call to !CreateSliver might look like:
+An AM API version 2 call to CreateSliver might look like:
 
 ```
 python src/omni.py --api-version 2 -a http://www.planet-lab.org:12346 createsliver myslice myRequestRspec.xml
@@ -558,7 +558,7 @@ urn:urn:publicid:IDN+plc:bbn+user+niky_riga
 
 ## Q. I try to use my PL credentials but I get a "Fault 13" error
 
-When trying to use your !PlanetLab account and you get an error that is similar to this
+When trying to use your PlanetLab account and you get an error that is similar to this
 
 ```
 ERROR:omni.sfa:Call for List Aggregates at SFA registry
@@ -659,7 +659,7 @@ Usually the <ch_specific_string> is the CH's hostname without the dots, so for p
 this is :pgenigpolabbbncom
 Try to limit the length of your slice name and try again.    
 
-### Q. If your error includes " !AddPerson: Invalid argument"
+### Q. If your error includes " AddPerson: Invalid argument"
 
 If your error looks like that:
 
@@ -675,8 +675,10 @@ Then make sure that your username does not contain a capital letter. If it does 
 ## Q. I get a `ProtocolError` doing anything with FOAM? ##
 Try using an account with a different clearinghouse, e.g. the pgeni.gpolab.bbn.com authority. FOAM gives a `ProtocolError` if it does not trust your certificate.
 
-## Q. Using Expedient (the old !OpenFlow Aggregate Manager), I try to create a sliver and I get a Permission error.
+## Q. Using Expedient (the old OpenFlow Aggregate Manager), I try to create a sliver and I get a Permission error.
+
 If you are still using an Expedient aggregate (obsolete and replaced by FOAM), and you get an error that looks like this :
+
 ```
 ERROR:omni:FAILed to create sliver
 urn:publicid:IDN+pgeni.gpolab.bbn.com+slice+mzhang_pgof_gpo at
@@ -705,23 +707,27 @@ line 84, in must_have_permission\n    permittee,
 allow_redirect=allow_redirect)\n'>
 ```
 Then this means that there is already a project in the Aggregate Manager with the same name. In your rspec file there is a line that looks like :
+
 ```
 <project description="my-proj" name="my-proj-name"/>
 ```
- Change the value for "name" attribute of the above line in the rspec to something unique, and try again.
-Expedient !OpenFlow does not currently use the slice name for creating projects, but creates them based on the rspecs. If a project does not exist it will create one, and only the user that originally created the project can reuse it.
+Change the value for "name" attribute of the above line in the rspec to something unique, and try again.
 
-## Q. Using an Expedient aggregate, I try to create an !OpenFlow sliver, but the result does not contain the flowspace I requested.
-If you ran a createsliver command against an Expedient !OpenFlow AM (which is obsolete), and the command succeeds but the results is an empty rspec, that means that you are probably asking for resources that the AM does not know about. A potential problem when requesting
+Expedient OpenFlow does not currently use the slice name for creating projects, but creates them based on the rspecs. If a project does not exist it will create one, and only the user that originally created the project can reuse it.
+
+## Q. Using an Expedient aggregate, I try to create an OpenFlow sliver, but the result does not contain the flowspace I requested.
+
+If you ran a createsliver command against an Expedient OpenFlow AM (which is obsolete), and the command succeeds but the results is an empty rspec, that means that you are probably asking for resources that the AM does not know about. A potential problem when requesting
 flows on ports that a host is connected to, is that the interface on the host might be down and thus the AM does not know
 it exists. If that is not the problem, email the operator of the AM to help you resolve the problem.
 
 # Common issues with Omni and Orca (or ExoGENI)
 
-## Q. I tried to !ListResources on an Orca aggregate, but I get an "Incorrect padding" error.
+## Q. I tried to ListResources on an Orca aggregate, but I get an "Incorrect padding" error.
 
-If you try to do !ListResources using credentials issued by the GPO
+If you try to do ListResources using credentials issued by the GPO
 you may see the following error:
+
 ```
 $ ./src/omni.py -a https://geni.renci.org:11443/orca/xmlrpc listresources
 INFO:omni:Loading config file omni_config
@@ -745,7 +751,6 @@ Traceback (most recent call last):
     return binascii.a2b_base64(s)
 binascii.Error: Incorrect padding
 ```
-
 
 Alternatively if you use the `--no-compress` option, you may see:
 ```
