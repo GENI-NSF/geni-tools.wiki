@@ -16,10 +16,10 @@
     ```
 
 4. Run the following cases (or the equivalent therefore):
-  1. `api-test.py -f <pg-utah> -a <myplc aggregate url>`
-  1. `api-test.py -f <pg-utah> -a <PG aggregate url>`
-  1. `api-test.py -f <plc> -a <myplc aggregate url>`
-  1. `api-test.py -f <plc> -a <PG aggregate url>`
+   1. `api-test.py -f <pg-utah> -a <myplc aggregate url>`
+   1. `api-test.py -f <pg-utah> -a <PG aggregate url>`
+   1. `api-test.py -f <plc> -a <myplc aggregate url>`
+   1. `api-test.py -f <plc> -a <PG aggregate url>`
 5. Create a sliver using native RSpecs at some AM
 
 -----
@@ -213,39 +213,23 @@ Note we assume that "origin" points to Github: git@github.com:GENI-NSF/geni-tool
 
    * Post the edited `agg_nick_cache.base` to update the current release number (as `agg_nick_cache`, replacing the current file)
      * The file lives on the master branch on github
-   * Close the existing milestone and create a new one (do this on both Trac: http://trac.gpolab.bbn.com/gcf/admin/ticket/milestones and Github: https://github.com/GENI-NSF/geni-tools/milestones)
-   * Optional: Create a new [http://trac.gpolab.bbn.com/gcf/admin/ticket/versions version] with the appropriate release number for the last release (ie. "1.3", "1.3.2", etc.)
-   * Restart apache for trac:
-
-       ```
-       ssh trac.gpolab.bbn.com
-       sudo /usr/sbin/service apache2 restart
-       ```
-
-   * Update the [http://trac.gpolab.bbn.com/gcf/wiki/WikiStart gcf home page] :
-     *  the new release number and date
-     *  adjust the "browse source" link to the new tag (ie. "v1.3", "v1.3.2", etc.)
+   * Close the existing milestone and create a new one: https://github.com/GENI-NSF/geni-tools/milestones)
+   * Update the [wiki home page](https://github.com/GENI-NSF/geni-tools/wiki):
      * update the three links for downloading the release to the latest version
-   * Update gcfw:GettingGcf two links for downloading the release to the latest version
-   * Update gcfw:QuickStart:
+   * Update https://github.com/GENI-NSF/geni-tools/wiki/QuickStart:
      * one link (both the link and the label) for downloading the release to the latest version (including link label)
      * 3 sample text at top showing version#s
-   * Update the [http://trac.gpolab.bbn.com/gcf/wiki/ReleaseNotes release notes wiki page] based on the release notes found in the [http://trac.gpolab.bbn.com/gcf/browser/CHANGES gcf/CHANGES] file
    * If necessary, create a new page on how to update to this new version from previous versions
-   * gcfw:Omni page should be updated to make the prior release be in the Older versions section, and update the current version #, and update 1 download link
-   * gcfw:OmniOverview is the latest `README-Omni.txt`, but put in some wikifying please for readability.
-   * gcfw:Stitcher - README-stitching
-   * gcfw:GcfQuickStart includes `README-gcf.txt`
-   * gcfw:Windows for new version #s and download links
-   * gcfw:MacOS for new version #s and download links
+   * https://github.com/GENI-NSF/geni-tools/wiki/Omni page should be updated to make the prior release be in the Older versions section, and update the current version #, and update 1 download link
+   * https://github.com/GENI-NSF/geni-tools/wiki/Windows for new version #s and download links
+   * https://github.com/GENI-NSF/geni-tools/wiki/MacOS for new version #s and download links
    * As needed, update other pages off of Omni - including GENIExperimenter and its sub-pages.
    * Convention is that old pages are saved but renamed, and refer users at the top to the latest page. And new versions mention what version they are for
 
 6. Send email announcing the new release
-   * gcf-dev
-   * dev@geni
-   * experimenters@geni
-   * geni-users@googlegroups.com
+   * https://groups.google.com/forum/#!forum/geni-users
+   * https://groups.google.com/forum/#!forum/gcf-developers
+   * https://groups.google.com/forum/#!forum/geni-developers
 
 7. Do NOT close the ticket (the infra group will close it)
    * Luisa should have the ticket to verify wiki edits
