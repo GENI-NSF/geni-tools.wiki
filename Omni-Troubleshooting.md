@@ -214,7 +214,7 @@ However, when you get close to the expiration time you can renew your sliver.
 For **PlanetLab** AMs all slivers default to a maximum of **two weeks** expiration time. However in PlanetLab you can renew the
 expiration of your sliver immediately.
 
-The best way to figure out the exact expiration time of your sliver is to run sliverstatus and look for an 'XXX_expires' attribute in
+The best way to figure out the exact expiration time of your sliver is to run sliverstatus and look for an '\*\_expires' attribute in
 the response.
 
 ## Q. How do I use Omni with AM API version 2 aggregates?
@@ -307,7 +307,9 @@ This error (at PlanetLab or any aggregate) indicates that the aggregate is using
 
 A. Try the google group archives at https://groups.google.com/forum/#!forum/geni-users
 
-If you don't find your answer there please send an email to geni-users@googlegroups.com including the following information:
+If you don't find your answer there please post a question to
+[the geni-users google group](https://groups.google.com/forum/#!forum/geni-users)
+and include the following information:
 
 1. The exact command you are trying to run including any error messages.
 2. Output from rerunning the command with the "--debug" option turned on.
@@ -322,9 +324,10 @@ Check the port in the aggregate URL you are trying to connect to.
 
 Note that in Dec 2012, Emulab/ProtoGENI switched to using port 12369 instead of 443.
 
-Here are [https://groups.google.com/d/msg/protogeni-users/V3U0Irqhql8/n4HlCQIU2DwJ instructions] about the change.
+Here are [instructions](https://groups.google.com/d/msg/protogeni-users/V3U0Irqhql8/n4HlCQIU2DwJ) about the change.
 
 Here's an example of trying to run getversion against a wrong port (12368 not 12369)...
+
 ```
 $ src/omni.py -a https://www.emulab.net:12368/protogeni/xmlrpc/am/2.0 getversion
 INFO:omni:Loading config file /home/geniuser/.gcf/omni_config
@@ -334,8 +337,8 @@ ERROR:omni.protogeni:    ..... Run with --debug for more information
 WARNING:omni:Couldnt get api version supported from GetVersion: AM https://www.emulab.net:12368/protogeni/xmlrpc/am/2.0 failed getversion (empty): [Errno 110] Connection timed out
 ```
 
-
 ## Q. I try to login to my PG hosts and I am prompted for a password
+
 ProtoGENI uses ssh keys as an authentication mechanism. If you are prompted for
 a password that probably means that there is a problem with the ssh keys that
 are loaded to the hosts. The keys that are loaded in the hosts are specified in
@@ -343,45 +346,53 @@ your omni_config file. For each user that is specified in the omni_config file
 there is an attribute called `keys` that is a comma separated list of public keys.
 These are the keys that are loaded to the host and *not* the key that is specified
 in the different control framework sections.
+
 Make sure that :
-    * the path to the key you are using is correct in the omni_config file
-    * that you have specified the path to the public key and not to the private one of the pair.
-    * that you are using the private key to login (you might need to use the -i option in the ssh command)
+
+* the path to the key you are using is correct in the omni_config file
+* that you have specified the path to the public key and not to the private one of the pair.
+* that you are using the private key to login (you might need to use the -i option in the ssh command)
 
 ## Q. I can't login to my reserved PG hosts using the .pem file I downloaded from the web UI
+
 The .pem file that is downloaded from the Web UI, is your user's certificate that is used to
 authenticate you with the clearinghouse, this file should not be used to login to any of the
 nodes. For further instructions on how to upload ssh keys to your hosts read
-[wiki:OmniTroubleShoot#Q.ItrytologintomyPGhostsandIampromptedforapassword here]
+[here](#q-i-try-to-login-to-my-pg-hosts-and-i-am-prompted-for-a-password)
 
 ## Q. Reserving at a MyPLC gives an error: "can't compare offset-naive and offset-aware datetimes"?
 
 A. ProtoGENI slice credentials format times in a way that older SFA (pre- June 2011 / SFA 1.0-27) cannot handle. You have two options
- 1. Use a different slice authority, like PLC or pgeni.gpolab.bbn.com which may format dates differently.
- 2. Contact the admin of the MyPLC aggregate, and have them update their SFA code.
+
+1. Use a different slice authority, like PLC or pgeni.gpolab.bbn.com which may format dates differently.
+2. Contact the admin of the MyPLC aggregate, and have them update their SFA code.
 
 ## Q. Creating a slice in a PG clearinghouse I get "not valid slice name" error
+
 A. As of AM API v3, and earlier at ProtoGENI aggregates, slice names are restricted:
- 1. at most 19 characters
- 2. contain only the following characters: a-z,A-Z,0-9,-
- 3. A slice name can not start with '-'
 
-'''Note:''' The '_' character can not be used.
+1. at most 19 characters
+2. contain only the following characters: a-z,A-Z,0-9,-
+3. A slice name can not start with '-'
 
-For AM API v3 slice name restrictions, see: http://groups.geni.net/geni/wiki/GeniApiIdentifiers#Name
+**Note:** The '\_' character can not be used.
+
+For AM API v3 slice name restrictions, see: https://github.com/GENI-NSF/geni-docs/blob/master/GeniApiIdentifiers.adoc#name
 
 Omni v2.0+ will check these restrictions for you.
 
 ## Q. Reserving resources at a PG aggregate gives an error: "<slicename> is not a valid experiment ID"?
 
-A. ProtoGENI and AM API v3 have restrictions on what the slicename can be. Please look [wiki:OmniTroubleShoot#Q.CreatingasliceinaPGclearinghouseIgetnotvalidslicenameerror. here] for valid slice names in PG and AM API v3.
+A. ProtoGENI and AM API v3 have restrictions on what the slicename can be.
+Please look [here](#q-creating-a-slice-in-a-pg-clearinghouse-i-get-not-valid-slice-name-error) for valid slice names in PG and AM API v3.
 
 Omni v2.0+ will check these restrictions for you.
 
-= Common issues with Omni and Planetlab =
+# Common issues with Omni and Planetlab
+
 ## Q. I get errors using Planetlab recently (as of January 4 2012)?
 
-As of January 4, 2012 and SFA version 2.0-7, !PlanetLab aggregates (PLC, PLE, and others) support only GENI AM API version 2. AM API version 1 is no longer supported by those aggregates. Omni users attempting to reserve resources from PLC and PLE aggregates must use AM API version 2, as described [#Q.HowdoIuseOmniwithAMAPIversion2aggregates here].
+As of January 4, 2012 and SFA version 2.0-7, PlanetLab aggregates (PLC, PLE, and others) support only GENI AM API version 2. AM API version 1 is no longer supported by those aggregates. Omni users attempting to reserve resources from PLC and PLE aggregates must use AM API version 2, as described [here](#q-how-do-i-use-omni-with-am-api-version-2-aggregates).
 
 Note that MyPLC installations may not have updated, and so may still use AM API v1 only. This includes the mesoscale campuses in particular.
 
@@ -389,19 +400,20 @@ Note that MyPLC installations may not have updated, and so may still use AM API 
 
 A. Make sure you have used the right slice name. There are two common issues:
 
-  (1) The slices as listed on your account at [https://www.planet-lab.org/] are of the form '<site_name>_<slice_name>'.
+1. The slices as listed on your account at https://www.planet-lab.org/ are of the form '<site_name>\_<slice_name>'.
 
-When you specify the slice name in the omni client you should omit the '<site_name>_' part.
+   When you specify the slice name in the omni client you should omit the '<site_name>\_' part.
 
-For example a slice that is part of the 'bbn' site is listed on the Planetlab web UI as 'bbn_slicename', but when using the omni client the actual slice name is 'slicename'.
+   For example a slice that is part of the 'bbn' site is listed on the Planetlab web UI as 'bbn_slicename', but when using the omni client the actual slice name is 'slicename'.
 
-  (2) You specified the slicename of the form ```plc.<site_name>.<slice_name>``` (eg ```plc.bbn.sampleslice```).  Use only ```<slice_name>``` instead (eg. ```sampleslice```).
+2. You specified the slicename of the form ```plc.<site_name>.<slice_name>``` (eg ```plc.bbn.sampleslice```).  Use only ```<slice_name>``` instead (eg. ```sampleslice```).
 
 ## Q. I can't connect to PLC using a credential file that I've had for awhile.
 
 A.  Look up the filename you have listed for your planetlab cert.
 
 The cert is listed in your omni_config as follows:
+
 ```
 [plc]
 <snip>
@@ -429,27 +441,37 @@ If the X509v3 Subject Alternative Name does not contain the string "+user+" then
 
 If "Version" says 1 instead of 3, you need to download your cert from planetlab again.
 
- 1. Move your cert out of the way:
-```
-mv ~/.gcf/plc.bbn.sedwards.gid ~/.gcf/plc.bbn.sedwards.gid.old
-```
- 2. Set the value of "key" in your omni_config to point to the private key that corresponds to to the public key that you uploaded to your account on planetlab.org.
-```
-[plc]
-<snip>
-cert=~/.gcf/plc.bbn.sedwards.gid
-key = ~/.gcf/pl_id_rsa1
-```
- 3. Run:
-```
-omni.py -f plc getversion
-```
-   The "-f plc" is to make sure you are using the planetlab control framework.  Adjust appropriately to be consistent with the configuration in your omni_config.
- 4. When asked if you want to download your certificate, say "Y".
-If you get an error check [wiki:OmniTroubleShoot#Q.IhavemyPLCcredentialbutwhenItrytouseitIgetanerror here] and [wiki:OmniTroubleShoot#Q.WhenItrytodownloadmyPLCcredentialwiththeOmniclientIgetanerror here]
+1. Move your cert out of the way:
+
+    ```
+    mv ~/.gcf/plc.bbn.sedwards.gid ~/.gcf/plc.bbn.sedwards.gid.old
+    ```
+
+2. Set the value of "key" in your omni_config to point to the private key that corresponds to to the public key that you uploaded to your account on planetlab.org.
+
+    ```
+    [plc]
+    <snip>
+    cert=~/.gcf/plc.bbn.sedwards.gid
+    key = ~/.gcf/pl_id_rsa1
+    ```
+
+3. Run:
+
+    ```
+    omni.py -f plc getversion
+    ```
+
+    The "-f plc" is to make sure you are using the planetlab control framework.  Adjust appropriately to be consistent with the configuration in your omni_config.
+4. When asked if you want to download your certificate, say "Y".
+
+   If you get an error check [here](#q-i-have-my-plc-credential-but-when-i-try-to-use-it-i-get-an-ssl-error)
+   and [here](#q-when-i-try-to-download-my-plc-credential-with-the-omni-client-i-get-an-error)
 
 ## Q. I have my PLC credential, but when I try to use it, I get an SSL error
+
 A. You get an SSL error that looks like the following:
+
 ```
 SSLError: [Errno 1] _ssl.c:480: error:140943F2:SSL
 routines:SSL3_READ_BYTES:sslv3 alert unexpected message
@@ -457,50 +479,59 @@ routines:SSL3_READ_BYTES:sslv3 alert unexpected message
 
 This means one of two things:
 
-(a) the value of ```key``` in your ```omni_config``` isn't consistent with your PL User gid file.
+1. the value of ```key``` in your ```omni_config``` isn't consistent with your PL User gid file.
 
-You may find the steps 1-4 [wiki:OmniTroubleShoot#Q.WhenItrytodownloadmyPLCcredentialwiththeOmniclientIgetanerror here] helpful.
+   You may find the steps 1-4 [here](#q-i-have-my-plc-credential-but-when-i-try-to-use-it-i-get-an-ssl-error) helpful.
 
-(b) You've encountered a rare PL error.  Follow the steps [wiki:OmniTroubleShoot#Q.IcantconnecttoPLCusingacredentialfilethatIvehadforawhile. here] to see if the credential is for a slice instead of a user.
+2. You've encountered a rare PL error.  Follow the steps [here](#q-i-cant-connect-to-plc-using-a-credential-file-that-ive-had-for-awhile) to see if the credential is for a slice instead of a user.
 
 ## Q. When I try to download my PLC credential with the Omni client I get an error
 
-A. There are a couple of things that might be wrong :
-   * If you get an SSL error you might have '''mistyped your passphrase''', so try again. Example error messages you might see if you mistyped your passphrase include the following:
-```
-[Errno 336265225] _ssl.c:337: error:140B0009:SSL routines:SSL_CTX_use_PrivateKey_file:PEM lib
-```
-```
-OpenSSL.crypto.Error:
-[('digital envelope routines', 'EVP_DecryptFinal_ex', 'bad decrypt'), ('PEM routines', 'PEM_do_header', 'bad decrypt')]
-```
+A. There are a couple of things that might be wrong:
+
+* If you get an SSL error you might have **mistyped your passphrase**, so try again. Example error messages you might see if you mistyped your passphrase include the following:
+
+    ```
+    [Errno 336265225] _ssl.c:337: error:140B0009:SSL routines:SSL_CTX_use_PrivateKey_file:PEM lib
+    ```
+
+    ```
+    OpenSSL.crypto.Error:
+    [('digital envelope routines', 'EVP_DecryptFinal_ex', 'bad decrypt'), ('PEM routines', 'PEM_do_header', 'bad decrypt')]
+    ```
+
    If you want to remove the passphrase from your key, check [wiki:OmniTroubleShoot#Q.Iwanttoremovethepassphrasefrommyprivatekey here].
 
-   * If you are sure that you are typing the passphrase correctly, then you might be '''using the wrong key'''. If you have uploaded more than one public key to your account on planetlab.org, then your credential might have been created with any of those keys. This includes ANY key you EVER uploaded in planetlab, even  if you have later deleted them. Planetlab creates your credential file once and then stores it, so when you try to redownload it you HAVE to use the key with which the credential file was created. For EACH public key, which you have EVER uploaded to your account on planetlab.org do the following:
-    1. Set the value of "key" in your omni_config to point to the corresponding private key.
-```
-[plc]
-<snip>
-cert=~/.gcf/plc.bbn.sedwards.gid
-key = ~/.gcf/pl_id_rsa1
-```
-    2. Run:
-```
-omni.py -f plc getversion
-```
+* If you are sure that you are typing the passphrase correctly, then you might be **using the wrong key**. If you have uploaded more than one public key to your account on planetlab.org, then your credential might have been created with any of those keys. This includes ANY key you EVER uploaded in planetlab, even  if you have later deleted them. Planetlab creates your credential file once and then stores it, so when you try to redownload it you HAVE to use the key with which the credential file was created. For EACH public key, which you have EVER uploaded to your account on planetlab.org do the following:
+
+  1. Set the value of "key" in your omni_config to point to the corresponding private key.
+
+      ```
+      [plc]
+      <snip>
+      cert=~/.gcf/plc.bbn.sedwards.gid
+      key = ~/.gcf/pl_id_rsa1
+      ```
+  2. Run:
+
+      ```
+      omni.py -f plc getversion
+      ```
      The "-f plc" is to make sure you are using the planetlab control framework.  Adjust appropriately to be consistent with the configuration in your omni_config.
-    3. When asked if you want to download your certificate, say "Y".
-    4. If you get an error, repeat with the next private key.  Error will be similar to:
-```
-$ ./src/omni.py getversion
-   INFO:omni:Loading config file omni_config
-   INFO:omni:Using control framework plc
-   Your certificate file (/home/lnevers/.gcf/plc.bbn.sedwards.gid) was not found, would you like me to
-   download it for you to /home/lnevers/.gcf/plc.bbn.sedwards.gid? (Y/n)Y
-   Failed to download a user certificate from the PL registry: Using SFA Failed to get User credentials
-   from registry http://www.planet-lab.org:12345 cert file /home/lnevers/.gcf/plc.bbn.sedwards.gid,
-  user plc.bbn.sedwards: <Fault 102: ': GetSelfCredential: Connection Key GID mismatch: plc.bbn.sedwards'>
-```
+
+  3. When asked if you want to download your certificate, say "Y".
+  4. If you get an error, repeat with the next private key.  Error will be similar to:
+
+      ```
+      $ ./src/omni.py getversion
+         INFO:omni:Loading config file omni_config
+         INFO:omni:Using control framework plc
+         Your certificate file (/home/lnevers/.gcf/plc.bbn.sedwards.gid) was not found, would you like me to
+         download it for you to /home/lnevers/.gcf/plc.bbn.sedwards.gid? (Y/n)Y
+         Failed to download a user certificate from the PL registry: Using SFA Failed to get User credentials
+         from registry http://www.planet-lab.org:12345 cert file /home/lnevers/.gcf/plc.bbn.sedwards.gid,
+        user plc.bbn.sedwards: <Fault 102: ': GetSelfCredential: Connection Key GID mismatch: plc.bbn.sedwards'>
+      ```
 
 ## Q. I am trying to use the PL clearinghouse but i get a "<Fault 2>" error
 I am trying to use the account I have with PL but I get an error that looks like :
