@@ -9,3 +9,7 @@ See http://trac.gpolab.bbn.com/gcf/wiki/OmniTroubleShoot#Q.WhydoesOmnipromptform
 ## Q. I want to remove the passphrase from my private key/certificate
 
 See http://trac.gpolab.bbn.com/gcf/wiki/OmniTroubleShoot#Q.Iwanttoremovethepassphrasefrommyprivatekeycertificate
+
+## Q. How do I determine my username URN?
+
+See http://trac.gpolab.bbn.com/gcf/wiki/OmniTroubleShoot#Q.HowdoIdeterminemyusernameURN
