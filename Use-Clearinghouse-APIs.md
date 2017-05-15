@@ -1,6 +1,6 @@
 # How to Leverage the Clearinghouse in Omni
 
-<img src="http://trac.gpolab.bbn.com/gcf/raw-attachment/wiki/Graphics/4NotesIcon_512x512.png" width="50" height="50" alt="Note" align="left">
+<img src="images/4NotesIcon_512x512.png" width="50" height="50" alt="Note" align="left">
 This page covers features available starting in `omni 2.5`.
 
 To determine the version of an existing `omni` installation run:
@@ -27,11 +27,11 @@ information from the clearinghouse in a number of ways:
    * [`listslicemembers`](#listslicemembers) - list members of my slice (and the member's public keys)
    * [`addslicemember`](#addslicemember-with-and-without-role) - add member to my slice
    * When calling [`createsliver`](#createsliver-with-slice-members) at a compute aggregate, create accounts loaded with the public key(s) for users in ''one or both'' of the following sets:
-     - Members of the slice 
+     - Members of the slice
      - Users listed in your `omni_config`
    * [`removeslicemember`](#removeslicemember) - remove a member from my slice
 * Query and report reservations to the clearinghouse
-   * [`createsliver`/`deletesliver` / `renewsliver`](#createsliver--deletesliver--renewsliver) now report reservations and deletions to the clearinghouse 
+   * [`createsliver`/`deletesliver` / `renewsliver`](#createsliver--deletesliver--renewsliver) now report reservations and deletions to the clearinghouse
    * [`listslivers`](#listslivers) / [`--useSliceAggregates`](#--usesliceaggregates) - list/query aggregates and slivers known to contain resources in my slice (advisory information only - query the aggregates to know for sure)
    * [`--useSliceAggregates`](#--usesliceaggregates) allows users to not (or not only) specify aggregates using `-a` and instead query for aggregates known to have resources in this slice when using the following calls:
      - `listresources`
@@ -121,7 +121,7 @@ To find the list of public keys for the member specified by `username`, run:
 omni listkeys username
 ```
 
-Note that you must be in the same slice as the member identified by `username`. 
+Note that you must be in the same slice as the member identified by `username`.
 
 If you query for yourself, you will see also any private SSH keys you have registered at the GENI Clearinghouse.
 
