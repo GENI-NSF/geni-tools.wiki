@@ -1,209 +1,114 @@
-= Omni Scripting Example Using Both Omni and Custom Options =
+# Omni Scripting Example Using Both Omni and Custom Options
 
-Scripting was added to Omni in version1.3.  This script is an example of how to programmatically control Omni to do your own things. 
+Scripting was added to Omni in version 1.3.  This script is an example of how to programmatically control Omni to do your own things. 
 
 This example script creates a variation on the Omni command line tool.  This example shows how to inherit Omni options while also having options specific to this script.
 
-However, you could also create a script which generates more complex results by making multiple calls to Omni.  See OmniScriptingExpiration for an example.
+However, you could also create a script which generates more complex results by making multiple calls to Omni.  See [OmniScriptingExpiration](https://github.com/GENI-NSF/geni-tools/wiki/Omni-Scripting-Example-Showing-Expiration) for an example.
 
-== Complete Script ==
+## Complete Script
+
+The script can be found in the
+[examples directory](https://github.com/GENI-NSF/geni-tools/tree/master/examples)
+in the file
+[myscript.py](https://github.com/GENI-NSF/geni-tools/blob/master/examples/myscript.py).
 
 This script reads a supplied RSpec file, extracting the aggregate URL and slice name, if any, from a particular format XML comment at the top of the file. The comment is in the format that Omni adds when saving RSpecs. 
 
 This script has a command line option called '--myScriptPrivateOption' which prints a line of text.
 
-The code is [attachment:myscript.py attached].
+## Output of running commands
 
-{{{
+### `myscript.py --myScriptPrivateOption getversion`
 
-#!/usr/bin/env python
+Running with a script specific option.
 
-#----------------------------------------------------------------------
-# Copyright (c) 2012-2014 Raytheon BBN Technologies
-#
-# Permission is hereby granted, free of charge, to any person obtaining
-# a copy of this software and/or hardware specification (the "Work") to
-# deal in the Work without restriction, including without limitation the
-# rights to use, copy, modify, merge, publish, distribute, sublicense,
-# and/or sell copies of the Work, and to permit persons to whom the Work
-# is furnished to do so, subject to the following conditions:
-#
-# The above copyright notice and this permission notice shall be
-# included in all copies or substantial portions of the Work.
-#
-# THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
-# OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-# MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-# NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
-# HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-# WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-# OUT OF OR IN CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS
-# IN THE WORK.
-#----------------------------------------------------------------------
+```
+$ ./myscript.py --myScriptPrivateOption getversion
+Got myScriptOption
+Call Omni with args ['getversion']:
 
-import os
-import pprint
-import re
-import sys
+INFO:omni:Loading config file /home/myuser/.gcf/omni_config
+INFO:omni:Using control framework pgeni_gpo
+INFO:omni:AM URN: http://myplc.gpolab.bbn.com:12346 (url: http://myplc.gpolab.bbn.com:12346) has version:
+.....
 
-import gcf.oscript as omni
-from gcf.omnilib.util.omnierror import OmniError
-from gcf.omnilib.util.files import *
-  
+Got Result from Omni:
 
-################################################################################
-# Requires that you have omni installed or the path to gcf/src in your
-# PYTHONPATH.
-#
-# For example put the following in your bashrc:
-#     export PYTHONPATH=${PYTHONPATH}:path/to/gcf/src
-#
-################################################################################
+{
+  "http://myplc.gpolab.bbn.com:12346": {
+....
+}
 
-def main(argv=None):
-  ##############################################################################
-  # Get a parser from omni that understands omni options
-  ##############################################################################
-  parser = omni.getParser()
-  # update usage for help message
-  omni_usage = parser.get_usage()
-  parser.set_usage(omni_usage+"\nmyscript.py supports additional commands.\n\n\tCommands and their arguments are:\n\t\t\t[add stuff here]")
-
-  ##############################################################################
-  # Add additional optparse.OptionParser style options for your
-  # script as needed.
-  # Be sure not to re-use options already in use by omni for
-  # different meanings, otherwise you'll raise an OptionConflictError
-  ##############################################################################
-  parser.add_option("--myScriptPrivateOption",
-                    help="A non-omni option added by %s"%sys.argv[0],
-                    action="store_true", default=False)
-  # options is an optparse.Values object, and args is a list
-  options, args = omni.parse_args(sys.argv[1:], parser=parser)
-  if options.myScriptPrivateOption:
-    # do something special for your private script's options
-    print "Got myScriptOption"
+Got version for http://myplc.gpolab.bbn.com:12346
 
 
+There were 1 item(s) returned.
+```
 
-  ##############################################################################
-  # Try to read 2nd argument as an RSpec filename. Pull the AM URL and
-  # and maybe slice name from that file.
-  # Then construct omni args appropriately: command, slicename, action or rspecfile or datetime
-  ##############################################################################
-  omniargs = []
-  if args and len(args)>1:
-    sliceurn = None
-    # Try to read args[1] as an RSpec filename to read
-    rspecfile = args[1]
-    rspec = None
-    if rspecfile:
-      print "Looking for slice name and AM URL in RSpec file %s" % rspecfile
-      try:
-        rspec = readFile(rspecfile)
-      except:
-        print "Failed to read rspec from '%s'. Not an RSpec? Will try to get AM/slice from args." % rspecfile
+### `myscript.py createsliver [myOldManifestRSpec.xml]`
 
-    if rspec:
-    # Now parse the comments, whch look like this:
-#<!-- Resources at AM:
-#	URN: unspecified_AM_URN
-#	URL: https://localhost:8001
-# -->
-# Reserved resources for:\n\tSlice: %s
-# at AM:\n\tURN: %s\n\tURL: %s
+In this basic usage of the script, the user saved off the manifest RSpec from a previous run of the same slice. Using this script, the experimenter does not need to specify the aggregate or the slice - both are read from the RSpec file itself.
 
-      if not ("Resources at AM" in rspec or "Reserved resources for" in rspec):
-        sys.exit("Could not find slice name or AM URL in RSpec '%s'" % rspec)
-      amurn = None
-      amurl = None
-      # Pull out the AM URN and URL
-      match = re.search(r"at AM:\n\tURN: (\S+)\n\tURL: (\S+)\n", rspec)
-      if match:
-        amurn = match.group(1)
-        amurl = match.group(2)
-        print "  Found AM %s (%s)" % (amurn, amurl)
-        omniargs.append("-a")
-        omniargs.append(amurl)
+```
+$ python ./myscript.py createsliver ahtest-manifest-rspec-localhost-8001.xml 
+Looking for slice name and AM URL in RSpec file ahtest-manifest-rspec-localhost-8001.xml
+  Found AM unspecified_AM_URN (http://localhost:8001)
+  Found slice ahtest
+Call Omni with args ['-a', 'http://localhost:8001', 'createsliver', 'ahtest', 'ahtest-manifest-rspec-localhost-8001.xml']:
 
-      # Pull out the slice name or URN if any
-      if "Reserved resources for" in rspec:
-        match = re.search(r"Reserved resources for:\n\tSlice: (\S+)\n\t", rspec)
-        if match:
-          sliceurn = match.group(1)
-          print "  Found slice %s" % sliceurn
+INFO:omni:Loading config file ../my_oc
+INFO:omni:Using control framework my_gcf
+WARNING:omni:Slice urn:publicid:IDN+geni:gpo:gcf+slice+ahtest expires in <= 3 hours
+INFO:omni:Slice urn:publicid:IDN+geni:gpo:gcf+slice+ahtest expires on 2012-09-14 19:15:58 UTC
+INFO:omni:Creating sliver(s) from rspec file ahtest-manifest-rspec-localhost-8001.xml for slice urn:publicid:IDN+geni:gpo:gcf+slice+ahtest
+INFO:omni:Got return from CreateSliver for slice ahtest at http://localhost:8001:
+INFO:omni:<?xml version="1.0" ?>
+INFO:omni:  <!-- Reserved resources for:
+	Slice: ahtest
+	at AM:
+	URN: unspecified_AM_URN
+	URL: http://localhost:8001
+ -->
+INFO:omni:  <rspec type="manifest" xmlns="http://www.geni.net/resources/rspec/3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.geni.net/resources/rspec/3 http://www.geni.net/resources/rspec/3/manifest.xsd">  <node client_id="foo"/></rspec>
 
-    command = args[0]
-    rest = []
-    if len(args) > 2:
-      rest = args[2:]
+Got Result from Omni:
 
-    # If the command requires a slice and we didn't get a readable rspec from the rspecfile,
-    # Then treat that as the slice
-    if not sliceurn and rspecfile and not rspec:
-      sliceurn = rspecfile
-      rspecfile = None
+'<?xml version="1.0" encoding="UTF-8"?>\n<rspec xmlns="http://www.geni.net/resources/rspec/3"\n       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"\n       xsi:schemaLocation="http://www.geni.net/resources/rspec/3 http://www.geni.net/resources/rspec/3/manifest.xsd"\n       type="manifest"><node client_id="foo"/></rspec>'
+Got Reserved resources RSpec from localhost-8001
 
-    # construct the args in order
-    omniargs.append(command)
-    if sliceurn:
-      omniargs.append(sliceurn)
-    if rspecfile and command.lower() in ('createsliver', 'allocate'):
-      omniargs.append(rspecfile)
-    for arg in rest:
-      omniargs.append(arg)
-  elif len(args) == 1:
-    omniargs = args
-  else:
-    print "Got no command or rspecfile. Run '%s -h' for more information."%sys.argv[0]
-    return
+There were 1 item(s) returned.
+```
 
-  ##############################################################################
-  # And now call omni, and omni sees your parsed options and arguments
-  ##############################################################################
-  print "Call Omni with args %s:\n" % omniargs
-  try:
-    text, retItem = omni.call(omniargs, options)
-  except OmniError, oe:
-    sys.exit("\nOmni call failed: %s" % oe)
+### `myscript.py listmyslices [username]`
 
-  print "\nGot Result from Omni:\n"
+The script also takes any Omni command and does the default behavior.
 
-  # Process the dictionary returned in some way
-  if isinstance(retItem, dict):
-    import json
-    print json.dumps(retItem, ensure_ascii=True, indent=2)
-  else:
-    print pprint.pformat(retItem)
+```
+$ ./myscript.py listmyslices myuser
+INFO:omni:Loading config file /home/myuser/.gcf/omni_config
+INFO:omni:Using control framework pgeni_gpo
+INFO:omni:User 'myuser' has slice(s):
+        urn:publicid:IDN+pgeni.gpolab.bbn.com+slice+testfortupty
 
-  # Give the text back to the user
-  print text
+Got Result from Omni:
 
-  if type(retItem) == type({}):
-    numItems = len(retItem.keys())
-  elif type(retItem) == type([]):
-    numItems = len(retItem)
-  elif retItem is None:
-    numItems = 0
-  else:
-    numItems = 1
-  if numItems:
-    print "\nThere were %d item(s) returned." % numItems
+['urn:publicid:IDN+pgeni.gpolab.bbn.com+slice+testfortupty']
+Found 1 slice(s) for user 'myuser'.
 
-if __name__ == "__main__":
-  sys.exit(main())
-}}}
 
-== Output of running commands ==
+There were 1 items returned.
+```
 
-=== {{{myscript.py -h}}} ===
+### `myscript.py -h`
+
 Get usage.
 
 Notice the default Omni options and the custom one for this script.
 
 Notice the script specific "usage" message.
 
-{{{
+```
 $ ./myscript.py -h  
 Usage: 
 GENI Omni Command Line Aggregate Manager Tool Version 2.5
@@ -442,86 +347,4 @@ Options:
                         Default is 360 seconds.
     --noExtraCHCalls    Disable extra Clearinghouse calls like reporting
                         slivers. Default is False.
-}}}
-
-
-=== {{{myscript.py --myScriptPrivateOption getversion}}} ===
-
-Running with a script specific option.
-
-{{{
-$ ./myscript.py --myScriptPrivateOption getversion
-Got myScriptOption
-Call Omni with args ['getversion']:
-
-INFO:omni:Loading config file /home/myuser/.gcf/omni_config
-INFO:omni:Using control framework pgeni_gpo
-INFO:omni:AM URN: http://myplc.gpolab.bbn.com:12346 (url: http://myplc.gpolab.bbn.com:12346) has version:
-.....
-
-Got Result from Omni:
-
-{
-  "http://myplc.gpolab.bbn.com:12346": {
-....
-}
-
-Got version for http://myplc.gpolab.bbn.com:12346
-
-
-There were 1 item(s) returned.
-}}}
-
-=== {{{myscript.py createsliver [myOldManifestRSpec.xml]}}} ===
-
-In this basic usage of the script, the user saved off the manifest RSpec from a previous run of the same slice. Using this script, the experimenter does not need to specify the aggregate or the slice - both are read from the RSpec file itself.
-
-{{{
-$ python ./myscript.py createsliver ahtest-manifest-rspec-localhost-8001.xml 
-Looking for slice name and AM URL in RSpec file ahtest-manifest-rspec-localhost-8001.xml
-  Found AM unspecified_AM_URN (http://localhost:8001)
-  Found slice ahtest
-Call Omni with args ['-a', 'http://localhost:8001', 'createsliver', 'ahtest', 'ahtest-manifest-rspec-localhost-8001.xml']:
-
-INFO:omni:Loading config file ../my_oc
-INFO:omni:Using control framework my_gcf
-WARNING:omni:Slice urn:publicid:IDN+geni:gpo:gcf+slice+ahtest expires in <= 3 hours
-INFO:omni:Slice urn:publicid:IDN+geni:gpo:gcf+slice+ahtest expires on 2012-09-14 19:15:58 UTC
-INFO:omni:Creating sliver(s) from rspec file ahtest-manifest-rspec-localhost-8001.xml for slice urn:publicid:IDN+geni:gpo:gcf+slice+ahtest
-INFO:omni:Got return from CreateSliver for slice ahtest at http://localhost:8001:
-INFO:omni:<?xml version="1.0" ?>
-INFO:omni:  <!-- Reserved resources for:
-	Slice: ahtest
-	at AM:
-	URN: unspecified_AM_URN
-	URL: http://localhost:8001
- -->
-INFO:omni:  <rspec type="manifest" xmlns="http://www.geni.net/resources/rspec/3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.geni.net/resources/rspec/3 http://www.geni.net/resources/rspec/3/manifest.xsd">  <node client_id="foo"/></rspec>
-
-Got Result from Omni:
-
-'<?xml version="1.0" encoding="UTF-8"?>\n<rspec xmlns="http://www.geni.net/resources/rspec/3"\n       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"\n       xsi:schemaLocation="http://www.geni.net/resources/rspec/3 http://www.geni.net/resources/rspec/3/manifest.xsd"\n       type="manifest"><node client_id="foo"/></rspec>'
-Got Reserved resources RSpec from localhost-8001
-
-There were 1 item(s) returned.
-}}}
-
-=== {{{myscript.py listmyslices [username]}}} === 
-
-The script also takes any Omni command and does the default behavior.
-
-{{{
-$ ./myscript.py listmyslices myuser
-INFO:omni:Loading config file /home/myuser/.gcf/omni_config
-INFO:omni:Using control framework pgeni_gpo
-INFO:omni:User 'myuser' has slice(s):
-        urn:publicid:IDN+pgeni.gpolab.bbn.com+slice+testfortupty
-
-Got Result from Omni:
-
-['urn:publicid:IDN+pgeni.gpolab.bbn.com+slice+testfortupty']
-Found 1 slice(s) for user 'myuser'.
-
-
-There were 1 items returned.
-}}}
+```
