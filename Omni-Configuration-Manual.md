@@ -241,71 +241,82 @@ slicemgr=http://www.planet-lab.org:12347
 Depending on which CF you decided you want to use, there are a set of AMs that you can access and 
 get resources from using the GENI AM API. 
 Omni needs to know the URL of the AM that you would like to interact with. 
-Omni uses various methods to get the AM URL :
-   1. You can use the '''`-a`''' option of Omni to specify the URL of the AM you would like to interact with. For example if you would like to `listresources` at Utah's ProtoGENI AM you can do:
+Omni uses various methods to get the AM URL:
 
-```
-omni.py listresources -a https://www.emulab.net:12369/protogeni/xmlrpc/am
-```
+1. You can use the '''`-a`''' option of Omni to specify the URL of the AM you would like to
+   interact with. For example if you would like to `listresources` at Utah's ProtoGENI AM
+   you can do:
 
-       Although this is the most common way to specify AMs, it is hard to memorize all the URLs. For your convenience, you can specify [wiki:OmniConfigure/FileStructure#aggregate_nicknamessection nicknames] for the AMs in your `omni_config`. This is a snipet of a configuration file that contains a list of nicknames for the most commonly used AMs in GENI,  that you can simply add to the end of your configuration file. 
+       ```
+       omni.py listresources -a https://www.emulab.net:12369/protogeni/xmlrpc/am
+       ```
 
-```
-[aggregate_nicknames]
-#ProtoGENI AMs
-pg-gpo1=,https://pgeni.gpolab.bbn.com:12369/protogeni/xmlrpc/am
-pg-gpo=,https://pgeni.gpolab.bbn.com:12369/protogeni/xmlrpc/am/2.0
-pg-utah1=,https://www.emulab.net:12369/protogeni/xmlrpc/am
-pg-utah=,https://www.emulab.net:12369/protogeni/xmlrpc/am/2.0
-pg-ky1=,https://www.uky.emulab.net:12369/protogeni/xmlrpc/am
-pg-ky=,https://www.uky.emulab.net:12369/protogeni/xmlrpc/am/2.0
+   Although this is the most common way to specify AMs, it is hard to memorize all the URLs.
+   For your convenience, you can specify
+   [nicknames](https://github.com/GENI-NSF/geni-tools/wiki/Omni-Configuration-File-Structure#aggregate_nicknames-section)
+   for the AMs in your `omni_config`. This is a snippet of a
+   configuration file that contains a list of nicknames for the most commonly used AMs in
+   GENI,  that you can simply add to the end of your configuration file. 
 
-#Plublic PlanetLab AM
-plc=,https://www.planet-lab.org:12346
+       ```
+       [aggregate_nicknames]
+       #ProtoGENI AMs
+       pg-gpo1=,https://pgeni.gpolab.bbn.com:12369/protogeni/xmlrpc/am
+       pg-gpo=,https://pgeni.gpolab.bbn.com:12369/protogeni/xmlrpc/am/2.0
+       pg-utah1=,https://www.emulab.net:12369/protogeni/xmlrpc/am
+       pg-utah=,https://www.emulab.net:12369/protogeni/xmlrpc/am/2.0
+       pg-ky1=,https://www.uky.emulab.net:12369/protogeni/xmlrpc/am
+       pg-ky=,https://www.uky.emulab.net:12369/protogeni/xmlrpc/am/2.0
+       
+       #Plublic PlanetLab AM
+       plc=,https://www.planet-lab.org:12346
+       
+       # Private myplc installations
+       pl-gpo=,http://myplc.gpolab.bbn.com:12346/
+       pl-clemson=,http://myplc.clemson.edu:12346/
+       pl-stanford=,https://myplc.stanford.edu:12346/
+       pl-wisconsin=,https://wings-openflow-1.wail.wisc.edu:12346/
+       pl-washington=,https://of.cs.washington.edu:12346/
+       pl-rutgers=,https://plc.orbit-lab.org:12346/
+       pl-indiana=,https://myplc.grnoc.iu.edu:12346/
+       pl-gatech=,https://myplc.cip.gatech.edu:12346/
+       
+       # OpenFlow AMs
+       of-gpo=,https://foam.gpolab.bbn.com:3626/foam/gapi/1
+       of-stanford=,https://openflow4.stanford.edu:3626/foam/gapi/1
+       of-clemson=,https://foam.clemson.edu:3626/foam/gapi/1
+       of-wisconsin=,https://foam.wail.wisc.edu:3626/foam/gapi/1
+       of-rutgers=,https://nox.orbit-lab.org:3626/foam/gapi/1
+       of-indiana=,https://foam.noc.iu.edu:3626/foam/gapi/1
+       of-gatech=,https://foam.oflow.cip.gatech.edu:3626/foam/gapi/1
+       of-nlr=,https://foam.nlr.net:3626/foam/gapi/1
+       of-i2=,https://foam.net.internet2.edu:3626/foam/gapi/1
+       
+       #Exogeni AMs include OpenFlow ExoGENI AMs
+       eg-gpo=,https://bbn-hn.exogeni.net:11443/orca/xmlrpc
+       eg-renci=,https://rci-hn.exogeni.net:11443/orca/xmlrpc
+       eg-sm=,https://geni.renci.org:11443/orca/xmlrpc
+       eg-of-gpo=,https://bbn-hn.exogeni.net:3626/foam/gapi/1
+       eg-of-renci=,https://rci-hn.exogeni.net:3626/foam/gapi/1 
+       
+       #InstaGENI AMs, include OpenFlow InstaGENI AMs
+       ig-utah1=,http://utah.geniracks.net:12369/protogeni/xmlrpc/am
+       ig-utah=,http://utah.geniracks.net:12369/protogeni/xmlrpc/am/2.0
+       ig-of-utah=,https://foam.utah.geniracks.net:3626/foam/gapi/1
+       ```
 
-# Private myplc installations
-pl-gpo=,http://myplc.gpolab.bbn.com:12346/
-pl-clemson=,http://myplc.clemson.edu:12346/
-pl-stanford=,https://myplc.stanford.edu:12346/
-pl-wisconsin=,https://wings-openflow-1.wail.wisc.edu:12346/
-pl-washington=,https://of.cs.washington.edu:12346/
-pl-rutgers=,https://plc.orbit-lab.org:12346/
-pl-indiana=,https://myplc.grnoc.iu.edu:12346/
-pl-gatech=,https://myplc.cip.gatech.edu:12346/
+   If you are using the nicknames specified in this example then you can issue the above command as:
 
-# OpenFlow AMs
-of-gpo=,https://foam.gpolab.bbn.com:3626/foam/gapi/1
-of-stanford=,https://openflow4.stanford.edu:3626/foam/gapi/1
-of-clemson=,https://foam.clemson.edu:3626/foam/gapi/1
-of-wisconsin=,https://foam.wail.wisc.edu:3626/foam/gapi/1
-of-rutgers=,https://nox.orbit-lab.org:3626/foam/gapi/1
-of-indiana=,https://foam.noc.iu.edu:3626/foam/gapi/1
-of-gatech=,https://foam.oflow.cip.gatech.edu:3626/foam/gapi/1
-of-nlr=,https://foam.nlr.net:3626/foam/gapi/1
-of-i2=,https://foam.net.internet2.edu:3626/foam/gapi/1
+       ```
+       omni.py listresources -a pg-utah
+       ```
 
-#Exogeni AMs include OpenFlow ExoGENI AMs
-eg-gpo=,https://bbn-hn.exogeni.net:11443/orca/xmlrpc
-eg-renci=,https://rci-hn.exogeni.net:11443/orca/xmlrpc
-eg-sm=,https://geni.renci.org:11443/orca/xmlrpc
-eg-of-gpo=,https://bbn-hn.exogeni.net:3626/foam/gapi/1
-eg-of-renci=,https://rci-hn.exogeni.net:3626/foam/gapi/1 
-
-#InstaGENI AMs, include OpenFlow InstaGENI AMs
-ig-utah1=,http://utah.geniracks.net:12369/protogeni/xmlrpc/am
-ig-utah=,http://utah.geniracks.net:12369/protogeni/xmlrpc/am/2.0
-ig-of-utah=,https://foam.utah.geniracks.net:3626/foam/gapi/1
-```
-
-If you are using the nicknames specified in this example then you can issue the above command as:
-
-```
-omni.py listresources -a pg-utah
-```
-
-   2. If there is no `-a` command when Omni is invoked then Omni will try to get a list of AMs and will run the command in '''all''' of them. Omni looks for a list of AMs in the following places:
-       a. If an [wiki:OmniConfigure/FileStructure#omnisection aggregates attribute] is defined  in the `[omni]` section, Omni will use the list defined there.
-       b. Otherwise, Omni will contact the CF that the user is using and ask for a list of AMs.
+2. If there is no `-a` command when Omni is invoked then Omni will try to get a list of AMs
+   and will run the command in '''all''' of them. Omni looks for a list of AMs in the
+   following places:
+   1. If an [aggregates attribute](https://github.com/GENI-NSF/geni-tools/wiki/Omni-Configuration-File-Structure#omni-section)
+      is defined in the `[omni]` section, Omni will use the list defined there.
+   2. Otherwise, Omni will contact the CF that the user is using and ask for a list of AMs.
 
 Invoking an Omni command without specifying an AM url, can be useful if you want to perform a batch operation at many aggregates in the same slice (e.g. renewsliver, listresources). 
 However keep in mind that this will take some time since Omni needs to contact each AM individually. 
@@ -318,14 +329,125 @@ On the terminal window run:
 omni.py getversion -a pg-gpo
 ```
 
-Your output should look like similar to [attachment:getversion.out this]. 
+Your output should look like similar to this:
+
+```
+nriga@pella:~$ omni-configure.py
+{'framework': 'pg', 'configfile': '~/.gcf/omni_config', 'plkey':
+'~/.ssh/geni_pl_key', 'cert': '~/.ssl/geni_cert', 'verbose': False}
+INFO:omniconfig:Using configfile: /home/nriga/.gcf/omni_config
+INFO:omniconfig:Using certfile /home/nriga/.ssl/geni_cert.pem
+INFO:omniconfig:
+
+  CREATING SSH KEYPAIR
+INFO:omniconfig:Private key stored at: /home/nriga/.ssh/geni_key
+Enter passphrase: 
+INFO:omniconfig:Public key stored at: /home/nriga/.ssh/geni_key.pub
+INFO:omniconfig:Wrote omni configuration file at: /home/nriga/.gcf/omni_config
+nriga@pella:~$ omni.py getversion -a pg-gpo
+INFO:omni:Loading config file /home/nriga/.gcf/omni_config
+INFO:omni:Using control framework pg
+INFO:omni:Substituting AM nickname pg-gpo with URL
+https://pgeni.gpolab.bbn.com:12369/protogeni/xmlrpc/am, URN unspecified_AM_URN
+Enter PEM pass phrase:
+INFO:omni:AM URN: unspecified_AM_URN (url:
+https://pgeni.gpolab.bbn.com:12369/protogeni/xmlrpc/am) has version:
+INFO:omni:{   'ad_rspec_versions': [   {   'extensions': [],
+                                 'namespace':
+'http://www.protogeni.net/resources/rspec/0.1',
+                                 'schema':
+'http://www.protogeni.net/resources/rspec/0.1/ad.xsd',
+                                 'type': 'ProtoGENI',
+                                 'version': '0.1'},
+                             {   'extensions': [],
+                                 'namespace':
+'http://www.protogeni.net/resources/rspec/0.2',
+                                 'schema':
+'http://www.protogeni.net/resources/rspec/0.2/ad.xsd',
+                                 'type': 'ProtoGENI',
+                                 'version': '0.2'},
+                             {   'extensions': [
+'http://www.protogeni.net/resources/rspec/ext/emulab/1'],
+                                 'namespace':
+'http://www.protogeni.net/resources/rspec/2',
+                                 'schema':
+'http://www.protogeni.net/resources/rspec/2/ad.xsd',
+                                 'type': 'ProtoGENI',
+                                 'version': '2'},
+                             {   'extensions': [
+'http://www.protogeni.net/resources/rspec/ext/emulab/1'],
+                                 'namespace':
+'http://www.geni.net/resources/rspec/3',
+                                 'schema':
+'http://www.geni.net/resources/rspec/3/ad.xsd',
+                                 'type': 'GENI',
+                                 'version': '3'}],
+    'code_tag': '16c3451f2d049fa0f679f77d218f23e282d9026a',
+    'default_ad_rspec': {   'type': 'ProtoGENI', 'version': '2'},
+    'geni_api': 1,
+    'geni_api_versions': {   '1':
+'https://www.pgeni.gpolab.bbn.com:12369/protogeni/xmlrpc/am/1.0',
+                             '2':
+'https://www.pgeni.gpolab.bbn.com:12369/protogeni/xmlrpc/am/2.0'},
+    'hostname': 'pergamon.gpolab.bbn.com',
+    'hrn': 'bbn-pgeni.cm',
+    'interface': 'aggregate',
+    'request_rspec_versions': [   {   'extensions': [],
+                                      'namespace':
+'http://www.protogeni.net/resources/rspec/0.1',
+                                      'schema':
+'http://www.protogeni.net/resources/rspec/0.1/request.xsd',
+                                      'type': 'ProtoGENI',
+                                      'version': '0.1'},
+                                  {   'extensions': [],
+                                      'namespace':
+'http://www.protogeni.net/resources/rspec/0.2',
+                                      'schema':
+'http://www.protogeni.net/resources/rspec/0.2/request.xsd',
+                                      'type': 'ProtoGENI',
+                                      'version': '0.2'},
+                                  {   'extensions': [
+'http://www.protogeni.net/resources/rspec/ext/emulab/1'],
+                                      'namespace':
+'http://www.protogeni.net/resources/rspec/2',
+                                      'schema':
+'http://www.protogeni.net/resources/rspec/2/request.xsd',
+                                      'type': 'ProtoGENI',
+                                      'version': '2'},
+                                  {   'extensions': [
+'http://www.protogeni.net/resources/rspec/ext/emulab/1'],
+                                      'namespace':
+'http://www.geni.net/resources/rspec/3',
+                                      'schema':
+'http://www.geni.net/resources/rspec/3/request.xsd',
+                                      'type': 'GENI',
+                                      'version': '3'}],
+    'url': 'https://www.pgeni.gpolab.bbn.com:12369/protogeni/xmlrpc/am',
+    'urn': 'urn:publicid:IDN+pgeni.gpolab.bbn.com+authority+cm'}
+INFO:omni: ------------------------------------------------------------
+INFO:omni: Completed getversion:
+
+  Options as run:
+    aggregate: pg-gpo
+    framework: pg
+    native: True
+
+  Args: getversion
+
+  Result Summary: 
+Got version for 1 out of 1 aggregates
+ 
+INFO:omni: ============================================================
+nriga@pella:~$ 
+```
 
 # Appendix - Extra configurations
 
 ## A. Using multiple keys to access resources
 
-If you have multiple SSH keys that you would like to use to access your compute resources, you can do so by providing a comma-separated list of keys for the specific user. In the example below, 
-Alice wants two public SSH keys to be loaded on her compute resources:
+If you have multiple SSH keys that you would like to use to access your compute resources,
+you can do so by providing a comma-separated list of keys for the specific user. In the
+example below, Alice wants two public SSH keys to be loaded on her compute resources:
 
 ```
 [omni]
@@ -389,9 +511,10 @@ key = /home/alice/.ssl/pgeni/encrypted-cleartext.pem
 
 Currently PlanetLab AMs do not support access to the same slice for multiple accounts. 
 However multiple users can share the same account to access PlanetLab compute resources, 
-by [#A.Usingmultiplekeystoaccessresources installing multiple SSH keys] for the account. 
+by [installing multiple SSH keys](#a-using-multiple-keys-to-access-resources) for the account. 
 In the example below, Alice is reserving compute resources and 
-wants Bob to also have access to the reserved PlanetLab resources. Bob needs to send Alice a copy of his public SSH key, which Alice needs to save on the host where she invokes Omni from. 
+wants Bob to also have access to the reserved PlanetLab resources. Bob needs to send Alice
+a copy of his public SSH key, which Alice needs to save on the host where she invokes Omni from. 
 It does not matter which CF Alice uses to get ProtoGENI resources, she can use a ProtoGENI or a
 PlanetLab authority. 
 
