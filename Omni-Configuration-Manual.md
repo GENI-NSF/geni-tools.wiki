@@ -112,58 +112,71 @@ After modifying your `omni_config` file, continue with the
 ### 2b. Omni Configuration for PlanetLab CF
 
 If you have an account with the PlanetLab CF, then you need to modify your Omni configuration file to be able to get your PlanetLab certificate. You also need to  decide which public SSH key you want to use for accessing the resources. In the following example user `alice` has an account at www.planet-lab.org. 
-   1. '''Gather Information about your !PlanetLab account'''
-      a. Figure out the authority that issued your credential. You can ask for this information from the administrator that created your account. !PlanetLab calls this a 'site', and it may correspond to your home university.
-      b. Have a copy of the private SSH key that corresponds to the public SSH key that you provided when creating your !PlanetLab account on the same host where you have installed Omni. 
-   2.  '''Configure SSH Access to Compute Resources'''. In order to login to compute resources that you allocate you will need a pair of SSH keys. 
-      * If you already have a key pair that you want to use, make sure you have a copy of the public key on the host where you installed Omni.
-      * If you want to use a new SSH key pair, run this command on the host where you installed Omni:
 
-```
-ssh-keygen -f <LOCATION TO SAVE THE PAIR>
-```
+1. **Gather Information about your PlanetLab account**
+   1. Figure out the authority that issued your credential. You can ask for this information
+      from the administrator that created your account. PlanetLab calls this a 'site', and
+      it may correspond to your home university.
+   2. Have a copy of the private SSH key that corresponds to the public SSH key that you provided
+      when creating your PlanetLab account on the same host where you have installed Omni. 
+2. **Configure SSH Access to Compute Resources**. In order to login to compute resources that
+   you allocate you will need a pair of SSH keys. 
+   * If you already have a key pair that you want to use, make sure you have a copy of the public
+     key on the host where you installed Omni.
+   * If you want to use a new SSH key pair, run this command on the host where you installed Omni:
 
-   3. '''Write your Omni Config file'''. After you gather the above information you are ready to write your `omni_config` file. In the following example user `alice`:
-     * Got her account from an administrator at bbn and thus the authority she should use is `plc.bbn`;
-     * Has saved a copy of her private SSH key that corresponds to the public SSH key that she provided when creating her !PlanetLab account at `/home/alice/.ssh/alice_id_rsa`;
-     * Created a new pair of SSH keys for using to login to compute hosts that are saved in `/home/alice/.ssh/`;
-     * Decided to save her !PlanetLab certificate at `/home/alice/.ssl/plc.bbn.alice.gid`.
+       ```
+       ssh-keygen -f <LOCATION TO SAVE THE PAIR>
+       ```
 
-   Alice's `omni_config` file looks like:
+3. **Write your Omni Config file**. After you gather the above information you are ready
+   to write your `omni_config` file. In the following example user `alice`:
+   * Got her account from an administrator at bbn and thus the authority she should use is `plc.bbn`;
+   * Has saved a copy of her private SSH key that corresponds to the public SSH key that she
+     provided when creating her PlanetLab account at `/home/alice/.ssh/alice_id_rsa`;
+   * Created a new pair of SSH keys for using to login to compute hosts that are saved in `/home/alice/.ssh/`;
+   * Decided to save her PlanetLab certificate at `/home/alice/.ssl/plc.bbn.alice.gid`.
 
-   ```
-[omni]
-default_cf = plc
-users = alice
+       Alice's `omni_config` file looks like:
 
-# PlanetLab Framework
-[plc]
-type=sfa
-authority=plc.bbn
-user=plc.bbn.alice
-cert=/home/alice/.ssl/plc.bbn.alice.gid
-key=/home/alice/.ssh/alice_id_rsa
-registry=http://www.planet-lab.org:12345
-slicemgr=http://www.planet-lab.org:12347
+       ```
+       [omni]
+       default_cf = plc
+       users = alice
+       
+       # PlanetLab Framework
+       [plc]
+       type=sfa
+       authority=plc.bbn
+       user=plc.bbn.alice
+       cert=/home/alice/.ssl/plc.bbn.alice.gid
+       key=/home/alice/.ssh/alice_id_rsa
+       registry=http://www.planet-lab.org:12345
+       slicemgr=http://www.planet-lab.org:12347
 
-[alice]
-urn = urn:publicid:IDN+plc:bbn+user+alice
-keys = /home/alice/.ssh/id_rsa.pub 
-```
+       [alice]
+       urn = urn:publicid:IDN+plc:bbn+user+alice
+       keys = /home/alice/.ssh/id_rsa.pub 
+       ```
 
-   4. '''Run `getversion`'''. The first time you invoke Omni, it will download your user certificate from !PlanetLab and save it at the location that you specified in your configuration file in the attribute `cert`.
+4. **Run `getversion`**. The first time you invoke Omni, it will download your user certificate
+   from PlanetLab and save it at the location that you specified in your configuration file in
+   the attribute `cert`.
 
    Using the above configuration file under `/home/alice/.gcf/`, Alice ran:
 
-   ```
-omni.py  getversion
-```
+       ```
+       omni.py  getversion
+       ```
 
-After modifying your `omni_config` file per these instructions, continue with the [#a3.SpecifytheAggregateManagersyouwanttouse how to specify which AMs I want resources with] section. 
+After modifying your `omni_config` file per these instructions, continue with the
+[how to specify which AMs I want resources with](#3-specify-the-aggregate-managers-you-want-to-use) section. 
 
 ### 2c. Multi-CF Example Omni Config
 
-If you have accounts with different CFs, then you could specify all of them in the same configuration file and use the `-f` option to switch between your accounts. Look at the above sections about how to construct the ProtoGENI, or the !PlanetLab specific CF section. 
+If you have accounts with different CFs, then you could specify all of them in the same
+configuration file and use the `-f` option to switch between your accounts. Look at the
+above sections about how to construct the ProtoGENI, or the PlanetLab specific CF section. 
 
 In the example below, Alice decided to use `pg-gpo` as her default CF. 
 In order to use Utah's ProtoGENI CF, she has to invoke Omni as: 
@@ -372,13 +385,13 @@ cert = /home/alice/.ssl/pgeni/encrypted-cleartext.pem
 key = /home/alice/.ssl/pgeni/encrypted-cleartext.pem
 ```
 
-### B2. Multiple users in !PlanetLab AMs
+### B2. Multiple users in PlanetLab AMs
 
 Currently PlanetLab AMs do not support access to the same slice for multiple accounts. 
-However multiple users can share the same account to access !PlanetLab compute resources, 
+However multiple users can share the same account to access PlanetLab compute resources, 
 by [#A.Usingmultiplekeystoaccessresources installing multiple SSH keys] for the account. 
 In the example below, Alice is reserving compute resources and 
-wants Bob to also have access to the reserved !PlanetLab resources. Bob needs to send Alice a copy of his public SSH key, which Alice needs to save on the host where she invokes Omni from. 
+wants Bob to also have access to the reserved PlanetLab resources. Bob needs to send Alice a copy of his public SSH key, which Alice needs to save on the host where she invokes Omni from. 
 It does not matter which CF Alice uses to get ProtoGENI resources, she can use a ProtoGENI or a
 PlanetLab authority. 
 
