@@ -6,11 +6,12 @@ a question there if you don't find a solution to your problem.
 
 ## Q. How can I be notified of changes to Omni or other information of interest to Omni users?
 
-[Subscribe] to [the geni-users google group](https://groups.google.com/forum/#!forum/geni-users)
+Subscribe to [the geni-users google group](https://groups.google.com/forum/#!forum/geni-users)
 
 ## Q. How can I contribute patches to the Omni code?
-There is a mailing list for Omni developers make sure you [http://lists.geni.net/mailman/listinfo/gcf-dev subscribe]
-and [mailto:gcf-dev@geni.net email] your patch to the list.
+
+Information is available in the
+[guide to contributing to geni-tools](https://github.com/GENI-NSF/geni-tools/blob/master/CONTRIBUTING.md).
 
 ## Q. Why does Omni prompt for my PEM passphrase so many times? Can't Omni prompt only once?
 
@@ -20,13 +21,15 @@ Some users may find the following script helpful, thanks to Chris Benninger.
 
 This is a simple shell wrapper script to keep a user from having to continuously enter their Passkey when using Omni. Just pass in the omni command you want to run in quotes as a parameter to the script. Note: The expect command used within the script does not have a large enough buffer to handle all the output to stdout, so if you don't want the output truncated use the -o flag and write out to file.
 
-'''Dependency'''
- * Expect - The scripts requires the expect commandline utility. On Ubuntu and Debian the package is simply named 'expect'. To install, type:
-```
-sudo apt-get install expect
-```
+**Dependency**
 
-'''Usage'''
+* Expect - The scripts requires the expect commandline utility. On Ubuntu and Debian the package is simply named 'expect'. To install, type:
+
+    ```
+    sudo apt-get install expect
+    ```
+
+**Usage**
 
 ```
 ./epasswd.sh "python omni.py -t geni 3 listresources -c ~/.gcf/omni_config -o"
@@ -34,10 +37,11 @@ sudo apt-get install expect
 
 You will be asked for your password once, and any further matching prompts will be entered by the script for you.
 
-''' epasswd.sh script to only enter your passphrase once '''
+***epasswd.sh script to only enter your passphrase once***
 
 Save this as ```epasswd.sh```.
-```
+
+```shell
 #!/bin/sh
 
 exists()
@@ -81,17 +85,19 @@ expect -c "
 ## Q. How do I determine my username URN?
 
 Your username URN is needed for omni configuration to define the credentials to be used with the clearinghouse.  The URN can be found with the following command:
-```
-     $ openssl x509 -noout -text -in ~/.ssl/encrypted.pem | grep 'urn:publicid'
-       URI:urn:publicid:IDN+pgeni.gpolab.bbn.com+user+lnevers, email:lnevers@pgeni.gpolab.bbn.com
 
+```
+$ openssl x509 -noout -text -in ~/.ssl/encrypted.pem | grep 'urn:publicid'
+ URI:urn:publicid:IDN+pgeni.gpolab.bbn.com+user+lnevers, email:lnevers@pgeni.gpolab.bbn.com
 ```
 
 Make sure to remove the leading "URI:", with the above example, the urn is ''urn:publicid:IDN+emulab.net+user+lnevers''.
 
 ## Q. I want to remove the passphrase from my private key/certificate
 
-Keep a passphrase on your certificate for security best practices. If you just want a way to type your passphrase only once per session look [wiki:OmniTroubleShoot#Q.WhydoesOmnipromptformyPEMpassphrasesomanytimesCantOmnipromptonlyonce here].
+Keep a passphrase on your certificate for security best practices. If you just
+want a way to type your passphrase only once per session look
+[here](#q-why-does-omni-prompt-for-my-pem-passphrase-so-many-times-cant-omni-prompt-only-once).
 
 If you are using ProtoGENI as your clearinghouse, then you you have probably downloaded a pem file which contains both your certificate and your private key. The encrypted certificate must be passphrase protected and should be downloaded into the ''~/.ssl '' directory.
 
@@ -101,12 +107,14 @@ Omni comes with a script `clear-passphrases.py` that you can use to remove the p
 
 ## Q. How do I ensure my request RSpec is valid?
 
-You can validate both your RSpec against the base schema and the extensions, using ```rspeclint``` (which is part of the GENI RSpec repository, posted [http://www.protogeni.net/resources/rspeclint here], with a copy attached [attachment:rspeclint here]). ```rspeclint``` relies on the LibXML Perl module from CPAN. On Ubuntu Linux this is the ```libxml-libxml-perl``` package ("apt-get install libxml-libxml-perl").
+You can validate both your RSpec against the base schema and the extensions, using ```rspeclint``` (which is part of the GENI RSpec repository, posted [here](http://www.protogeni.net/resources/rspeclint). ```rspeclint``` relies on the LibXML Perl module from CPAN. On Ubuntu Linux this is the ```libxml-libxml-perl``` package ("apt-get install libxml-libxml-perl").
 
-For instructions on using ```rspeclint``` and other RSpec debugging tips, see [http://www.protogeni.net/trac/protogeni/wiki/RSpecDebugging this ProtoGENI wiki page].
+For instructions on using ```rspeclint``` and other RSpec debugging tips, see
+[this ProtoGENI wiki page](http://www.protogeni.net/trac/protogeni/wiki/RSpecDebugging).
 
 Alternatively, try running ```xmllint``` (which is part of ```libxml2```).
 EG:
+
 ```
 xmllint --noout myRequestRSpec.xml
 ```
@@ -124,6 +132,7 @@ If your RSpec uses an extension, use `rspeclint` to validate against both the ba
 Currently only one user can have access to the resources, but you can give access to multiple users, by adding their public keys, to the keys that are installed in the compute resources when the slivers are created. In this way all the users can have access to the resources sharing the same account, but still use different keys.
 You will need to modify the omni_config file. Basically the only change that is needed is in the Users section,
 change the keys entry to be a comma separated list of all the public keys that need to be installed.
+
 ```
 [omni]
 default_cf = pgeni
@@ -139,9 +148,11 @@ If you have already created a sliver, you would need to delete the sliver and re
 take effect.
 
 ## Q. My reservation is successful, but I can not login to the nodes
+
 First, make sure you have users listed under ```users``` in your ```omni_config``` (see example below).
 
-Second, make sure that you are using the correct private key. The private key used should be the one that corresponds to the public key that you specify in your omni config file. For example if you have a user <geniuser> in your omni config like this:
+Second, make sure that you are using the correct private key. The private key used should be the one that corresponds to the public key that you specify in your omni config file. For example if you have a user \<geniuser\> in your omni config like this:
+
 ```
 [omni]
 <snip>
@@ -155,6 +166,7 @@ keys = ~/.ssh/gcf_id_rsa.pub
 Then the private key to use when trying to login to your nodes would be the key that corresponds to gcf_id_rsa.pub key (eg ~/.ssh/gcf_id_rsa).
 
 If you are sure that the key used is the correct one, check your user urn. In your omni_config file you can find the urn at:
+
 ```
 [omni]
 <snip>
@@ -164,13 +176,15 @@ users = geniuser
 <snip>
 urn = urn:publicid:IDN+pgeni.gpolab.bbn.com+user+geniuser
 ```
-In ProtoGENI, the urn used when creating your slice, should match exactly the urn on your credential. To figure out what is the urn in your credential file check [wiki:OmniTroubleShoot#Q.HowdoIdeterminemyusernameURN here].
+
+In ProtoGENI, the urn used when creating your slice, should match exactly the urn on your credential. To figure out what is the urn in your credential file check [here](#q-how-do-i-determine-my-username-urn).
 
 ## Q. I can't do anything - I get an SSL error?
 
 A. If you've had your account for a while, your user certificate may have expired.
 
 Do you get an error like this?
+
 ```
 [Errno 1] _ssl.c:480: error:14094415:SSL routines:SSL3_READ_BYTES:sslv3 alert certificate expired
 ```
@@ -182,44 +196,51 @@ openssl x509 -in ~/.gcf/my-user-cert.pem  -dates -noout
 
 ProtoGENI users should log in to their account at the ProtoGENI website and create and download a new certificate.
 
-!PlanetLab users should email !PlanetLab support (support@planet-lab.org) to get a new user certificate.
+PlanetLab users should email PlanetLab support (support@planet-lab.org) to get a new user certificate.
 
 ## Q. My sliver expired before my slice.
 
-First of all keep in mind that renewing you slice will '''not''' automatically renew your existing slivers,  
+First of all keep in mind that renewing you slice will **not** automatically renew your existing slivers,  
 but you will have to manually renew them.
 
-Also, when you create a sliver with an AM, in most cases the expiration of your sliver will not exceed the expiration of your slice
-, but it might be '''shorter'''.
+Also, when you create a sliver with an AM, in most cases the expiration of your
+sliver will not exceed the expiration of your slice, but it might be **shorter**.
 
-For '''ProtoGENI''' AMs the expiration time of the sliver is the same as the once of the slice as long as it is not exceeding a '''maximum sliver lifetime policy''' of the AM. In this case, immediately renewing your sliver won't have any effect. However, when you get close to the expiration time you can renew your sliver.
+For **ProtoGENI** AMs the expiration time of the sliver is the same as the
+once of the slice as long as it is not exceeding a **maximum sliver lifetime policy**
+of the AM. In this case, immediately renewing your sliver won't have any effect.
+However, when you get close to the expiration time you can renew your sliver.
 
-For '''!PlanetLab''' AMs all slivers default to a maximum of '''two weeks''' expiration time. However in !PlanetLab you can renew the
+For **PlanetLab** AMs all slivers default to a maximum of **two weeks** expiration time. However in PlanetLab you can renew the
 expiration of your sliver immediately.
 
-The best way to figure out the exact expiration time of your sliver is to run sliverstatus and look for the '*_expires' attribute in
+The best way to figure out the exact expiration time of your sliver is to run sliverstatus and look for an 'XXX_expires' attribute in
 the response.
 
 ## Q. How do I use Omni with AM API version 2 aggregates?
 
-Omni 2.0+ uses [http://groups.geni.net/geni/wiki/GAPI_AM_API_V2 AM API v2] by default. Omni2 will also default to using GENI v3 format RSpecs. As a result, no special action is required to use Omni v2 with AM API v2 aggregates. However, for AM API v1 aggregates (like FOAM), see [#Q.IgetaProtocolErrordoinganythingwithFOAM below].
+Omni 2.0+ uses [AM API v2](http://groups.geni.net/geni/wiki/GAPI_AM_API_V2) by default. Omni2 will also default to using GENI v3 format RSpecs. As a result, no special action is required to use Omni v2 with AM API v2 aggregates. However, for AM API v1 aggregates (like FOAM), see [below](#q-i-get-a-protocolerror-doing-anything-with-foam).
 
-In earlier versions of Omni, Omni defaults to [http://groups.geni.net/geni/wiki/GAPI_AM_API_V1 AM API version 1].
+In earlier versions of Omni, Omni defaults to [AM API version 1](http://groups.geni.net/geni/wiki/GAPI_AM_API_V1).
 
-Most aggregates now use [http://groups.geni.net/geni/wiki/GAPI_AM_API_V2 GENI AM API version 2]. AM API versions 1 and 2 are not compatible.
+Most aggregates now use [GENI AM API version 2](http://groups.geni.net/geni/wiki/GAPI_AM_API_V2). AM API versions 1 and 2 are not compatible.
 
-If you want to or are required to use AM API version 2, and cannot update to Omni v2, then you must supply the optional argument ```--api-version 2```. For example, !PlanetLab now requires AM API version 2.
+If you want to or are required to use AM API version 2, and cannot update to Omni v2, then you must supply the optional argument ```--api-version 2```. For example, PlanetLab now requires AM API version 2.
 
 Additionally:
+
 Starting with AM API version 2, Omni users must explicitly specify the version of RSpecs that they want to use with !ListResources. Omni v2 will default to GENI v3 RSpecs, but earlier versions do not provide a default. In AM API version 1, Aggregates had a a default RSpec format, but that is no longer true in AM API version 2. So you must use the ```-t``` option to specify an RSpec type and version # when using Omni v1.6.2 or earlier. For example: ```-t geni 3```.
 
 For example:
+
 An AM API version 2 call to !ListResources using Omni v1.6.2 might look like:
+
 ```
 python src/omni.py listresources --api-version 2 -t geni 3
 ```
 
 An AM API version 2 call to !CreateSliver might look like:
+
 ```
 python src/omni.py --api-version 2 -a http://www.planet-lab.org:12346 createsliver myslice myRequestRspec.xml
 ```
@@ -227,6 +248,7 @@ python src/omni.py --api-version 2 -a http://www.planet-lab.org:12346 createsliv
 ## Q. I get errors listing resources that say 'geni_rspec_version cannot be null'?
 
 This answer applies if you are using Omni v1.6.2 or earlier, and get an error like this:
+
 ```
 $ python src/omni.py -a http://www.planet-lab.org:12346 listresources
 ....
@@ -234,9 +256,9 @@ $ python src/omni.py -a http://www.planet-lab.org:12346 listresources
   Invalid argument: Must specify an rspec version option. geni_rspec_version cannot be null
 ```
 
-This error doing !ListResources (at !PlanetLab or any aggregate) indicates that the aggregate requires the named option, and you did not supply it. To supply this option, use the ```-t``` argument to specify an RSpec type and version.
+This error doing ListResources (at PlanetLab or any aggregate) indicates that the aggregate requires the named option, and you did not supply it. To supply this option, use the ```-t``` argument to specify an RSpec type and version.
 
-This option is required in [http://groups.geni.net/geni/wiki/GAPI_AM_API_V2 GENI AM API version 2], so this aggregate is likely talking AM API version 2. Be sure to [#Q.HowdoIuseOmniwithAMAPIversion2aggregates follow the instructions on using AM API v2 with Omni].
+This option is required in [GENI AM API version 2](http://groups.geni.net/geni/wiki/GAPI_AM_API_V2), so this aggregate is likely talking AM API version 2. Be sure to [follow the instructions on using AM API v2 with Omni](#q-how-do-i-use-omni-with-am-api-version-2-aggregates).
 
 ## Q. I get errors listing resources that say 'did not advertise RSpec versions'?
 
@@ -250,11 +272,12 @@ WARNING:omni:AM GetVersion has no ad_rspec_versions key for AM unspecified_AM_UR
   Result Summary: Got no resources. AM http://www.planet-lab.org:12346 did not advertise RSpec versions
 ```
 
-This error doing !ListResources (at !PlanetLab or any aggregate) indicates that the aggregate is using [http://groups.geni.net/geni/wiki/GAPI_AM_API_V2 GENI AM API version 2], and Omni was using AM API version 1. You should update to Omni v2, or supply the option ```--api-version 2``` to all Omni calls with this aggregate, to use GENI AM API version 2. Follow the [#Q.HowdoIuseOmniwithAMAPIversion2aggregates instructions on using Omni with AM API v2 aggregates].
+This error doing ListResources (at PlanetLab or any aggregate) indicates that the aggregate is using [GENI AM API version 2](http://groups.geni.net/geni/wiki/GAPI_AM_API_V2), and Omni was using AM API version 1. You should update to Omni v2, or supply the option ```--api-version 2``` to all Omni calls with this aggregate, to use GENI AM API version 2. Follow the [instructions on using Omni with AM API v2 aggregates](#q-how-do-i-use-omni-with-am-api-version-2-aggregates).
 
 ## Q. I get errors doing createsliver or other AM API calls that talk about expected # arguments?
 
 If you are using Omni v1.6.2 or earlier and get errors that look like this, then this answer applies:
+
 ```
 $ python src/omni.py -a http://www.planet-lab.org:12346 createsliver ahtest ./req.xml
 ....
@@ -262,6 +285,7 @@ Asked http://www.planet-lab.org:12346 to reserve resources. No manifest Rspec re
 ```
 
 or
+
 ```
 Failed to get SliverStatus on ahtest at AM http://www.planet-lab.org:12346: : SliverStatus: Expected 3 arguments, got 2
 ```
@@ -272,23 +296,25 @@ Failed to renew sliver urn:publicid:IDN+plc:bbn+slice+ahtest on unspecified_AM_U
 ```
 
 or
+
 ```
   Result Summary: Failed to delete sliver urn:publicid:IDN+plc:bbn+slice+ahtest on unspecified_AM_URN at http://www.planet-lab.org:12346 : DeleteSliver: Expected 3 arguments, got 2
 ```
 
-This error (at !PlanetLab or any aggregate) indicates that the aggregate is using [http://groups.geni.net/geni/wiki/GAPI_AM_API_V2 GENI AM API version 2], and Omni was using AM API version 1. You should update to Omni v2, or supply the option ```--api-version 2``` to all Omni calls with this aggregate, to use GENI AM API version 2. Follow the [#Q.HowdoIuseOmniwithAMAPIversion2aggregates instructions on using Omni with AM API v2 aggregates].
+This error (at PlanetLab or any aggregate) indicates that the aggregate is using [GENI AM API version 2](http://groups.geni.net/geni/wiki/GAPI_AM_API_V2), and Omni was using AM API version 1. You should update to Omni v2, or supply the option ```--api-version 2``` to all Omni calls with this aggregate, to use GENI AM API version 2. Follow the [instructions on using Omni with AM API v2 aggregates](#q-how-do-i-use-omni-with-am-api-version-2-aggregates).
 
 ## Q. I've tried everything you stated here and none of them work, what do I do?
 
-A. Try the mailing list archives at https://groups.google.com/forum/#!forum/geni-users or http://lists.geni.net/pipermail/gcf-dev/
+A. Try the google group archives at https://groups.google.com/forum/#!forum/geni-users
 
 If you don't find your answer there please send an email to geni-users@googlegroups.com including the following information:
- 1. The exact command you are trying to run including any error messages.
- 2. Output from rerunning the command with the "--debug" option turned on.
- 3. A copy of your omni_config.
- 4. A copy of your cert (eg ~/.gcf/plc.bbn.sedwards.gid in the above examples).
 
-= Common issues with Omni and ProtoGENI =
+1. The exact command you are trying to run including any error messages.
+2. Output from rerunning the command with the "--debug" option turned on.
+3. A copy of your omni_config.
+4. A copy of your cert (eg ~/.gcf/plc.bbn.sedwards.gid in the above examples).
+
+# Common issues with Omni and ProtoGENI
 
 ## Q. I tried running a command at a ProtoGENI AM and it hung a long time and then gave me an error. (This used to work.)
 
