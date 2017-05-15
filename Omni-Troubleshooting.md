@@ -534,7 +534,8 @@ A. There are a couple of things that might be wrong:
       ```
 
 ## Q. I am trying to use the PL clearinghouse but i get a "<Fault 2>" error
-I am trying to use the account I have with PL but I get an error that looks like :
+I am trying to use the account I have with PL but I get an error that looks like:
+
 ```
 ERROR:omni.sfa:Call for Get SFA user credential from registry
 http://www.planet-lab.org:12345 for user plc.bbn.niky.riga using
@@ -543,30 +544,37 @@ cert file /home/nriga/.gcf/planetlab_key.gid failed. Server says:
 Failed to download your user credential from the PL registry: <Fault
 2: ': GetSelfCredential: Missing authority: plc.bbn.niky'>
 ```
-There is a know issue for !
-!PlanetLab for user accounts with ".".
+
+There is a know issue for PlanetLab for user accounts with ".".
 In the above example the PL username is "niky.riga" .
-In your omni_config make sure that the urn of the user uses a '_'
+In your omni_config make sure that the urn of the user uses a '\_'
 instead of a '.'.
-So the urn in this case will be :
+
+So the urn in this case will be:
+
 ```
 urn:urn:publicid:IDN+plc:bbn+user+niky_riga
 ```
 
 ## Q. I try to use my PL credentials but I get a "Fault 13" error
+
 When trying to use your !PlanetLab account and you get an error that is similar to this
+
 ```
 ERROR:omni.sfa:Call for List Aggregates at SFA registry
 http://www.planet-lab.org:12345 failed. Server says: <Fault 13:
 'Invalid method get_aggregates'>
 ```
+
 The error is an omni bug.  To get around this problem make sure you always specify an aggregate (-a) on
 the command line, e.g.   " -a http://www.planet-lab.org:12346".
 
 ## Q. I get an error that goes away if I wait?
+
 Sometimes the Planetlab central registry gets busy.
 
 The symptom in Omni is something like:
+
 ```
 <Fault 106: ': GetSelfCredential: Database
 error: FATAL:  connection limit exceeded for non-superusers\n'>
@@ -579,6 +587,7 @@ Wait a while and try again later.
 ## Q.  I try to list PL resources and I get a "Fault 108" error.
 
 A. I try to look at planetlab resources (eg omni.py -a http://www.planet-lab.org:12345 listresources) and get an error containing the following string (possibly with a different site ID):
+
 ```
 ERROR:omni:Call for List Resources at http://www.planet-lab.org:12346
 failed. Server says: <Fault 108: ': ListResources: Invalid RSpec: site
@@ -588,41 +597,52 @@ ID 11553 not found'>
 If you get the above error, please send mail to geni-users@googlegroups.com with a copy of the command you are trying to run and the error.  This is a known recurring error at PLC that we believe has been fixed, but therefore want to know if anyone sees it.
 
 ## Q. I try to create a slice using my PL credentials, but I get a "Fault 108" error
+
 If your error is similar to :
+
 ```
 ERROR:omni:Call for Create Slice urn:publicid:IDN+plc:bbn+slice+pathint failed.
 Server says: <Fault 108: ': GetCredential: Permission error: plc.bbn.nriga has no rights to BBN Technologies'>
 ```
+
 it means that you don't have the permission to create a slice. In Planetlab, only the PI of a site can create a slice. Please ask the PI of your site to create the slice for you. She can do that through the Web UI as well, and add you as a user in that slice.
 
 ## Q. I have successfully created a sliver on a PL Aggregate, but I can not login to my nodes
+
 First make sure that you have waited enough for your sliver to be activated. It usually takes a while (~ 15minutes) before your account is created on the reserved hosts.
 
-If you have waited enough, but you still can't login to the nodes, make sure that you are using the right login name. To find out what is your login, run sliverstatus and look for a line in the output that looks like :
+If you have waited enough, but you still can't login to the nodes, make sure that you are using the right login name. To find out what is your login, run sliverstatus and look for a line in the output that looks like:
+
 ```
 'pl_login': 'pgenigpolabbbncom_inkitest'}
 ```
 
 ## Q. I try to renew a PL sliver but I get a "Fault 111" error.
-If you get an error that looks like this :
+
+If you get an error that looks like this:
+
 ```
 Failed to renew sliver urn:publicid:IDN+pgeni.gpolab.bbn.com+slice+<slicename> on
 unspecified_AM_URN (https://myplc.gpolab.bbn.com:12346/)
 <Fault 111: "Internal API error: can't compare offset-naive and offset-aware datetimes">
 ```
+
 this probably means that the AM you are talking to runs an older versions of SFA
 (pre- June 2011 / SFA 1.0-27) that cannot handle timestamps that specify a timezone.
-Depending on which version of Omni you are running you have different options :
-   * Omni 1.4 and later :  use the --no-tz omni flag
-   * Omni 1.3.* : unfortunately there is no easy way around this problem in this version. Omni will specify a timezone even if you timestamp does not specify one (the default timezone used is the Zulu timezone, which is the same as UTC (http://www.timeanddate.com/library/abbreviations/timezones/military/z.html)). Your option is other to upgrade to a newer version of Omni (recommended), or downgrade to Omni 1.2.*.
-   * Omni 1.2.* : do not specify a timezone in your renewsliver command (e.g.  20111001T19:00:00)
+Depending on which version of Omni you are running you have different options:
+
+* Omni 1.4 and later :  use the --no-tz omni flag
+* Omni 1.3.* : unfortunately there is no easy way around this problem in this version. Omni will specify a timezone even if you timestamp does not specify one (the default timezone used is the Zulu timezone, which is the same as UTC (http://www.timeanddate.com/library/abbreviations/timezones/military/z.html)). Your option is other to upgrade to a newer version of Omni (recommended), or downgrade to Omni 1.2.*
+* Omni 1.2.* : do not specify a timezone in your renewsliver command (e.g.  20111001T19:00:00)
 
 If for some reason none of these solutions work for you, send an email to [mailto:geni-users@googlegroups.com]
 
 ## Q. I try to create a sliver with a PL AM and I get a "Fault 102" error
 
 ### Q. If your error includes " Invalid slice_filter value"
+
 If your error looks like that :
+
 ```
 Result Summary: Slice urn:publicid:IDN+pgeni.gpolab.bbn.com+slice+mebvisualization
 expires within 1 day(s) on 2011-09-27 23:54:19 UTC
@@ -633,14 +653,16 @@ Invalid slice_filter value: expected struct, got array'>">
 ```
 
 This error probably means that your login name to the hosts exceeds 32 characters. If you are using
-a ProtoGENI CH, to get PL resources then your login name is <ch_specific_string>_<slicename>, so even
+a ProtoGENI CH, to get PL resources then your login name is <ch_specific_string>\_<slicename>, so even
 if you slicename is less than 32 characters, the whole login name might exceed the 32 character limit.
 Usually the <ch_specific_string> is the CH's hostname without the dots, so for pgeni.gpolab.bbn.com
 this is :pgenigpolabbbncom
 Try to limit the length of your slice name and try again.    
 
 ### Q. If your error includes " !AddPerson: Invalid argument"
+
 If your error looks like that:
+
 ```
 Internal API error: <Fault 102: 'person_id 1: AddPerson: Invalid argument: E-mail address already in use'>
 ```
@@ -648,7 +670,8 @@ Internal API error: <Fault 102: 'person_id 1: AddPerson: Invalid argument: E-mai
 Then make sure that your username does not contain a capital letter. If it does please contact us at
 [mailto:help@geni.net]. Include in your email the following information: account name, the authority you have an account with (emulab.net, planet-lab.org, pgeni.gpolab.bbn.com, etc).
 
-= Common issues with Omni and !OpenFlow =
+# Common issues with Omni and OpenFlow
+
 ## Q. I get a `ProtocolError` doing anything with FOAM? ##
 Try using an account with a different clearinghouse, e.g. the pgeni.gpolab.bbn.com authority. FOAM gives a `ProtocolError` if it does not trust your certificate.
 
