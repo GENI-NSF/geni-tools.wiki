@@ -1,10 +1,10 @@
-[Home](../Home)
+[Home](Home)
 
 ### Omni
 
 * [Omni](../Omni)
-* [Specify Aggregates](../How-To-Specify-Aggregates)
-* [Specify RSpecs](../How-To-Specify-RSpecs)
+* [Specify Aggregates](How-To-Specify-Aggregates)
+* [Specify RSpecs](How-To-Specify-RSpecs)
 * Configuration
   * [Automatic](../Omni-Configuration-Automatically)
   * [Manual](../Omni-Configuration-Manual)
