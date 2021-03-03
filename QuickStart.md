@@ -100,7 +100,8 @@ source <configuration_file>
 
 The GCF package is intended to be run on a recent Unix distribution. Python 2.6 or better is required. This software is not Python 3 compatible. This software requires a number of readily available software packages. Most modern Linux distributions should have these packages available via their native package management suite (eg. yum or apt). [[BR]][[BR]]Follow the instructions below for installing all the software dependencies for your platform. If you want to see exactly what is installed you can review the [#SoftwareDependencies Software Dependencies] list below.
 
-* [Debian/Ubuntu](#debian--ubuntu)
+* [Debian/Ubuntu](debian--ubuntu-18-or-earlier)
+* [Ubuntu20](#ubuntu-20)
 * [RedHat/Fedora](#redhat--fedora)
 * [CentOS](#centos)
 * DEPRECATED: [Mac OSX](#mac-os-x)
