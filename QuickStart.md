@@ -1,11 +1,15 @@
 # GCF/Omni Installation
 
-These instructions assume [geni-tools version 2.10](https://github.com/GENI-NSF/geni-tools/releases/tag/v2.10)
+These instructions assume [geni-tools version 2.11](https://github.com/GENI-NSF/geni-tools/releases/tag/v2.11)
 and a Unix based machine. If you have a different geni-tools version you will need to modify the corresponding
-filenames. For a Windows or Mac Omni only install, download the appropriate installer from the
+filenames.
+****************
+DEPRECATED
+For a Windows or Mac Omni only install, download the appropriate installer from the
 [release page](https://github.com/GENI-NSF/geni-tools/releases). Then see the
 [Windows](https://github.com/GENI-NSF/geni-tools/wiki/Windows)
 or [Mac](https://github.com/GENI-NSF/geni-tools/wiki/MacOS) installation instructions.
+****************
 If you are upgrading from an older geni-tools version,
 follow the [Upgrade GCF instructions](#upgrade).
 In order to install and run gcf/omni you will need to follow these steps. 
@@ -16,7 +20,7 @@ In order to install and run gcf/omni you will need to follow these steps.
 * If you have downloaded the software from the git repository, you can skip this step.
 
     ```
-    tar xvfz gcf-2.10.tar.gz
+    tar xvfz gcf-2.11.tar.gz
     ```
 
 * Move the gcf directory to the directory where you want to permanently keep gcf. This might be your home directory.
@@ -24,7 +28,7 @@ If you have `sudo` privileges in your host, you might want to consider moving th
 `/usr/local/bin/` for a cleaner setup. 
 
     ```
-    [sudo] mv gcf-2.10 <install-dir>
+    [sudo] mv gcf-2.11 <install-dir>
     ```
 
 * Create a symbolic link  called `gcf` to your installation directory. This will make the process of upgrading omni easier.
@@ -32,14 +36,14 @@ If you have `sudo` privileges in your host, you might want to consider moving th
 
         ```
         cd <install-dir>
-        ln -s gcf-2.10 gcf
+        ln -s gcf-2.11 gcf
         ```
 
    * If you are upgrading your gcf, do:
 
         ```
         cd <install-dir>
-        rm gcf; ln -s gcf-2.10 gcf
+        rm gcf; ln -s gcf-2.11 gcf
         ```
 
 ## 2. Add GCF to your path and define aliases
@@ -99,7 +103,7 @@ The GCF package is intended to be run on a recent Unix distribution. Python 2.6 
 * [Debian/Ubuntu](#debian--ubuntu)
 * [RedHat/Fedora](#redhat--fedora)
 * [CentOS](#centos)
-* [Mac OSX](#mac-os-x)
+* DEPRECATED: [Mac OSX](#mac-os-x)
 * **Other**: If your platform is not listed above, install the [Software Dependencies](#software-dependencies) manually. Post to [GENI Users](https://groups.google.com/forum/#!forum/geni-users) for help.
 
 NOTE: **Windows users**, you might want to consider using Cygwin. 
@@ -122,15 +126,28 @@ In order to upgrade gcf, simply follow [the instructions about creating a gcf di
 # Platform Installation
 To install Omni and gcf software dependencies, follow the instructions for your platform.
 
-## Debian / Ubuntu
+## Debian / Ubuntu 18 or earlier
 
 ```
 sudo apt-get install python-m2crypto python-dateutil \
                      python-openssl libxmlsec1 xmlsec1 \
                      libxmlsec1-openssl libxmlsec1-dev
 ```
+## Ubuntu 20
+sudo apt-get install swig python2-dev python2.7 python-is-python2 python-dateutil \
+                     python-openssl libxmlsec1 xmlsec1 \
+                     libxmlsec1-openssl libxmlsec1-dev
+Note: This will set python2 as the default python version on your Ubuntu 20.04 machine.
 
-## RedHat / Fedora
+curl https://bootstrap.pypa.io/2.7/get-pip.py --output get-pip.py
+
+sudo python2 get-pip.py
+
+sudo pip2 install M2Crypto
+
+```
+
+## RedHat / Fedora 
 
 ```
 sudo yum install m2crypto python-dateutil pyOpenSSL xmlsec1 \
@@ -185,7 +202,7 @@ problems on CentOS 5.5, so we provide these directions for a parallel install of
     #!/usr/bin/env python26
     ```
 
-## Mac OS X
+## Mac OS X (DEPRECATED)
 
 Pre-built binaries for Mac OS X Omni tools (not including the gcf tools for developers) are
 available for download from [the release page](https://github.com/GENI-NSF/geni-tools/releases). If
