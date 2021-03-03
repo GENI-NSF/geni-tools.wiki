@@ -1,5 +1,7 @@
 # Welcome to the geni-tools wiki
 
+NOTE: Installation packages for Mac/Windows/Linux are no longer being built. Please use the instructions for building from source
+
 The geni-tools project provides a reference implementation of the
 [GENI Aggregate Manager API](http://groups.geni.net/geni/wiki/GeniApi). It consists of:
 
@@ -11,14 +13,14 @@ The geni-tools project provides a reference implementation of the
 ## Getting Started
 
 1. Download the software in the appropriate form:
-   * [Download the source](https://github.com/GENI-NSF/geni-tools/archive/v2.10.tar.gz)
+   * [Download the source](https://github.com/GENI-NSF/geni-tools/archive/v2.11.tar.gz)
      (for use on Linux/Unix systems)
-   * [Download binaries for Windows](https://github.com/GENI-NSF/geni-tools/releases/download/v2.10/omniTools-2.10-win-setup.exe)
-   * [Download binaries for MacOS](https://github.com/GENI-NSF/geni-tools/releases/download/v2.10/omniTools-2.10-mac.dmg)
+   * DEPRECATED: [Download binaries for Windows](https://github.com/GENI-NSF/geni-tools/releases/download/v2.10/omniTools-2.10-win-setup.exe)
+   * DEPRECATED: [Download binaries for MacOS](https://github.com/GENI-NSF/geni-tools/releases/download/v2.10/omniTools-2.10-mac.dmg)
 2. Install the software
    * [Install from source](https://github.com/GENI-NSF/geni-tools/wiki/QuickStart)
-   * [Install the Windows binaries](https://github.com/GENI-NSF/geni-tools/wiki/Windows)
-   * [Install the Mac binaries](https://github.com/GENI-NSF/geni-tools/wiki/MacOS)
+   * DEPRECATED:[Install the Windows binaries](https://github.com/GENI-NSF/geni-tools/wiki/Windows)
+   * DEPRECATED:[Install the Mac binaries](https://github.com/GENI-NSF/geni-tools/wiki/MacOS)
 3. Configure the software using one or both of the following:
    * [Configure omni](https://github.com/GENI-NSF/geni-tools/wiki/Omni-Configuration-Automatically): 
      For experimenters that want to use the command line tool to reserve resources in GENI.
@@ -29,11 +31,11 @@ The geni-tools project provides a reference implementation of the
 
 ## Upgrading
 
-* To upgrade Windows binaries,
+* DEPRECATED:To upgrade Windows binaries,
   [uninstall](https://github.com/GENI-NSF/geni-tools/wiki/Windows#uninstall)
   the existing version and then
   [install](https://github.com/GENI-NSF/geni-tools/wiki/Windows) the new version.
-* To upgrade Mac binaries,
+* DEPRECATED:To upgrade Mac binaries,
   [uninstall](https://github.com/GENI-NSF/geni-tools/wiki/MacOS#uninstall)
   the existing version and then
   [install](https://github.com/GENI-NSF/geni-tools/wiki/MacOS) the new version.
