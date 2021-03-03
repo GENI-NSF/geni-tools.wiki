@@ -134,10 +134,11 @@ sudo apt-get install python-m2crypto python-dateutil \
                      libxmlsec1-openssl libxmlsec1-dev
 ```
 ## Ubuntu 20
+```
 sudo apt-get install swig python2-dev python2.7 python-is-python2 python-dateutil \
                      python-openssl libxmlsec1 xmlsec1 \
                      libxmlsec1-openssl libxmlsec1-dev
-Note: This will set python2 as the default python version on your Ubuntu 20.04 machine.
+#Note: This will set python2 as the default python version on your Ubuntu 20.04 machine.
 
 curl https://bootstrap.pypa.io/2.7/get-pip.py --output get-pip.py
 
