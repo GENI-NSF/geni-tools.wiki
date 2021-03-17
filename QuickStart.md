@@ -141,7 +141,7 @@ sudo apt-get install swig python2-dev python2.7 python-is-python2 python-dateuti
                      libxmlsec1-openssl libxmlsec1-dev
 #Note: This will set python2 as the default python version on your Ubuntu 20.04 machine.
 
-curl https://bootstrap.pypa.io/2.7/get-pip.py --output get-pip.py
+curl https://bootstrap.pypa.io/pip/2.7/get-pip.py --output get-pip.py
 
 sudo python2 get-pip.py
 
